@@ -347,7 +347,7 @@ html[data-v="2"] #pile .card--hung.free .card__hole{opacity:.35}
 .longrope{transition:opacity .35s ease}
 .longrope.off{opacity:0}
 /* баг ↺ (её запись 03:40): кнопка стоит на −34 и уходила ПОД слой #pile — при перетаскивании её перекрывало. Теперь всегда поверх */
-html[data-v="2"] .pile__tidy{position:relative;z-index:60}
+html[data-v="2"] .pile__tidy{position:relative;top:-32px;z-index:60}
 
 /* ══ Правки 25.11, 05:30 ══ */
 /* ховер папок без «растворения» остальных (её компоненты 290:6225): раньше остальные узлы размывались filter: blur поверх стекла
