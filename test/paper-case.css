@@ -14,7 +14,7 @@
 
 #modal.case-modal--paper :is(.cm__h, .cm__next a) { color: var(--blue); }
 #modal.case-modal--paper .cm__h3 { color: var(--muted); }
-#modal.case-modal--paper .cm__progress i { background: var(--blue); }
+#modal.case-modal--paper .cm__progress i { background: #e03fac; }
 #modal.case-modal--paper .case-modal__x { background: var(--chip); color: var(--white); }
 #modal.case-modal--paper :focus-visible { outline-color: var(--blue); }
 
