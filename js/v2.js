@@ -172,26 +172,74 @@
       let dx = 0, dy = 0; if (l < M) dx = M - l; else if (l + w > innerWidth - M) dx = innerWidth - M - (l + w);
       if (t < TOP) dy = TOP - t; else if (t + h > innerHeight - M) dy = innerHeight - M - (t + h);
       big.style.translate = (dx / k).toFixed(1) + 'px ' + (dy / k).toFixed(1) + 'px'; }).observe(f, { attributes: true, attributeFilter: ['class'] }); });
-  // 25.11 (её идея, вариант «г»): у раскрытой папки верёвка не обрезается, а тает — та же обводка, но с прозрачностью к концу у папки.
-  // Без масок и фильтров: градиент вдоль верёвки (от окна к папке), координаты обновляются, пока папка открыта
+  // Активная линия затухает у контура. Маска не даёт линиям просвечивать через раскрытую папку.
   { const svgL = document.querySelector('.lines'); if (svgL) {
-    // для каждой папки своё место: вдоль верёвки ищем точку, где она входит в форму раскрытой папки (сама форма .big__shape, не прямоугольник),
-    // и гасим её резко — 100 % → 0 % на последних 8 px экрана до этой точки, без длинного градиента
-    svgL.insertAdjacentHTML('afterbegin', '<defs><linearGradient id="ropeFade" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--lime)" stop-opacity="1"/><stop offset="1" stop-color="var(--lime)" stop-opacity="0"/></linearGradient></defs>');
-    const g = svgL.querySelector('#ropeFade'), FADE = 8;
-    const tf = () => { const p = svgL.querySelector('path.on'), shape = p && document.querySelector('.folder.on .big__shape path');
-      if (p && shape) { const L = p.getTotalLength(), m = p.getScreenCTM(), sm = shape.getScreenCTM().inverse(), pt = shape.ownerSVGElement.createSVGPoint();
-        const inside = l => { const q = p.getPointAtLength(l), sp = new DOMPoint(q.x, q.y).matrixTransform(m).matrixTransform(sm); pt.x = sp.x; pt.y = sp.y; return shape.isPointInFill(pt); };
-        let lo = 0, hi = L; for (let u = 0; u <= L; u += 12) if (inside(u)) { hi = u; lo = Math.max(0, u - 12); break; }
-        if (hi < L) for (let i = 0; i < 6; i++) { const mid = (lo + hi) / 2; if (inside(mid)) hi = mid; else lo = mid; }
-        const k = Math.hypot(m.a, m.b) || 1, a = p.getPointAtLength(Math.max(0, hi - FADE / k)), e = p.getPointAtLength(hi);
-        const key = [a.x, a.y, e.x, e.y].map(v => v.toFixed(1)).join();
-        if (key !== tfKey) { tfKey = key; tfSame = 0; g.setAttribute('x1', a.x.toFixed(1)); g.setAttribute('y1', a.y.toFixed(1)); g.setAttribute('x2', e.x.toFixed(1)); g.setAttribute('y2', e.y.toFixed(1)); } else tfSame++; }
-      // lite: когда папка раскрылась и всё замерло (10 кадров без изменений) — больше не пересчитываем
-      if (LITE_F && tfSame > 10) { tfRaf = 0; tfSame = 0; return; }
-      if (LITE_F && !document.querySelector('.folder.on')) { tfRaf = 0; return; } tfRaf = requestAnimationFrame(tf); };
-    const LITE_F = (document.documentElement.dataset.sm || 'now') !== 'now'; let tfKey = '', tfSame = 0, tfRaf = requestAnimationFrame(tf);
-    if (LITE_F) document.querySelectorAll('.folder').forEach(f => new MutationObserver(() => { if (f.classList.contains('on') && !tfRaf) tfRaf = requestAnimationFrame(tf); }).observe(f, { attributes: true, attributeFilter: ['class'] })); } }
+    svgL.insertAdjacentHTML('afterbegin', `<defs>
+      <linearGradient id="ropeFade" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="var(--lime)"/><stop offset="1" stop-color="var(--lime)" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="ropeFolderCutout" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
+        <rect x="-2000" y="-2000" width="6000" height="6000" fill="white"/>
+        <path fill="black"/>
+      </mask>
+    </defs>`);
+    svgL.setAttribute('mask', 'url(#ropeFolderCutout)');
+    const gradient = svgL.querySelector('#ropeFade'), cutout = svgL.querySelector('#ropeFolderCutout path');
+    const folders = document.querySelectorAll('.folder');
+    const fade = 8;
+    let frame = 0, lastFolder = null, lastKey = '', steadyFrames = 0;
+    const update = () => {
+      frame = 0;
+      const folder = document.querySelector('.folder.on') || lastFolder;
+      const panel = folder?.querySelector('.big');
+      if (!panel || (!folder.classList.contains('on') && Number(getComputedStyle(panel).opacity) < .02)) {
+        lastFolder = null;
+        cutout.removeAttribute('d');
+        return;
+      }
+      lastFolder = folder;
+      const shape = panel.querySelector('.big__shape path'), shapeMatrix = shape.getScreenCTM();
+      const sceneMatrix = svgL.getScreenCTM();
+      if (!sceneMatrix || !shapeMatrix) return;
+      const transform = sceneMatrix.inverse().multiply(shapeMatrix);
+      const matrix = [transform.a, transform.b, transform.c, transform.d, transform.e, transform.f];
+      const key = [folder.id, ...matrix.map(v => v.toFixed(4))].join(',');
+      steadyFrames = key === lastKey ? steadyFrames + 1 : 0;
+      if (key !== lastKey || !cutout.hasAttribute('d')) {
+        cutout.setAttribute('d', shape.getAttribute('d'));
+        cutout.setAttribute('transform', `matrix(${matrix.join(' ')})`);
+        const rope = svgL.querySelector('path.on');
+        if (rope) {
+          const total = rope.getTotalLength(), ropeMatrix = rope.getScreenCTM(), inverse = shapeMatrix.inverse();
+          const inside = at => {
+            const p = rope.getPointAtLength(at);
+            return shape.isPointInFill(new DOMPoint(p.x, p.y).matrixTransform(ropeMatrix).matrixTransform(inverse));
+          };
+          let low = Math.max(0, total - 12), high = total;
+          for (let at = 0; at < total; at += 12) {
+            if (inside(at)) { low = Math.max(0, at - 12); high = at; break; }
+          }
+          if (inside(high)) for (let i = 0; i < 8; i++) {
+            const middle = (low + high) / 2;
+            if (inside(middle)) high = middle; else low = middle;
+          }
+          const scale = Math.hypot(ropeMatrix.a, ropeMatrix.b) || 1;
+          const start = rope.getPointAtLength(Math.max(0, high - fade / scale));
+          const end = rope.getPointAtLength(high);
+          for (const [name, value] of Object.entries({x1:start.x, y1:start.y, x2:end.x, y2:end.y})) gradient.setAttribute(name, value);
+        }
+        lastKey = key;
+      }
+      if (!folder.classList.contains('on') || steadyFrames < 10) frame = requestAnimationFrame(update);
+    };
+    const schedule = () => {
+      lastKey = '';
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const observer = new MutationObserver(schedule);
+    folders.forEach(folder => observer.observe(folder, {attributes:true, attributeFilter:['class']}));
+    addEventListener('resize', schedule);
+  } }
   { const F = (x, y) => [x - 40, y + 14];
     const pos = { f1: [142, 630, 0], f3: [1160, 256, 0], f2: [838, 702, 0], t1: [45, 267, -3], t3: [1097, 517, 3], t2: [518, 663, -3] };
     for (const [id, [l, t, r]] of Object.entries(pos)) { const n = document.getElementById(id); if (!n) continue;
@@ -236,9 +284,26 @@
           const hit = pts.findIndex((q, i) => i > 4 && inside(q));
           if (hit > 0) { let a = pts[hit - 1], b = pts[hit];
             for (let i = 0; i < 12; i++) { const mid = new DOMPoint((a.x + b.x) / 2, (a.y + b.y) / 2); if (inside(mid)) b = mid; else a = mid; }
-            // и чуть заходим за край (10 px сцены) — за размытым стеклом папки конец почти не виден, зато нет «обрубыша» (её правка 10:06)
-            const pv = pts[hit - 1], dx = b.x - pv.x, dy = b.y - pv.y, dl = Math.hypot(dx, dy) || 1;
-            pts = pts.slice(0, hit); pts.push(b, new DOMPoint(b.x + dx / dl * 10, b.y + dy / dl * 10)); } }
+            // Проверяем весь круглый кончик обводки: при косом входе половины толщины вдоль кривой мало.
+            const prev = pts[hit - 1], dx = b.x - prev.x, dy = b.y - prev.y;
+            const length = Math.hypot(dx, dy) || 1;
+            const radius = parseFloat(getComputedStyle(p).strokeWidth) / 2;
+            const touches = point => {
+              for (let i = 0; i < 16; i++) {
+                const angle = i * Math.PI / 8;
+                if (inside(new DOMPoint(point.x + radius * Math.cos(angle), point.y + radius * Math.sin(angle)))) return true;
+              }
+              return false;
+            };
+            let end = b;
+            for (let inset = .25; inset <= 12 && touches(end); inset += .25) {
+              end = new DOMPoint(b.x - dx / length * inset, b.y - dy / length * inset);
+            }
+            pts = pts.slice(0, hit);
+            while (pts.length > 2 && Math.hypot(pts.at(-1).x - b.x, pts.at(-1).y - b.y) < Math.hypot(end.x - b.x, end.y - b.y)) pts.pop();
+            pts.push(end);
+          }
+        }
         p.removeAttribute('transform'); p.classList.remove('rev'); p.setAttribute('d', curve(pts)); }); } }
   // 25.11: петля бирки входит в дырочку — часть верёвки поверх белой карточки видна (раньше белая на белом, казалось — зазор)
   document.querySelectorAll('.tag__loop').forEach(l => l.insertAdjacentHTML('beforeend', '<path class="tag__in" d="M112.4 0C112.2 4 113.6 9.6 115 15.5"/>'));

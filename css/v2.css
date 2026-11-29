@@ -440,5 +440,6 @@ html[data-v="2"] .h-fix .folder.on .ic{transition:opacity var(--m-in),transform 
 html[data-v="2"] .stage:is(.focus,.closing) .node:not(.on){pointer-events:none}
 
 html[data-v="2"] .stage > .lines{z-index:1}
+html[data-v="2"] .stage .folder{z-index:4}
 html[data-v="2"] .stage .folder.on{z-index:8}
 html[data-v="2"]:has(.stage.focus) .longrope{filter:blur(3px)}
