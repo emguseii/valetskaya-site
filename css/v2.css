@@ -359,7 +359,7 @@ html[data-v="2"] .stage.focus .lines path:not(.on),html[data-v="2"] .v7:is(.h-fi
 /* лого ниже: до окна 40, как во фрейме 290:6454 */
 html[data-v="2"] .name{top:126px}
 /* футер по Figma 243:8877: высота 120, снизу 24, кнопка ↑ 40 */
-html[data-v="2"]{--foot-h:88px}
+html[data-v="2"]{--foot-edge:28px;--foot-h:calc(16px + 48px + var(--foot-edge))}
 html[data-v="2"] .foot{height:120px;padding:0 24px 24px;align-items:flex-end}
 /* раскрытая папка: картинка 328×175 у нижнего края (Figma 290:6321 — Header 54 + Image 175, контент с y 37) */
 html[data-v="2"] .h-fix .big__pv{left:0;top:91px;width:328px;height:175px;border-radius:0 0 25px 25px}
@@ -417,7 +417,7 @@ html[data-v="2"][data-rh=accent] .v7 .lines path.on{stroke:#fff;stroke-width:1.8
 html[data-v="2"] .v7 .stage.focus .lines path.on{stroke:url(#ropeFade)}
 .longrope__p{stroke:rgba(255,255,255,.55)}
 /* футер — поля 48 (Figma 243:8878) */
-html[data-v="2"] .foot{height:auto;padding:16px 28px 24px;align-items:center}
+html[data-v="2"] .foot{height:auto;padding:16px var(--foot-edge) var(--foot-edge);align-items:center}
 html[data-v="2"] .foot__meta{font-size:14px;line-height:1.45;color:rgba(255,255,255,.9);white-space:normal}
 html[data-v="2"] .foot__up{flex:none;margin-bottom:0}
 /* при ховере папки длинная вертикальная верёвка тоже уходит в прозрачность, как остальные чужие линии */
