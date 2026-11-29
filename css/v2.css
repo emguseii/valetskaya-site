@@ -355,7 +355,7 @@ html[data-v="2"] .pile__tidy{position:relative;z-index:60}
 /* ховер папок без «растворения» остальных (её компоненты 290:6225): раньше остальные узлы размывались filter: blur поверх стекла
    с backdrop-filter — браузер пересчитывал это каждый кадр, отсюда лаги и мигание */
 html[data-v="2"] .stage.focus .node:not(.on),html[data-v="2"] .v7 .stage.focus .node:not(.on){opacity:1;filter:none}
-html[data-v="2"] .stage.focus .lines path:not(.on),html[data-v="2"] .v7:is(.h-fix,.h-old) .stage.focus .lines path:not(.on){filter:none;opacity:1}
+html[data-v="2"] .stage.focus .lines path:not(.on),html[data-v="2"] .v7:is(.h-fix,.h-old) .stage.focus .lines path:not(.on){filter:blur(3px);opacity:.45}
 /* лого ниже: до окна 40, как во фрейме 290:6454 */
 html[data-v="2"] .name{top:126px}
 /* футер по Figma 243:8877: высота 120, снизу 24, кнопка ↑ 40 */
@@ -377,7 +377,7 @@ html.v2-boot .stage{visibility:hidden}
 /* ховер папки: размыты только другие папки и бирки, чужие линии приглушены; лого и глаза резкие.
    Размытие каждого узла — дёшево: внутри узлов больше нет backdrop-filter (папки в покое — полупрозрачная заливка) */
 html[data-v="2"][data-hf=blur] .v7 .stage.focus .node:not(.on){filter:blur(5px);opacity:.9;transition:filter .3s ease,opacity .3s ease}
-html[data-v="2"]:not([data-hf=none]) .v7:is(.h-fix,.h-old) .stage.focus .lines path:not(.on){filter:none;opacity:.3;transition:opacity .3s ease}
+html[data-v="2"]:not([data-hf=none]) .v7:is(.h-fix,.h-old) .stage.focus .lines path:not(.on){filter:blur(3px);opacity:.45}
 /* раскрытая папка — эффекты её компонента (Figma 290:6676): тень 0 9 27 синяя 22 %, белый ореол 6, внутреннее свечение, размытие фона 34, заливка 12 % */
 html[data-v="2"] .h-fix .big::before{backdrop-filter:blur(34px);-webkit-backdrop-filter:blur(34px);background:rgba(255,255,255,.12);box-shadow:inset 0 0 18px rgba(255,255,255,.15)}
 html[data-v="2"] .h-fix .big__shape{filter:drop-shadow(0 9px 27px rgba(10,41,92,.22)) drop-shadow(0 0 6px rgba(255,255,255,.8))}
@@ -430,15 +430,19 @@ html[data-v="2"]:has(.stage.focus) .longrope{opacity:.3}
 html[data-v="2"]{--ease-out:cubic-bezier(.23,1,.32,1);--m-in:240ms var(--ease-out);--m-out:180ms var(--ease-out)}
 /* выход (возврат в покой) — переходы на обычном состоянии */
 html[data-v="2"][data-hf=blur] .v7 .stage .node{transition:filter var(--m-out),opacity var(--m-out)}
-html[data-v="2"] .v7:is(.h-fix,.h-old) .stage .lines path{transition:opacity var(--m-out)}
+html[data-v="2"] .v7:is(.h-fix,.h-old) .stage .lines path{transition:opacity var(--m-out),filter var(--m-out)}
 html[data-v="2"] .longrope{transition:opacity var(--m-out)}
 html[data-v="2"] .h-fix .big{transition:transform var(--m-out),translate var(--m-out),opacity var(--m-out)}
 html[data-v="2"] .h-fix .ic{transition:opacity var(--m-out),transform var(--m-out)}
 /* вход — переходы на состоянии «открыто» */
 html[data-v="2"][data-hf=blur] .v7 .stage.focus .node:not(.on){transition:filter var(--m-in),opacity var(--m-in)}
-html[data-v="2"]:not([data-hf=none]) .v7:is(.h-fix,.h-old) .stage.focus .lines path:not(.on){transition:opacity var(--m-in)}
+html[data-v="2"]:not([data-hf=none]) .v7:is(.h-fix,.h-old) .stage.focus .lines path:not(.on){transition:opacity var(--m-in),filter var(--m-in)}
 html[data-v="2"]:has(.stage.focus) .longrope{transition:opacity var(--m-in)}
 html[data-v="2"] .h-fix .folder.on .big{transition:transform var(--m-in),translate var(--m-in),opacity var(--m-in)}
 html[data-v="2"] .h-fix .folder.on .ic{transition:opacity var(--m-in),transform var(--m-in)}
 /* пока папка открыта и пока закрывается — остальные узлы не реагируют на курсор (бирки не меняются под размытием) */
 html[data-v="2"] .stage:is(.focus,.closing) .node:not(.on){pointer-events:none}
+
+html[data-v="2"] .stage > .lines{z-index:1}
+html[data-v="2"] .stage .folder.on{z-index:8}
+html[data-v="2"]:has(.stage.focus) .longrope{filter:blur(3px)}

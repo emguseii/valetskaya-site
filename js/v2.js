@@ -184,7 +184,7 @@
         const inside = l => { const q = p.getPointAtLength(l), sp = new DOMPoint(q.x, q.y).matrixTransform(m).matrixTransform(sm); pt.x = sp.x; pt.y = sp.y; return shape.isPointInFill(pt); };
         let lo = 0, hi = L; for (let u = 0; u <= L; u += 12) if (inside(u)) { hi = u; lo = Math.max(0, u - 12); break; }
         if (hi < L) for (let i = 0; i < 6; i++) { const mid = (lo + hi) / 2; if (inside(mid)) hi = mid; else lo = mid; }
-        const k = Math.hypot(m.a, m.b) || 1, a = p.getPointAtLength(Math.max(0, hi - FADE / k + 4 / k)), e = p.getPointAtLength(Math.min(L, hi + 4 / k));
+        const k = Math.hypot(m.a, m.b) || 1, a = p.getPointAtLength(Math.max(0, hi - FADE / k)), e = p.getPointAtLength(hi);
         const key = [a.x, a.y, e.x, e.y].map(v => v.toFixed(1)).join();
         if (key !== tfKey) { tfKey = key; tfSame = 0; g.setAttribute('x1', a.x.toFixed(1)); g.setAttribute('y1', a.y.toFixed(1)); g.setAttribute('x2', e.x.toFixed(1)); g.setAttribute('y2', e.y.toFixed(1)); } else tfSame++; }
       // lite: когда папка раскрылась и всё замерло (10 кадров без изменений) — больше не пересчитываем
