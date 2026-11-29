@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Geist:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=11230410">
 <link rel="stylesheet" href="css/web.css?v=11242345">
-<link rel="stylesheet" href="css/modal.css?v=blue1">
+<link rel="stylesheet" href="css/modal.css?v=blue2">
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.35'; d.dataset.v = '2'; d.dataset.sm = 'lite'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
 <link rel="stylesheet" href="css/v2.css?v=11251300">
@@ -153,7 +153,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 
 <!-- Кейс — на весь экран, со своим адресом (#case-…), «назад» закрывает -->
 <div class="case-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" hidden>
-  <div class="case-modal__in" tabindex="-1">
+  <div class="case-modal__in case-modal__in--case" tabindex="-1">
     <button class="case-modal__x" type="button" aria-label="Закрыть кейс">×</button>
     <div class="case-modal__body" id="modal-body"></div>
   </div>
@@ -162,7 +162,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 
 <script src="js/sky.js?v=11251100"></script>
 <script src="js/eyes.js?v=11230410"></script>
-<script src="js/cases.js?v=blue1"></script>
+<script src="js/cases.js?v=blue2"></script>
 <script src="js/web.js?v=11251305"></script>
 <script src="js/v2.js?v=1129"></script>
 </body>

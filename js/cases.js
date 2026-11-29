@@ -84,7 +84,6 @@ window.openCaseModal = function (modal, body, id) {
       <p class="cm__lead">${c.lead}</p><img class="cm__img" src="${c.img}" alt=""></section>
     ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     ${c.next ? `<footer class="cm__next"><a href="#${c.next.id}">Следующий кейс · ${c.next.title} →</a></footer>` : ''}`;
-  modal.querySelector('.case-modal__in').classList.toggle('case-modal__in--statistics', id === 'case-stat');
   modal.hidden = false;
   body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');
