@@ -120,7 +120,7 @@
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
   const small = (img, meta, h) => `<div class="nc__sm"><span class="nc__scv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"><b class="nc__g">${meta}</b></span><b class="nc__sh">${h}</b></div>`;
   cs.insertAdjacentHTML('beforeend', `<div class="nc">
-    ${big('nc__big--1', '#case-stat', '1x1', 'stat', '<em>new</em> статистика на web<br>и с нуля на mobile', 'июль — декабрь 2024 · WEB · Mobile')}
+    ${big('nc__big--1', '#case-stat', '1x1', 'stat', '<em>Статистика ВКонтакте</em><br>для веба и приложения', 'июль — декабрь 2024 · WEB · Mobile')}
     ${big('nc__big--2', '#case-car', '3x2', 'carousel', '<em>4 A/B‑теста:</em> почему iOS<br>и Android реагировали<br>по‑разному', 'февраль 2025 · февраль 2026 · WEB · Mobile')}
     ${big('nc__big--3', '#case-path', '5x4', 'onboarding', '<em>+16%</em> оформленных<br>сообществ авторами', 'апрель — июль 2025 · WEB · Mobile')}
     <span class="nc__more">(+3) ещё в работе</span>
