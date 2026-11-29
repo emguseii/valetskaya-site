@@ -217,8 +217,6 @@ html[data-cases=n1] .nc{display:grid;grid-template-columns:628px 628px;max-width
 /* верёвки — белое стекло: градиент с бликами (её эффект Glass в коде не повторить — мимикрия бликами), тоньше; у наведённой — ярче */
 html[data-v="2"] .v7 .lines path{stroke:url(#ropeGlass);stroke-width:1.5}
 html[data-v="2"] .v7 .lines path.on{stroke:#fff;stroke-width:1.8}
-html[data-v="2"] .tag__loop path{stroke:var(--rope-color)}
-html[data-v="2"] .tag__loop .tag__back{stroke:color-mix(in srgb,var(--lime) 58%,transparent)}
 /* дырочка бирок — тёмно-синяя точка, как во фрейме */
 html[data-v="2"] .v7:is(.h-fix,.h-old) .tag__hole{background:#0b3aa8;border:0;width:10px;height:10px;left:110px;top:12px}
 /* длинная верёвка во всю страницу: лежит под кейсами и карточками, над небом */
@@ -411,11 +409,9 @@ html[data-v="2"] .name{top:160px}
 
 /* ══ Правки 25.11, 10:10 ══ */
 /* Зелёные линии главной используют тот же акцент, что и подписи папок. */
-html[data-v="2"]{--rope-color:color-mix(in srgb,var(--lime) 75%,transparent)}
-html[data-v="2"] .v7 .lines path{stroke:var(--rope-color);stroke-width:1.5}
-html[data-v="2"][data-rh=accent] .v7 .lines path.on{stroke:var(--lime);stroke-width:1.8}
+html[data-v="2"] .v7 .lines path{stroke:var(--lime);stroke-width:2.4}
 html[data-v="2"] .v7 .stage.focus .lines path.on{stroke:url(#ropeFade)}
-html[data-v="2"] .longrope__p{stroke:var(--rope-color)}
+html[data-v="2"] .longrope__p{stroke:var(--lime);stroke-width:calc(2.4px * var(--s,1))}
 /* футер — поля 48 (Figma 243:8878) */
 html[data-v="2"] .foot{height:auto;padding:16px var(--foot-edge) var(--foot-edge);align-items:center}
 html[data-v="2"] .foot__meta{font-size:14px;line-height:1.45;color:rgba(255,255,255,.9);white-space:normal}
