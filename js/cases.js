@@ -74,14 +74,41 @@ window.CASES = {
   }
 };
 
+const paperComparison = `<div class="cm__compare">
+  ${statFigure('blue-mobile-before', 'Старая мобильная статистика', 'Было')}
+  ${statFigure('blue-mobile-after', 'Статистика клипов после редизайна', 'Стало')}
+</div>`;
+
+const paperPeriodComparison = `<div class="cm__compare cm__compare--period">
+  ${[
+    ['До теста', 'before', 'Выбор периода внизу экрана'],
+    ['После теста', 'after', 'Календарь наверху'],
+  ].map(([label, file, caption]) => `<figure class="cm__figure">
+    <span class="cm__compare-label">${label}</span>
+    <div class="cm__period cm__period--${file}">
+      <div class="cm__period-screen"><img src="test/paper-case/period-${file}.png" alt="${caption}" loading="lazy"></div>
+      <img class="cm__period-arrow" src="test/paper-case/period-arrow.svg" alt="" width="59" height="98" loading="lazy">
+    </div>
+    <figcaption>${caption}</figcaption>
+  </figure>`).join('')}
+</div>`;
+
 window.openCaseModal = function (modal, body, id) {
   const c = CASES[id]; if (!c) return false;
-  const secs = c.sections || [];
+  const paper = id === 'case-stat' && new URLSearchParams(location.search).get('case-theme') === 'paper';
+  const secs = paper ? c.sections.map(([title, content]) => [
+    title,
+    content.replace(statMobileComparison, paperComparison).replace(statPeriodComparison, paperPeriodComparison),
+  ]) : c.sections;
+  const meta = paper ? ['WEB', 'Mobile', 'Продуктовый дизайн'] : c.meta;
+  const lead = `<p class="cm__lead">${c.lead}</p>`;
+  const cover = `<img class="cm__img" src="${c.img}" alt="">`;
   body.classList.toggle('cm--statistics', id === 'case-stat');
+  modal.classList.toggle('case-modal--paper', paper);
   body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${['Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
-      <div class="cm__meta">${c.meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
-      <p class="cm__lead">${c.lead}</p><img class="cm__img" src="${c.img}" alt=""></section>
+      <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
+      ${paper ? cover + lead : lead + cover}</section>
     ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     ${c.next ? `<footer class="cm__next"><a href="#${c.next.id}">Следующий кейс · ${c.next.title} →</a></footer>` : ''}`;
   modal.caseLayout?.abort();
@@ -91,6 +118,10 @@ window.openCaseModal = function (modal, body, id) {
     const track = gallery.querySelector('.cm__gallery-track');
     const slides = [...track.children];
     const caption = gallery.querySelector('.cm__gallery-caption');
+    if (paper) {
+      const label = gallery.getAttribute('aria-label');
+      for (const slide of slides) slide.insertAdjacentHTML('afterbegin', `<span class="cm__gallery-label">${label}</span>`);
+    }
     const desktop = matchMedia('(min-width: 1000px)');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let current = 1, scrollTimer;
@@ -125,6 +156,13 @@ window.openCaseModal = function (modal, body, id) {
       if (next === from) return;
       if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn'));
       show(next, motion.matches ? 'instant' : 'smooth');
+      if (paper && desktop.matches && !motion.matches && event.type === 'click') {
+        for (const slide of slides) slide.getAnimations().forEach(animation => animation.cancel());
+        slides[next].animate([
+          { opacity: .72 },
+          { opacity: 1 },
+        ], { duration: 150, easing: 'ease-out' });
+      }
     };
     gallery.querySelectorAll('[data-gallery-step]').forEach(button => {
       button.addEventListener('click', event => step(Number(button.dataset.galleryStep), event));

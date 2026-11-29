@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест · Светлая модалка из Figma</title>
+  <script>
+    const entry = innerWidth < 700 ? 'mobile.html' : 'web.html';
+    location.replace('../' + entry + '?case-theme=paper' + (location.hash || '#case-stat'));
+  </script>
+</head>
+<body><a href="../web.html?case-theme=paper#case-stat">Открыть модалку из Figma</a></body>
+</html>
