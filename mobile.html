@@ -10,6 +10,14 @@
 <link rel="stylesheet" href="css/mobile.css?v=footer1">
 <link rel="stylesheet" href="css/modal.css?v=case-cues">
 <link rel="stylesheet" href="css/ui-sounds.css?v=1">
+<script>
+  if (new URLSearchParams(location.search).get('case-theme') === 'light') {
+    const preview = document.createElement('link');
+    preview.rel = 'stylesheet';
+    preview.href = 'test/light-case.css?v=1';
+    document.head.append(preview);
+  }
+</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>

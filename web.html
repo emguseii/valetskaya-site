@@ -13,6 +13,14 @@
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
 <link rel="stylesheet" href="css/v2.css?v=tidy-up">
 <link rel="stylesheet" href="css/ui-sounds.css?v=1">
+<script>
+  if (new URLSearchParams(location.search).get('case-theme') === 'light') {
+    const preview = document.createElement('link');
+    preview.rel = 'stylesheet';
+    preview.href = 'test/light-case.css?v=1';
+    document.head.append(preview);
+  }
+</script>
 </head>
 <body class="v7">
 <div class="sky" aria-hidden="true"></div>

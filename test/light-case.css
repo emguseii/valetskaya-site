@@ -1,0 +1,56 @@
+/* Preview loaded only by the light-case test link. */
+#modal {
+  --case-light-bg: #f3f6fb;
+  --case-light-ink: #182846;
+  --case-light-accent: #234897;
+  --case-light-card: #e5ecf8;
+}
+
+#modal .case-modal__in--case {
+  background: var(--case-light-bg);
+  color: var(--case-light-ink);
+  --ink: var(--case-light-ink);
+  --muted: #495e7a;
+}
+
+#modal .cm__h { color: var(--case-light-ink); }
+#modal .cm--statistics .cm__h,
+#modal .cm__h em,
+#modal .cm__dl dt,
+#modal .case-modal__body a,
+#modal .cm__nav a span { color: var(--case-light-accent); }
+
+#modal .cm__dl > div,
+#modal .cm__compare .cm__figure,
+#modal .cm__meta .chip,
+#modal .case-modal__x,
+#modal .cm__gallery-controls button {
+  background: var(--case-light-card);
+  color: var(--case-light-ink);
+}
+
+#modal .cm__figure img,
+#modal .cm--statistics .cm__img {
+  filter: drop-shadow(0 8px 18px #172b4c16);
+}
+
+#modal .cm__nav a::before { background: #6c80a4; }
+#modal .cm__nav a.on::before { background: var(--case-light-accent); }
+#modal .cm__progress i { background: #5b7c0b; }
+#modal :focus-visible { outline-color: var(--case-light-accent); }
+#modal :is(.case-modal__x, .cm__gallery-controls button):hover {
+  background: #d7e3f7;
+  color: var(--case-light-accent);
+}
+
+@media (min-width: 1000px) {
+  #modal .cm--statistics .cm__figure:is([data-position="previous"], [data-position="next"])::before {
+    background-color: #9bb3df;
+    background-image: linear-gradient(#9bb3dfc9, #9bb3dfc9), var(--slide-image);
+  }
+
+  #modal .cm--statistics .cm__figure:is([data-position="previous"], [data-position="next"])::after {
+    background-color: #b7c9eb;
+    background-image: linear-gradient(#b7c9ebe0, #b7c9ebe0), var(--slide-image);
+  }
+}
