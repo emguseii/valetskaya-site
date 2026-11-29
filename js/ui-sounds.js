@@ -19,18 +19,21 @@
       if (type === 'hover' && now - lastSound < .12) return;
       if (!buffers.has(type)) {
         const click = type === 'click';
-        const duration = click ? .064 : .036;
-        const frequency = click ? 530 : 1040;
-        const volume = click ? .105 : .048;
+        const duration = click ? .19 : .14;
+        const frequency = click ? 587.33 : 783.99;
+        const volume = click ? .085 : .052;
         const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
         const samples = buffer.getChannelData(0);
         for (let i = 0; i < samples.length; i++) {
           const time = i / context.sampleRate;
-          const attack = Math.min(time / .0015, 1);
-          const decay = Math.exp(-6 * time / duration);
+          const progress = time / duration;
+          const attack = Math.sin(Math.PI / 2 * Math.min(time / .018, 1)) ** 2;
+          const decay = (1 - progress) ** 2.7;
           const phase = 2 * Math.PI * frequency * time;
-          const tap = (Math.random() * 2 - 1) * Math.exp(-time / .003);
-          samples[i] = volume * attack * decay * (.7 * Math.sin(phase) + .2 * Math.sin(phase * 2.4) + .1 * tap);
+          const overtoneTime = Math.max(0, time - .022);
+          const shimmer = Math.min(overtoneTime / .027, 1);
+          const overtone = Math.sin(2 * Math.PI * frequency * 1.5 * overtoneTime);
+          samples[i] = volume * attack * decay * (.78 * Math.sin(phase) + .22 * shimmer * overtone);
         }
         buffers.set(type, buffer);
       }
@@ -47,10 +50,10 @@
     };
     document.addEventListener('pointerover', event => {
       const control = controlFor(event.target);
-      if (event.pointerType !== 'mouse' || !control || control.contains(event.relatedTarget)) return;
+      if (event.pointerType !== 'mouse' || !control?.closest('#contacts') || control.contains(event.relatedTarget)) return;
       clearTimeout(hoverTimer);
       if (enabled && context?.state === 'running') {
-        hoverTimer = setTimeout(() => cue('hover'), control.matches('.folder') ? 200 : 70);
+        hoverTimer = setTimeout(() => cue('hover'), 70);
       }
     }, {passive:true});
     document.addEventListener('pointerout', event => {
