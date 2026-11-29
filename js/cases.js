@@ -2,10 +2,9 @@
    Модалка: полоса прогресса сверху, справа штрихи-навигация по разделам, скроллбара нет. */
 const statFigure = (file, alt, caption) => `<figure class="cm__figure"><img src="assets/cases/statistics/${file}.webp" loading="lazy" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
 
-const statWebGallery = `<div class="cm__gallery" aria-label="Статистика на вебе до и после редизайна">
+const statGallery = (label, slides) => `<div class="cm__gallery" aria-label="${label}">
   <div class="cm__gallery-track" tabindex="0">
-    ${statFigure('before-2', 'График посещаемости в старом интерфейсе', 'До редизайна · график старого кабинета')}
-    ${statFigure('after-2', 'Вкладки по форматам, показатели сообщества и график охватов', 'После редизайна · вкладки по форматам и общий обзор')}
+    ${slides.map(([file, caption]) => statFigure(file, caption, caption)).join('')}
   </div>
   <div class="cm__gallery-controls">
     <button type="button" data-gallery-step="-1" aria-label="Предыдущий экран">←</button>
@@ -13,14 +12,26 @@ const statWebGallery = `<div class="cm__gallery" aria-label="Статистик�
   </div>
 </div>`;
 
+const statBefore = statGallery('Было', [
+  ['blue-geography', 'География аудитории'],
+  ['blue-visits', 'Посещаемость и просмотры'],
+  ['blue-taps', 'Переходы в разделы']
+]);
+
+const statAfter = statGallery('Стало', [
+  ['blue-content', 'Контент · таблица публикаций'],
+  ['blue-overview', 'Общее · ключевые показатели и динамика'],
+  ['blue-audience', 'Аудитория · пол, возраст и источники переходов']
+]);
+
 const statMobileComparison = `<div class="cm__compare">
-  ${statFigure('mobile-before', 'Старая мобильная статистика с графиками охвата и подписчиков', 'До редизайна · старый прод')}
-  ${statFigure('mobile-after', 'Обзор статистики клипов в мобильном приложении', 'После редизайна · обзор по формату')}
+  ${statFigure('blue-mobile-before', 'Старая мобильная статистика с графиками охвата и подписчиков', 'До редизайна · старый прод')}
+  ${statFigure('blue-mobile-after', 'Обзор статистики клипов в мобильном приложении', 'После редизайна · обзор по формату')}
 </div>`;
 
 const statPeriodComparison = `<div class="cm__compare">
-  ${statFigure('period-before', 'Выбор периода под графиком', 'До теста · выбор периода под графиком')}
-  ${statFigure('period-after', 'Календарь в верхней части экрана статистики', 'После теста · календарь наверху')}
+  ${statFigure('blue-period-before', 'Выбор периода под графиком', 'До теста · выбор периода под графиком')}
+  ${statFigure('blue-period-after', 'Календарь в верхней части экрана статистики', 'После теста · календарь наверху')}
 </div>`;
 
 window.CASES = {
@@ -28,13 +39,16 @@ window.CASES = {
     h: 'Статистика ВКонтакте',
     meta: ['Веб', 'Мобильное приложение', 'Продуктовый дизайн'],
     lead: 'Пересобрала статистику сообществ ВКонтакте для веба и приложения. Восемь разрозненных кабинетов объединили в один раздел. Я спроектировала его структуру и навигацию и собрала библиотеку компонентов, которую затем использовали VK Видео и команда монетизации.',
-    img: 'assets/cases/statistics/cover.webp',
+    img: 'assets/cases/statistics/blue-cover.webp',
+    next: { id: 'case-path', title: 'Путь нового автора' },
     sections: [
       ['Коротко', '<dl class="cm__dl"><dt>Задача</dt><dd>Собрать статистику в одном разделе, чтобы автор видел рост сообщества и мог оценить свой контент.</dd><dt>Ограничение</dt><dd>Каждая команда сохраняет свои метрики и развивает свою вкладку.</dd><dt>Моя роль</dt><dd>Структура и навигация, макеты 10 разделов для веба, дизайн приложения и библиотека компонентов.</dd><dt>Результат</dt><dd>Единый раздел вышел на вебе, затем в приложении.</dd></dl>'],
-      ['Восемь кабинетов → один раздел', '<p>Чтобы оценить разные форматы контента, автору приходилось открывать отдельные кабинеты. В них различались навигация, графики и названия метрик.</p>'],
-      ['Редизайн веб-версии', '<p>Я спроектировала общую навигацию для статистики постов, видео, историй, клипов, товаров и VK Donut. Во вкладке «Общее» автор видит динамику показателей, в «Аудитории» — кто смотрит контент, а из таблицы публикаций может открыть данные отдельной записи.</p>' + statWebGallery],
+      ['Объединение в один раздел', '<p>Чтобы оценить разные форматы контента, автору приходилось открывать отдельные кабинеты. В них различались навигация, графики и названия метрик.</p>'],
+      ['Было', statBefore],
+      ['Редизайн веб-версии', '<p>Я спроектировала общую навигацию для статистики постов, видео, историй, клипов, товаров и VK Donut. Во вкладке «Общее» автор видит динамику показателей, в «Аудитории» — кто смотрит контент, а из таблицы публикаций может открыть данные отдельной записи.</p>'],
+      ['Стало', statAfter],
       ['Статистика в приложении', '<p>До редизайна в приложении была сокращённая версия статистики. Для нового раздела я спроектировала навигацию между форматами и адаптировала графики и управление ими под небольшой экран.</p>' + statMobileComparison],
-      ['Библиотека компонентов', '<p>Собрала графики, таблицы и шаблоны страниц на основе дизайн-системы ВКонтакте. Команды могли добавлять свои метрики, сохраняя общую логику раздела на вебе и в приложении. Позже компоненты использовали в кабинете автора VK Видео и на страницах монетизации.</p>'],
+      ['Библиотека для других продуктов', '<p>Собрала графики, таблицы и шаблоны страниц на основе дизайн-системы ВКонтакте. Команды могли добавлять свои метрики, сохраняя общую логику раздела на вебе и в приложении. Позже компоненты использовали в кабинете автора VK Видео и на страницах монетизации.</p>'],
       ['Что получилось', '<dl class="cm__dl"><dt>Релиз</dt><dd>В декабре 2024 года вышел единый раздел на вебе. Затем запустили версию для приложения.</dd><dt>Доступ</dt><dd>Статистику открыли всем сообществам без порога по подписчикам.</dd><dt>Масштаб</dt><dd>Структуру раздела переиспользовали для статистики личных профилей.</dd><dt>Пресса</dt><dd><a href="https://vk.com/press/authors-data-new">Анонс ВКонтакте</a></dd></dl>'],
       ['Проверка мобильной навигации', '<p>В немодерируемом тесте с участием около 400 человек проверили, как авторы находят скрытые вкладки и выбирают период. После теста лента вкладок стала прокручиваться при нажатии, а календарь перенесли наверх.</p>' + statPeriodComparison],
       ['Что сделала бы иначе', '<p>С самого начала проверяла бы ключевые решения на обеих платформах и заранее договорилась бы о метриках после запуска.</p>']
@@ -68,18 +82,30 @@ window.openCaseModal = function (modal, body, id) {
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${c.meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       <p class="cm__lead">${c.lead}</p><img class="cm__img" src="${c.img}" alt=""></section>
-    ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}`;
-  const gallery = body.querySelector('.cm__gallery');
-  if (gallery) {
+    ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
+    ${c.next ? `<footer class="cm__next"><a href="#${c.next.id}">Следующий кейс · ${c.next.title} →</a></footer>` : ''}`;
+  modal.querySelector('.case-modal__in').classList.toggle('case-modal__in--statistics', id === 'case-stat');
+  modal.hidden = false;
+  body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');
+    const slides = [...track.children];
+    const goTo = (index, behavior) => {
+      const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
+      track.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - track.clientWidth) / 2, behavior });
+    };
+    goTo(1, 'instant');
     gallery.querySelectorAll('[data-gallery-step]').forEach(button => {
       button.addEventListener('click', () => {
         const step = Number(button.dataset.galleryStep);
-        track.scrollBy({ left: step * track.clientWidth, behavior: 'smooth' });
+        const center = track.scrollLeft + track.clientWidth / 2;
+        const current = slides.reduce((best, slide, index) =>
+          Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center) <
+          Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - center) ? index : best, 0);
+        goTo(current + step, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
       });
     });
-  }
-  modal.hidden = false; document.documentElement.style.overflow = 'hidden';
+  });
+  document.documentElement.style.overflow = 'hidden';
   const scroller = modal.querySelector('.case-modal__in'); scroller.scrollTop = 0;
   scroller.focus({ preventScroll: true });
   const bar = body.querySelector('.cm__progress i'), links = [...body.querySelectorAll('.cm__nav a')], sections = [...body.querySelectorAll('.cm__sec')];
