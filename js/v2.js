@@ -177,7 +177,7 @@
   { const svgL = document.querySelector('.lines'); if (svgL) {
     // для каждой папки своё место: вдоль верёвки ищем точку, где она входит в форму раскрытой папки (сама форма .big__shape, не прямоугольник),
     // и гасим её резко — 100 % → 0 % на последних 8 px экрана до этой точки, без длинного градиента
-    svgL.insertAdjacentHTML('afterbegin', '<defs><linearGradient id="ropeFade" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>');
+    svgL.insertAdjacentHTML('afterbegin', '<defs><linearGradient id="ropeFade" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--lime)" stop-opacity=".95"/><stop offset="1" stop-color="var(--lime)" stop-opacity="0"/></linearGradient></defs>');
     const g = svgL.querySelector('#ropeFade'), FADE = 8;
     const tf = () => { const p = svgL.querySelector('path.on'), shape = p && document.querySelector('.folder.on .big__shape path');
       if (p && shape) { const L = p.getTotalLength(), m = p.getScreenCTM(), sm = shape.getScreenCTM().inverse(), pt = shape.ownerSVGElement.createSVGPoint();
