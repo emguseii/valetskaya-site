@@ -328,6 +328,7 @@ document.documentElement.classList.add('js');
     addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
     addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0 && atEnd()) { e.preventDefault(); pend += d * 2; } }, { passive: false });
     addEventListener('keydown', e => { if (!atEnd() || e.target.closest('input,textarea') || !$('#modal').hidden) return;
+      if (e.key === ' ' && e.target.closest('button, [role="button"]')) return;
       const k = { ArrowDown: 120, PageDown: 600, ' ': 600 }[e.key]; if (k && !e.shiftKey) { e.preventDefault(); pend += k; } });
     // кадр — только пока блок виден
     let drift = 0, extra = 0, last = 0, raf = 0;

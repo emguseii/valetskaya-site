@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/tokens.css?v=11230410">
 <link rel="stylesheet" href="css/mobile.css?v=footer1">
 <link rel="stylesheet" href="css/modal.css?v=stat3">
+<link rel="stylesheet" href="css/ui-sounds.css?v=1">
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -94,7 +95,16 @@
   <div class="foot__top"><img src="assets/hero-name-v5.webp" alt="Валентина Валецкая" width="1438" height="393"><a class="foot__up" href="#top" aria-label="Наверх">↑</a></div>
   <nav class="foot__nav"><a href="#cases">Кейсы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
   <a class="foot__cv" href="cv.pdf" target="_blank" rel="noopener">Скачать CV ↗</a>
-  <p class="foot__meta">© 2026 Валентина Валецкая · Нидерланды<br>Шрифт заголовков <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat — Riesling Type</a></p>
+  <p class="foot__meta">© 2026 Валентина Валецкая · Нидерланды<br>Шрифт заголовков <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat — Riesling Type</a><br>
+    <button class="sound-toggle" type="button" aria-pressed="true" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9h4l5-4v14l-5-4H4z"/>
+        <path class="sound-on" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/>
+        <path class="sound-off" d="m16 10 4 4m0-4-4 4"/>
+      </svg>
+      Звуки интерфейса
+    </button>
+  </p>
 </footer>
 
 <div class="case-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" hidden>
@@ -110,5 +120,6 @@
 <script src="js/eyes.js?v=11230410"></script>
 <script src="js/cases.js?v=stat3"></script>
 <script src="js/mobile.js?v=11230410"></script>
+<script src="js/ui-sounds.js?v=1"></script>
 </body>
 </html>

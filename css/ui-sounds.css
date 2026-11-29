@@ -1,0 +1,24 @@
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sound-toggle[hidden] { display: none; }
+.sound-toggle svg { flex: none; }
+.sound-toggle:hover { color: var(--lime); }
+.sound-toggle .sound-off,
+.sound-toggle[aria-pressed="false"] .sound-on { display: none; }
+.sound-toggle[aria-pressed="false"] .sound-off { display: inline; }
+
+@media (pointer: coarse) {
+  .sound-toggle { min-height: 44px; }
+}

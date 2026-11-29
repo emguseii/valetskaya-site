@@ -12,6 +12,7 @@
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.35'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
 <link rel="stylesheet" href="css/v2.css?v=rope-edge1">
+<link rel="stylesheet" href="css/ui-sounds.css?v=1">
 </head>
 <body class="v7">
 <div class="sky" aria-hidden="true"></div>
@@ -147,7 +148,16 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <!-- 5 · ФУТЕР — вместе с контактами один экран (Figma 172:2945) -->
 <footer class="foot">
   <!-- футер по Figma 243:8877 «Web / Footer» (24.11, 21:35): слева строка © в две строки, справа «наверх» -->
-  <p class="foot__meta">© 2026 Валентина Валецкая · Нидерланды<br>Шрифт <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat — Riesling Type</a></p>
+  <p class="foot__meta">© 2026 Валентина Валецкая · Нидерланды<br>Шрифт <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat — Riesling Type</a><br>
+    <button class="sound-toggle" type="button" aria-pressed="true" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9h4l5-4v14l-5-4H4z"/>
+        <path class="sound-on" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/>
+        <path class="sound-off" d="m16 10 4 4m0-4-4 4"/>
+      </svg>
+      Звуки интерфейса
+    </button>
+  </p>
   <a class="foot__up" href="#top" aria-label="Наверх">↑</a>
 </footer>
 
@@ -164,7 +174,8 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <script src="js/sky.js?v=11251100"></script>
 <script src="js/eyes.js?v=11230410"></script>
 <script src="js/cases.js?v=stat3"></script>
-<script src="js/web.js?v=11251305"></script>
+<script src="js/web.js?v=sounds1"></script>
 <script src="js/v2.js?v=rope-edge1"></script>
+<script src="js/ui-sounds.js?v=1"></script>
 </body>
 </html>
