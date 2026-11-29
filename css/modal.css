@@ -35,3 +35,32 @@
   .cm__sec p,.cm__dl dd,.cm__ul li{font-size:16px}
   .cm__dl{grid-template-columns:1fr}
 }
+
+/* Statistics case: the same spacing and corner scales at both widths. */
+.cm--statistics{
+  --cm-section-gap:var(--s-64);
+  --cm-card-gap:var(--s-16);
+  --cm-card-pad:var(--s-24);
+  --cm-radius:24px;
+}
+.cm--statistics .cm__sec + .cm__sec{margin-top:var(--cm-section-gap)}
+.cm--statistics .cm__img{
+  display:block;
+  width:100%;
+  max-width:820px;
+  height:auto;
+  border-radius:var(--cm-radius);
+}
+.cm--statistics .cm__dl{gap:var(--cm-card-gap);margin:0}
+.cm--statistics .cm__dl > div{
+  padding:var(--cm-card-pad);
+  border-radius:var(--cm-radius);
+  border:1px solid color-mix(in srgb,currentColor 18%,transparent);
+}
+.cm--statistics .cm__dl dd{margin:0}
+@media (max-width:700px){
+  .cm--statistics{
+    --cm-section-gap:var(--s-48);
+    --cm-card-pad:var(--s-16);
+  }
+}
