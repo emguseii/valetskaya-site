@@ -1,9 +1,38 @@
 /* Модалка кейса (web и mobile): без скроллбара и без фокус-обводки при открытии.
    Сверху полоса прогресса чтения, справа штрихи-навигация по разделам. */
+.case-modal{
+  --modal-gap:30px;
+  display:grid;
+  place-items:center;
+  padding:var(--modal-gap);
+}
+.case-modal__shell{
+  position:relative;
+  width:min(1440px,100%);
+  overflow:hidden;
+  border-radius:32px;
+  --close-inset:48px;
+  animation:rise .45s var(--ease);
+}
 .case-modal__in{scrollbar-width:none;outline:none}
 .case-modal__in::-webkit-scrollbar{display:none}
+.case-modal__shell .case-modal__x{
+  position:absolute;
+  top:var(--close-inset);
+  right:var(--close-inset);
+  z-index:5;
+  background:#fff;
+  color:#102d85;
+}
 .case-modal__x:focus:not(:focus-visible){outline:none}
-.cm__progress{position:sticky;top:0;margin:0 calc(-1 * var(--pad-x)) calc(var(--pad-top) - 6px);height:6px;z-index:6;background:#102d85;pointer-events:none}
+.cm__progress{position:absolute;inset:0 0 auto;height:6px;z-index:6;pointer-events:none}
+@media (max-width:700px){
+  .case-modal{--modal-gap:12px;padding-inline:0}
+  .case-modal__shell{border-radius:26px;--close-inset:18px;animation:up .4s var(--ease)}
+}
+@media (prefers-reduced-motion:reduce){
+  .case-modal__shell{animation:none}
+}
 .cm__progress i{display:block;height:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0)}
 .cm__nav{position:fixed;right:max(calc((100vw - 1100px) / 2 + 20px), 40px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:var(--s-8)}
 /* 23.11: пока окно кейса въезжает (анимация rise с transform), fixed-навигация считается от окна и потом прыгает вправо.
@@ -37,14 +66,17 @@
 
 /* Shared case layout, with a wider transparent cover for Statistics. */
 .case-modal__in.case-modal__in--case{
-  width:min(1440px,100%);
-  padding-top:0;
+  position:relative;
+  inset:auto;
+  width:100%;
+  max-height:calc(100dvh - 2 * var(--modal-gap));
+  border-radius:0;
+  animation:none;
   background:linear-gradient(170deg,#102d85,#1b56bb) fixed;
   color:#fff;
   --ink:#fff;
   --muted:#dbe6ff;
 }
-.case-modal__in--case .case-modal__x{top:12px;background:#fff;color:#102d85}
 .case-modal__body{
   width:min(760px,100%);
   margin-inline:auto;
@@ -163,16 +195,14 @@
 .cm--statistics .cm__gallery-caption{display:none}
 
 @media (min-width:1000px){
-  .case-modal:has(.cm--statistics){padding:0}
   .case-modal__in:has(.cm--statistics){
-    max-height:100dvh;
     --pad-x:48px;
     padding-inline:var(--pad-x);
     background:linear-gradient(173.71deg,#102d85 6.17%,#1b56bb 93.83%) fixed;
   }
   .case-modal__body.cm--statistics .cm__dl{grid-template-columns:minmax(0,1fr) minmax(0,40.5%)}
   .cm--statistics .cm__compare figcaption{text-align:center}
-  .cm--statistics .cm__nav{right:max(calc((100vw - 1440px) / 2 + 48px),48px)}
+  .cm--statistics .cm__nav{right:max(calc((100vw - 1440px) / 2 + 48px),calc(var(--modal-gap) + 48px))}
   .cm--statistics .cm__img{
     width:min(921px,calc(100% + 121px));
     max-width:calc(100vw - 48px);
