@@ -354,10 +354,10 @@ document.documentElement.classList.add('js');
   // тогда × просто убирает адрес кейса и закрывает модалку (правка 22.11)
   let inside = false;
   addEventListener('hashchange', () => { inside = true; route(); }); route();
-  const close = () => { if (inside && CASES[location.hash.slice(1)]) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); } };
+  const close = event => { if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); if (inside && CASES[location.hash.slice(1)]) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); } };
   $('.case-modal__x').addEventListener('click', close);
-  modal.addEventListener('click', e => { if (e.target === modal) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+  modal.addEventListener('click', e => { if (e.target === modal) close(e); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(e); });
 }
 
 /* 24.11 · перенесено из теста. В test/ это делает test/fit.js — там не дублируем */

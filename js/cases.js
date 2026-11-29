@@ -93,7 +93,7 @@ window.openCaseModal = function (modal, body, id) {
     const caption = gallery.querySelector('.cm__gallery-caption');
     const desktop = matchMedia('(min-width: 1000px)');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let current = 1;
+    let current = 1, scrollTimer;
 
     slides.forEach(slide => {
       const image = slide.querySelector('img');
@@ -113,24 +113,38 @@ window.openCaseModal = function (modal, body, id) {
         track.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - track.clientWidth) / 2, behavior });
       }
     };
-    const step = direction => {
-      if (!desktop.matches) {
-        const center = track.scrollLeft + track.clientWidth / 2;
-        current = slides.reduce((best, slide, i) =>
-          Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center) <
-          Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - center) ? i : best, 0);
-      }
-      const index = desktop.matches ? (current + direction + slides.length) % slides.length : current + direction;
-      show(index, motion.matches ? 'instant' : 'smooth');
+    const nearestSlide = () => {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      const distance = slide => Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
+      return slides.reduce((best, slide, i) => distance(slide) < distance(slides[best]) ? i : best, 0);
+    };
+    const step = (direction, event) => {
+      const from = desktop.matches ? current : nearestSlide();
+      const next = desktop.matches ? (from + direction + slides.length) % slides.length
+        : Math.max(0, Math.min(slides.length - 1, from + direction));
+      if (next === from) return;
+      if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn'));
+      show(next, motion.matches ? 'instant' : 'smooth');
     };
     gallery.querySelectorAll('[data-gallery-step]').forEach(button => {
-      button.addEventListener('click', () => step(Number(button.dataset.galleryStep)));
+      button.addEventListener('click', event => step(Number(button.dataset.galleryStep), event));
     });
     track.addEventListener('keydown', event => {
       if (!desktop.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
       event.preventDefault();
-      step(event.key === 'ArrowLeft' ? -1 : 1);
+      step(event.key === 'ArrowLeft' ? -1 : 1, event);
     });
+    track.addEventListener('scroll', () => {
+      if (desktop.matches) return;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        if (modal.hidden || !gallery.isConnected || desktop.matches) return;
+        const next = nearestSlide();
+        if (next === current) return;
+        current = next;
+        if (navigator.userActivation?.hasBeenActive) document.dispatchEvent(new Event('portfolio:turn'));
+      }, 160);
+    }, { passive: true });
     // The visible layout switches between a stack and a scroll track at this breakpoint.
     const relayout = () => { if (gallery.isConnected) show(current, 'instant'); };
     desktop.addEventListener('change', relayout, { signal: modal.caseLayout.signal });

@@ -188,6 +188,7 @@
   font:500 15px/1 var(--text);
 }
 .cm--statistics .cm__lead{font-size:18px;line-height:1.5}
+.case-modal__body.cm--statistics .cm__dl > div{padding:var(--s-12)}
 .case-modal__body.cm--statistics .cm__dl > div,
 .cm--statistics .cm__compare .cm__figure{border-radius:0}
 .cm--statistics .cm__gallery-caption{display:none}
@@ -198,7 +199,6 @@
     padding-inline:var(--pad-x);
     background:linear-gradient(173.71deg,#102d85 6.17%,#1b56bb 93.83%) fixed;
   }
-  .case-modal__body.cm--statistics .cm__dl{grid-template-columns:minmax(0,1fr) minmax(0,40.5%)}
   .cm--statistics .cm__compare figcaption{text-align:center}
   .cm--statistics .cm__nav{right:max(calc((100vw - 1440px) / 2 + 48px),calc(var(--modal-gap) + 48px))}
   .cm--statistics .cm__img{

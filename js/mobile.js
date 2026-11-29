@@ -36,7 +36,7 @@
       if (horiz === null && Math.abs(dx) + Math.abs(e.clientY - sy) > 6) horiz = Math.abs(dx) > Math.abs(e.clientY - sy);
       if (horiz) { c.style.setProperty('--x', dx + 'px'); c.style.setProperty('--rot', dx / 20 + 'deg'); } });
     const up = e => { if (!c.hasPointerCapture(e.pointerId)) return; c.releasePointerCapture(e.pointerId); c.classList.remove('drag');
-      if (Math.abs(dx) > 80 || Math.abs(dx) < 5) { const d = dx < 0 ? -1 : 1; c.style.setProperty('--x', d * 130 + 'vw'); c.style.setProperty('--rot', d * 18 + 'deg'); c.classList.add('out'); layout(); }
+      if (Math.abs(dx) > 80 || Math.abs(dx) < 5) { const d = dx < 0 ? -1 : 1; c.style.setProperty('--x', d * 130 + 'vw'); c.style.setProperty('--rot', d * 18 + 'deg'); c.classList.add('out'); layout(); if (e.type === 'pointerup' && e.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); }
       else { c.style.setProperty('--x', '0px'); c.style.setProperty('--rot', '0deg'); } };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   });
@@ -69,6 +69,6 @@
   // Пришли по прямой ссылке на кейс — × не уводит с сайта «назад», а закрывает модалку на месте
   let inside = false;
   addEventListener('hashchange', () => { inside = true; route(); }); route();
-  const close = () => { if (inside && CASES[location.hash.slice(1)]) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); } };
+  const close = event => { if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); if (inside && CASES[location.hash.slice(1)]) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); } };
   $('.case-modal__x').addEventListener('click', close);
 }

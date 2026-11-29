@@ -8,10 +8,11 @@
     try { enabled = localStorage.getItem(preference) !== 'off'; } catch {}
     let context, hoverTimer, lastCue = -Infinity;
     const buffers = new Map();
-    // Each note is [frequency, start time, duration, amplitude] from the Glow preview.
+    // Each note is [frequency, start time, duration, amplitude].
     const glow = {
       hover: [[880, 0, .15, .13], [1318.51, .019, .19, .044], [1760, .051, .16, .019]],
-      click: [[659.25, 0, .19, .19], [987.77, .024, .23, .09], [1318.51, .062, .20, .041]],
+      open: [[659.25, 0, .19, .19], [987.77, .024, .23, .09], [1318.51, .062, .20, .041]],
+      turn: [[987.77, 0, .15, .115], [659.25, .026, .17, .145]],
     };
 
     const showPreference = () => toggle.setAttribute('aria-pressed', String(enabled));
@@ -60,21 +61,26 @@
       const control = controlFor(event.target);
       if (control?.closest('#contacts') && !control.contains(event.relatedTarget)) clearTimeout(hoverTimer);
     }, { passive: true });
+    const play = type => {
+      clearTimeout(hoverTimer);
+      if (!enabled) return;
+      try {
+        context ||= new Audio();
+        if (context.state === 'running') cue(type);
+        else context.resume().then(() => cue(type)).catch(() => {});
+      } catch {}
+    };
+
+    document.addEventListener('portfolio:turn', () => play('turn'));
     document.addEventListener('click', event => {
       const control = controlFor(event.target);
-      if (!control || !event.isTrusted) return;
-      clearTimeout(hoverTimer);
+      if (!control || !event.isTrusted || control.matches('.case-modal__x, [data-gallery-step]')) return;
       if (control === toggle) {
         enabled = !enabled;
         showPreference();
         try { localStorage.setItem(preference, enabled ? 'on' : 'off'); } catch {}
       }
-      if (!enabled) return;
-      try {
-        context ||= new Audio();
-        if (context.state === 'running') cue('click');
-        else context.resume().then(() => cue('click')).catch(() => {});
-      } catch {}
+      play(control.matches('.cm__nav a, .cm__next a, .pile__tidy, .dc__again') ? 'turn' : 'open');
     }, true);
   }
 }
