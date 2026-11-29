@@ -1,0 +1,73 @@
+@import url("paper-case.css?v=toc");
+
+#modal.case-modal--reader {
+  --modal-gap: 20px;
+  padding-inline: clamp(30px, 8.33vw, 160px);
+}
+
+#modal.case-modal--reader .case-modal__shell {
+  --close-inset: 28px;
+  box-shadow: 0 24px 72px #04144638;
+}
+
+#modal.case-modal--reader .case-modal__in--case {
+  padding-top: 68px;
+  overscroll-behavior: contain;
+}
+
+#modal.case-modal--reader .case-modal__body {
+  width: min(800px, 100%);
+  --cm-section-gap: var(--s-64);
+}
+
+#modal.case-modal--reader [data-i="0"] .cm__h { text-align: center; }
+#modal.case-modal--reader .cm__meta { justify-content: center; }
+
+#modal.case-modal--reader .cm__img {
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+#modal.case-modal--reader .cm__progress { height: 4px; }
+
+#modal.case-modal--reader .cm__sec:has(.cm__gallery) > .cm__h3 {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+#modal.case-modal--reader .cm__gallery-label { display: none; }
+
+@media (min-width: 701px) {
+  #modal.case-modal--reader .cm__nav {
+    right: max(calc(clamp(30px, 8.33vw, 160px) + 18px), calc((100vw - 1440px) / 2 + 18px));
+  }
+
+  #modal.case-modal--reader .case-modal__body {
+    width: min(800px, calc(100% - 72px));
+  }
+}
+
+@media (min-width: 1000px) {
+  #modal.case-modal--reader .cm__gallery-track { aspect-ratio: 800 / 570; }
+  #modal.case-modal--reader .cm__gallery-track .cm__figure {
+    width: 100%;
+  }
+  #modal.case-modal--reader .cm__gallery-track .cm__figure::before,
+  #modal.case-modal--reader .cm__gallery-track .cm__figure::after {
+    display: none;
+  }
+  #modal.case-modal--reader .cm__gallery-controls {
+    position: static;
+    padding-top: var(--s-12);
+  }
+}
+
+@media (max-width: 700px) {
+  #modal.case-modal--reader { --modal-gap: 12px; padding-inline: 0; }
+  #modal.case-modal--reader .case-modal__shell { --close-inset: 18px; }
+  #modal.case-modal--reader .case-modal__in--case { padding-top: 76px; }
+  #modal.case-modal--reader .case-modal__body { --cm-section-gap: var(--s-48); }
+  #modal.case-modal--reader [data-i="0"] .cm__h { padding-inline: 0; }
+}

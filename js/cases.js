@@ -95,7 +95,9 @@ const paperPeriodComparison = `<div class="cm__compare cm__compare--period">
 
 window.openCaseModal = function (modal, body, id) {
   const c = CASES[id]; if (!c) return false;
-  const paper = id === 'case-stat' && new URLSearchParams(location.search).get('case-theme') === 'paper';
+  const theme = new URLSearchParams(location.search).get('case-theme');
+  const reader = id === 'case-stat' && theme === 'reader';
+  const paper = reader || (id === 'case-stat' && theme === 'paper');
   const secs = paper ? c.sections.map(([title, content]) => [
     title,
     content.replace(statMobileComparison, paperComparison).replace(statPeriodComparison, paperPeriodComparison),
@@ -105,6 +107,7 @@ window.openCaseModal = function (modal, body, id) {
   const cover = `<img class="cm__img" src="${c.img}" alt="">`;
   body.classList.toggle('cm--statistics', id === 'case-stat');
   modal.classList.toggle('case-modal--paper', paper);
+  modal.classList.toggle('case-modal--reader', reader);
   body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
@@ -156,7 +159,7 @@ window.openCaseModal = function (modal, body, id) {
       if (next === from) return;
       if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn'));
       show(next, motion.matches ? 'instant' : 'smooth');
-      if (paper && desktop.matches && !motion.matches && event.type === 'click') {
+      if (paper && !reader && desktop.matches && !motion.matches && event.type === 'click') {
         for (const slide of slides) slide.getAnimations().forEach(animation => animation.cancel());
         slides[next].animate([
           { opacity: .72 },

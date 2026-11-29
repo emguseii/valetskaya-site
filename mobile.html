@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="css/ui-sounds.css?v=1">
 <script>
   const caseTheme = new URLSearchParams(location.search).get('case-theme');
-  if (caseTheme === 'light' || caseTheme === 'paper') {
+  if (['light', 'paper', 'reader'].includes(caseTheme)) {
     const preview = document.createElement('link');
     preview.rel = 'stylesheet';
-    preview.href = caseTheme === 'paper' ? 'test/paper-case.css?v=toc' : 'test/light-case.css?v=1';
+    preview.href = { light: 'test/light-case.css?v=1', paper: 'test/paper-case.css?v=toc', reader: 'test/reader-case.css?v=1' }[caseTheme];
     document.head.append(preview);
   }
 </script>
@@ -129,7 +129,7 @@
 
 <script src="js/sky.js?v=11230410"></script>
 <script src="js/eyes.js?v=11230410"></script>
-<script src="js/cases.js?v=paper-toc"></script>
+<script src="js/cases.js?v=reader"></script>
 <script src="js/mobile.js?v=case-cues"></script>
 <script src="js/ui-sounds.js?v=case-cues"></script>
 </body>
