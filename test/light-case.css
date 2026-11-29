@@ -36,7 +36,7 @@
 
 #modal .cm__nav a::before { background: #6c80a4; }
 #modal .cm__nav a.on::before { background: var(--case-light-accent); }
-#modal .cm__progress i { background: #5b7c0b; }
+#modal .cm__progress i { background: var(--blue); }
 #modal :focus-visible { outline-color: var(--case-light-accent); }
 #modal :is(.case-modal__x, .cm__gallery-controls button):hover {
   background: #d7e3f7;
