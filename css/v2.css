@@ -222,8 +222,8 @@ html[data-v="2"] .tag__loop .tag__back{stroke:rgba(255,255,255,.45)}
 /* дырочка бирок — тёмно-синяя точка, как во фрейме */
 html[data-v="2"] .v7:is(.h-fix,.h-old) .tag__hole{background:#0b3aa8;border:0;width:10px;height:10px;left:110px;top:12px}
 /* длинная верёвка во всю страницу: лежит под кейсами и карточками, над небом */
-.longrope{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
-.longrope__p{fill:none;stroke:url(#longGlass);stroke-width:1.5;stroke-linecap:round}
+.longrope{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden}
+.longrope__p{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linecap:round}
 html[data-v="2"] .cases,html[data-v="2"] .about,html[data-v="2"] .cx{position:relative;z-index:1}
 html[data-v="2"] .stage{position:relative;z-index:2}
 /* карточка, на которой висит верёвка: дырочка сверху по центру, не таскается */
@@ -359,7 +359,7 @@ html[data-v="2"] .stage.focus .lines path:not(.on),html[data-v="2"] .v7:is(.h-fi
 /* лого ниже: до окна 40, как во фрейме 290:6454 */
 html[data-v="2"] .name{top:126px}
 /* футер по Figma 243:8877: высота 120, снизу 24, кнопка ↑ 40 */
-html[data-v="2"]{--foot-h:120px}
+html[data-v="2"]{--foot-h:88px}
 html[data-v="2"] .foot{height:120px;padding:0 24px 24px;align-items:flex-end}
 /* раскрытая папка: картинка 328×175 у нижнего края (Figma 290:6321 — Header 54 + Image 175, контент с y 37) */
 html[data-v="2"] .h-fix .big__pv{left:0;top:91px;width:328px;height:175px;border-radius:0 0 25px 25px}
@@ -417,7 +417,9 @@ html[data-v="2"][data-rh=accent] .v7 .lines path.on{stroke:#fff;stroke-width:1.8
 html[data-v="2"] .v7 .stage.focus .lines path.on{stroke:url(#ropeFade)}
 .longrope__p{stroke:rgba(255,255,255,.55)}
 /* футер — поля 48 (Figma 243:8878) */
-html[data-v="2"] .foot{padding:0 48px 48px}
+html[data-v="2"] .foot{height:auto;padding:16px 28px 24px;align-items:center}
+html[data-v="2"] .foot__meta{font-size:14px;line-height:1.45;color:rgba(255,255,255,.9);white-space:normal}
+html[data-v="2"] .foot__up{flex:none;margin-bottom:0}
 /* при ховере папки длинная вертикальная верёвка тоже уходит в прозрачность, как остальные чужие линии */
 .longrope{transition:opacity .3s ease}
 html[data-v="2"]:has(.stage.focus) .longrope{opacity:.3}

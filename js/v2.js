@@ -193,7 +193,7 @@
     const LITE_F = (document.documentElement.dataset.sm || 'now') !== 'now'; let tfKey = '', tfSame = 0, tfRaf = requestAnimationFrame(tf);
     if (LITE_F) document.querySelectorAll('.folder').forEach(f => new MutationObserver(() => { if (f.classList.contains('on') && !tfRaf) tfRaf = requestAnimationFrame(tf); }).observe(f, { attributes: true, attributeFilter: ['class'] })); } }
   { const F = (x, y) => [x - 40, y + 14];
-    const pos = { f1: [142, 630, -4], f3: [1160, 256, -5], f2: [838, 702, 7], t1: [45, 267, -4], t3: [1097, 517, 4], t2: [518, 663, -6] };
+    const pos = { f1: [142, 630, 0], f3: [1160, 256, 0], f2: [838, 702, 0], t1: [45, 267, -3], t3: [1097, 517, 3], t2: [518, 663, -3] };
     for (const [id, [l, t, r]] of Object.entries(pos)) { const n = document.getElementById(id); if (!n) continue;
       n.style.left = l + 'px'; n.style.top = t + 'px'; if (id[0] === 't') n.style.setProperty('--r', r + 'deg'); else n.style.rotate = r + 'deg'; }
     const fm = document.querySelector('#f1 .folder__m'); if (fm) fm.textContent = 'NEW раздел';
@@ -262,33 +262,31 @@
   card.addEventListener('pointerdown', e => { if (e.button > 0) return; free(true); });
   document.querySelector('.pile__tidy')?.addEventListener('click', () => free(false));
   const svg = document.createElementNS(NS, 'svg'); svg.classList.add('longrope'); svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = '<defs><linearGradient id="longGlass" gradientUnits="userSpaceOnUse" spreadMethod="reflect" x1="0" y1="0" x2="0" y2="420"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#e9f2ff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#cfe0ff" stop-opacity=".35"/><stop offset=".85" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient></defs><path class="longrope__p" pathLength="1" style="stroke-dasharray:1 1;stroke-dashoffset:1"/>';
+  svg.innerHTML = '<path class="longrope__p"/>';
   document.body.prepend(svg);
-  const path = svg.querySelector('path'), grad = svg.querySelector('#longGlass');
-  const draw = () => { const win = document.querySelector('.win'), hole = card.querySelector('.card__hole'); if (!win || !hole) return;
-    svg.setAttribute('height', 0); svg.setAttribute('width', 0); // иначе верёвка сама держит высоту страницы → лишний отступ под футером после ↺
-    const W = document.documentElement.scrollWidth, H = document.documentElement.scrollHeight, sy = scrollY, sx = scrollX;
-    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const w = win.getBoundingClientRect(), h = hole.getBoundingClientRect();
-    const a = { x: w.left + w.width / 2 + sx, y: w.bottom + sy - 2 }, b = { x: h.left + h.width / 2 + sx, y: h.top + h.height / 2 + sy };
-    // путь (её правка 22:10): в блоке кейсов верёвка идёт строго по центральной оси — это якорь, по ней выровнены кейсы;
-    // выше — плавный спуск от окна к оси, ниже — плавный подход к дырочке карточки
-    const nc = document.querySelector('.nc'), r = nc ? nc.getBoundingClientRect() : null;
-    const cx = r ? r.left + r.width / 2 + sx : a.x, top = r ? r.top + sy : a.y + 200, bot = r ? r.bottom + sy : b.y - 200;
-    const k1 = Math.min(160, (top - a.y) / 2), k2 = Math.min(220, (b.y - bot) / 2), f = n => n.toFixed(1);
-    // начало чуть извилистое, как было нарисовано (её правка 10:06): лёгкая S-волна ±18 px под окном, дальше — строго по оси
-    // начало чуть извилистое — S-волна ±18 px под окном, дальше строго по оси (её выбор 25.11, 10:32: «как было»)
-    // 25.11 12:16 (её правка): волна только под окном — к нижнему стикеру первого экрана верёвка уже на оси, дальше строго прямая
-    const nodesB = Math.max(...[...document.querySelectorAll('.stage .node')].map(n => n.getBoundingClientRect().bottom + sy).filter(Number.isFinite), a.y + 300);
-    const HH = top - a.y, s1 = Math.min(150, HH / 3), e = Math.min(top, Math.max(a.y + s1 + 80, nodesB)), m = (e - a.y - s1) * .5;
-    const d = `M${f(a.x)} ${f(a.y)} C${f(a.x)} ${f(a.y + s1 * .5)} ${f(a.x + 18)} ${f(a.y + s1 * .5)} ${f(a.x + 18)} ${f(a.y + s1)} C${f(a.x + 18)} ${f(a.y + s1 + m)} ${f(cx)} ${f(e - m)} ${f(cx)} ${f(e)} L${f(cx)} ${f(bot)} C${f(cx)} ${f(bot + k2)} ${f(b.x)} ${f(b.y - k2)} ${f(b.x)} ${f(b.y)}`;
-    path.setAttribute('d', d); grad.setAttribute('y1', a.y); grad.setAttribute('y2', a.y + 420);
-    path.style.strokeWidth = (1.5 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1)).toFixed(2); }; // толщина как у верёвок сцены (1,5 × масштаб)
-  // 25.11: длинная верёвка тоже вырастает из глаз — вместе с остальными линиями (web.js: линии стартуют через 360 мс после загрузки)
-  const grow = () => { const p = svg.querySelector('path'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { p.style.strokeDashoffset = 0; return; }
-    draw(); const dur = p.getTotalLength() / (window.ROPE_V || .8); // та же скорость на экране, что у верёвок первого экрана (web.js)
-    p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: dur, delay: 360, easing: 'linear', fill: 'forwards' }); };
-  if (document.readyState === 'complete') grow(); else addEventListener('load', grow);
+  const path = svg.querySelector('path');
+  const draw = () => {
+    const cases = document.querySelector('.nc'), firstCase = cases?.querySelector('.nc__big--1');
+    const hole = card.querySelector('.card__hole');
+    if (!firstCase || !hole) return;
+    svg.setAttribute('height', 0);
+    svg.setAttribute('width', 0);
+    const width = document.documentElement.clientWidth, height = document.documentElement.scrollHeight;
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+    const caseBounds = cases.getBoundingClientRect(), holeBounds = hole.getBoundingClientRect();
+    const x = caseBounds.left + caseBounds.width / 2 + scrollX;
+    const top = firstCase.getBoundingClientRect().top + scrollY;
+    const bottom = caseBounds.bottom + scrollY;
+    const endX = holeBounds.left + holeBounds.width / 2 + scrollX;
+    const endY = holeBounds.top + holeBounds.height / 2 + scrollY;
+    const bend = Math.min(220, Math.max(0, (endY - bottom) / 2));
+    path.setAttribute('d', `M${x} ${top} V${bottom} C${x} ${bottom + bend} ${endX} ${endY - bend} ${endX} ${endY}`);
+    path.style.strokeWidth = (1.5 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1)).toFixed(2);
+  };
+  draw();
   let t; const later = () => { clearTimeout(t); t = setTimeout(draw, 80); };
   addEventListener('load', draw); addEventListener('resize', later); new ResizeObserver(later).observe(document.body);
   document.querySelectorAll('img').forEach(i => i.addEventListener('load', later, { once: true }));
