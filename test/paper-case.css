@@ -14,8 +14,6 @@
 
 #modal.case-modal--paper :is(.cm__h, .cm__next a) { color: var(--blue); }
 #modal.case-modal--paper .cm__h3 { color: var(--muted); }
-#modal.case-modal--paper .cm__nav { display: none; }
-#modal.case-modal--paper .cm__progress i { background: #657e16; }
 #modal.case-modal--paper .case-modal__x { background: var(--chip); color: var(--white); }
 #modal.case-modal--paper :focus-visible { outline-color: var(--blue); }
 
@@ -141,4 +139,79 @@
 @media (max-width: 700px) {
   #modal.case-modal--paper .cm__dl dd { font-size: 16px; }
   #modal.case-modal--paper :is(.cm__compare figcaption, .cm__gallery figcaption, .cm__gallery-label, .cm__compare-label) { font-size: 11px; }
+}
+
+/* Section dots expand into the full contents list on hover or keyboard focus. */
+@media (min-width: 701px) {
+  #modal.case-modal--paper .cm__nav {
+    --toc-width: min(294px, calc(100vw - 120px));
+    right: max(calc((100vw - 1440px) / 2 + 24px), calc(var(--modal-gap) + 18px));
+    gap: 0;
+    isolation: isolate;
+  }
+
+  #modal.case-modal--paper .cm__nav::before {
+    content: "";
+    position: absolute;
+    inset: -16px 24px -16px auto;
+    width: var(--toc-width);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 16px 40px #17294026;
+    opacity: 0;
+    visibility: hidden;
+    z-index: -1;
+  }
+
+  #modal.case-modal--paper .cm__nav a {
+    width: 28px;
+    height: 28px;
+    flex: none;
+  }
+
+  #modal.case-modal--paper .cm__nav a::before {
+    inset: 50% 2px auto auto;
+    width: 6px;
+    height: 6px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: #c9c9c3;
+    transition: background .15s ease-out, scale .15s ease-out;
+  }
+
+  #modal.case-modal--paper .cm__nav a.on::before {
+    background: #30302c;
+    scale: 1.3;
+  }
+
+  #modal.case-modal--paper .cm__nav a span {
+    inset: 0 24px 0 auto;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: var(--toc-width);
+    padding: 0 20px;
+    background: transparent;
+    border-radius: 0;
+    color: #666662;
+    font: 400 14px/1.1 var(--text);
+    white-space: normal;
+    visibility: hidden;
+  }
+
+  #modal.case-modal--paper .cm__nav a:is(.on, :hover, :focus-visible) span {
+    color: #30302c;
+    font-weight: 600;
+  }
+
+  #modal.case-modal--paper .cm__nav:is(:hover, :focus-within)::before,
+  #modal.case-modal--paper .cm__nav:is(:hover, :focus-within) a span {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #modal.case-modal--paper .cm__nav a::before { transition: none; }
 }

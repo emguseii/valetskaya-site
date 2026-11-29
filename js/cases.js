@@ -105,7 +105,7 @@ window.openCaseModal = function (modal, body, id) {
   const cover = `<img class="cm__img" src="${c.img}" alt="">`;
   body.classList.toggle('cm--statistics', id === 'case-stat');
   modal.classList.toggle('case-modal--paper', paper);
-  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${['Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
+  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper ? cover + lead : lead + cover}</section>
@@ -197,7 +197,12 @@ window.openCaseModal = function (modal, body, id) {
     const max = scroller.scrollHeight - scroller.clientHeight; bar.style.transform = `scaleX(${max > 0 ? Math.max(0, Math.min(1, scroller.scrollTop / max)) : 1})`;
     let cur = 0; sections.forEach((s, i) => { if (sectionTop(s) - scroller.clientHeight * .35 <= scroller.scrollTop) cur = i; });
     if (scroller.scrollTop >= max - 2) cur = sections.length - 1;
-    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    links.forEach((a, i) => {
+      const active = i === cur;
+      a.classList.toggle('on', active);
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
   };
   scroller.onscroll = upd; upd();
   links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scroller.scrollTo({ top: sectionTop(sections[i]) - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); });
