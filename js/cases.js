@@ -8,6 +8,7 @@ const statGallery = (label, slides) => `<div class="cm__gallery" aria-label="${l
   </div>
   <div class="cm__gallery-controls">
     <button type="button" data-gallery-step="-1" aria-label="Предыдущий экран">←</button>
+    <span class="cm__gallery-caption" aria-live="polite"></span>
     <button type="button" data-gallery-step="1" aria-label="Следующий экран">→</button>
   </div>
 </div>`;
@@ -77,44 +78,76 @@ window.openCaseModal = function (modal, body, id) {
   const c = CASES[id]; if (!c) return false;
   const secs = c.sections || [];
   body.classList.toggle('cm--statistics', id === 'case-stat');
-  body.innerHTML = `<div class="cm__progress" aria-hidden="true"><i></i></div>
-    <nav class="cm__nav" aria-label="Разделы кейса">${['Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
+  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${['Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${c.meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       <p class="cm__lead">${c.lead}</p><img class="cm__img" src="${c.img}" alt=""></section>
     ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     ${c.next ? `<footer class="cm__next"><a href="#${c.next.id}">Следующий кейс · ${c.next.title} →</a></footer>` : ''}`;
+  modal.caseLayout?.abort();
+  modal.caseLayout = new AbortController();
   modal.hidden = false;
   body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');
     const slides = [...track.children];
-    const goTo = (index, behavior) => {
-      const slide = slides[Math.max(0, Math.min(slides.length - 1, index))];
-      track.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - track.clientWidth) / 2, behavior });
-    };
-    goTo(1, 'instant');
-    gallery.querySelectorAll('[data-gallery-step]').forEach(button => {
-      button.addEventListener('click', () => {
-        const step = Number(button.dataset.galleryStep);
-        const center = track.scrollLeft + track.clientWidth / 2;
-        const current = slides.reduce((best, slide, index) =>
-          Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center) <
-          Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - center) ? index : best, 0);
-        goTo(current + step, matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
-      });
+    const caption = gallery.querySelector('.cm__gallery-caption');
+    const desktop = matchMedia('(min-width: 1000px)');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 1;
+
+    slides.forEach(slide => {
+      const image = slide.querySelector('img');
+      slide.style.setProperty('--slide-image', `url("${image.src}")`);
     });
+    const show = (index, behavior) => {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => {
+        slide.dataset.position = i === current ? 'current' :
+          (i + 1) % slides.length === current ? 'previous' : 'next';
+        if (desktop.matches && i !== current) slide.setAttribute('aria-hidden', 'true');
+        else slide.removeAttribute('aria-hidden');
+      });
+      caption.textContent = slides[current].querySelector('figcaption').textContent;
+      if (!desktop.matches) {
+        const slide = slides[current];
+        track.scrollTo({ left: slide.offsetLeft + (slide.offsetWidth - track.clientWidth) / 2, behavior });
+      }
+    };
+    const step = direction => {
+      if (!desktop.matches) {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        current = slides.reduce((best, slide, i) =>
+          Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center) <
+          Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - center) ? i : best, 0);
+      }
+      const index = desktop.matches ? (current + direction + slides.length) % slides.length : current + direction;
+      show(index, motion.matches ? 'instant' : 'smooth');
+    };
+    gallery.querySelectorAll('[data-gallery-step]').forEach(button => {
+      button.addEventListener('click', () => step(Number(button.dataset.galleryStep)));
+    });
+    track.addEventListener('keydown', event => {
+      if (!desktop.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    // The visible layout switches between a stack and a scroll track at this breakpoint.
+    const relayout = () => { if (gallery.isConnected) show(current, 'instant'); };
+    desktop.addEventListener('change', relayout, { signal: modal.caseLayout.signal });
+    show(current, 'instant');
   });
   document.documentElement.style.overflow = 'hidden';
   const scroller = modal.querySelector('.case-modal__in'); scroller.scrollTop = 0;
   scroller.focus({ preventScroll: true });
-  const bar = body.querySelector('.cm__progress i'), links = [...body.querySelectorAll('.cm__nav a')], sections = [...body.querySelectorAll('.cm__sec')];
+  const bar = modal.querySelector('.cm__progress i'), links = [...body.querySelectorAll('.cm__nav a')], sections = [...body.querySelectorAll('.cm__sec')];
+  const sectionTop = section => section.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
   const upd = () => {
-    const max = scroller.scrollHeight - scroller.clientHeight; bar.style.transform = `scaleX(${max > 0 ? scroller.scrollTop / max : 1})`;
-    let cur = 0; sections.forEach((s, i) => { if (s.offsetTop - scroller.clientHeight * .35 <= scroller.scrollTop) cur = i; });
+    const max = scroller.scrollHeight - scroller.clientHeight; bar.style.transform = `scaleX(${max > 0 ? Math.max(0, Math.min(1, scroller.scrollTop / max)) : 1})`;
+    let cur = 0; sections.forEach((s, i) => { if (sectionTop(s) - scroller.clientHeight * .35 <= scroller.scrollTop) cur = i; });
     if (scroller.scrollTop >= max - 2) cur = sections.length - 1;
     links.forEach((a, i) => a.classList.toggle('on', i === cur));
   };
   scroller.onscroll = upd; upd();
-  links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scroller.scrollTo({ top: sections[i].offsetTop - 24, behavior: 'smooth' }); });
+  links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scroller.scrollTo({ top: sectionTop(sections[i]) - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); });
   return true;
 };
