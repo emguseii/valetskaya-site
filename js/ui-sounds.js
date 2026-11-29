@@ -6,23 +6,19 @@
     const controls = 'a[href], button, summary, [role="button"]';
     let enabled = true;
     try { enabled = localStorage.getItem(preference) !== 'off'; } catch {}
-    let context, hoverTimer, lastSound = -Infinity;
-    const buffers = new Map();
+    let context, buffer;
 
     const showPreference = () => toggle.setAttribute('aria-pressed', String(enabled));
     showPreference();
     toggle.hidden = false;
 
-    const cue = (type) => {
+    const cue = () => {
       if (!enabled || context?.state !== 'running' || document.hidden) return;
-      const now = context.currentTime;
-      if (type === 'hover' && now - lastSound < .12) return;
-      if (!buffers.has(type)) {
-        const click = type === 'click';
-        const duration = click ? .19 : .14;
-        const frequency = click ? 587.33 : 783.99;
-        const volume = click ? .085 : .052;
-        const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
+      if (!buffer) {
+        const duration = .19;
+        const frequency = 587.33;
+        const volume = .085;
+        buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
         const samples = buffer.getChannelData(0);
         for (let i = 0; i < samples.length; i++) {
           const time = i / context.sampleRate;
@@ -35,35 +31,20 @@
           const overtone = Math.sin(2 * Math.PI * frequency * 1.5 * overtoneTime);
           samples[i] = volume * attack * decay * (.78 * Math.sin(phase) + .22 * shimmer * overtone);
         }
-        buffers.set(type, buffer);
       }
       const source = context.createBufferSource();
-      source.buffer = buffers.get(type);
+      source.buffer = buffer;
       source.connect(context.destination);
       source.start();
-      lastSound = now;
     };
 
     const controlFor = target => {
       const control = target instanceof Element ? target.closest(controls) : null;
       return control && !control.closest(':disabled, [aria-disabled="true"], [inert]') ? control : null;
     };
-    document.addEventListener('pointerover', event => {
-      const control = controlFor(event.target);
-      if (event.pointerType !== 'mouse' || !control?.closest('#contacts') || control.contains(event.relatedTarget)) return;
-      clearTimeout(hoverTimer);
-      if (enabled && context?.state === 'running') {
-        hoverTimer = setTimeout(() => cue('hover'), 70);
-      }
-    }, {passive:true});
-    document.addEventListener('pointerout', event => {
-      const control = controlFor(event.target);
-      if (control && !control.contains(event.relatedTarget)) clearTimeout(hoverTimer);
-    }, {passive:true});
     document.addEventListener('click', event => {
       const control = controlFor(event.target);
       if (!control || !event.isTrusted) return;
-      clearTimeout(hoverTimer);
       if (control === toggle) {
         enabled = !enabled;
         showPreference();
@@ -72,8 +53,8 @@
       if (!enabled) return;
       try {
         context ||= new Audio();
-        if (context.state === 'running') cue('click');
-        else context.resume().then(() => cue('click')).catch(() => {});
+        if (context.state === 'running') cue();
+        else context.resume().then(() => cue()).catch(() => {});
       } catch {}
     }, true);
   }
