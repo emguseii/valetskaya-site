@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест · Статистика · Голубой вариант</title>
+  <script>
+    const entry = innerWidth < 700 ? 'mobile.html' : 'web.html';
+    location.replace('../' + entry + '?case-theme=sky' + (location.hash || '#case-stat'));
+  </script>
+</head>
+<body><a href="../web.html?case-theme=sky#case-stat">Открыть тестовую модалку</a></body>
+</html>

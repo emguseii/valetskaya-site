@@ -95,34 +95,182 @@ const paperPeriodComparison = `<div class="cm__compare cm__compare--period">
 
 window.openCaseModal = function (modal, body, id) {
   const c = CASES[id]; if (!c) return false;
-  const theme = new URLSearchParams(location.search).get('case-theme');
-  const reader = id === 'case-stat' && theme === 'reader';
+  const theme = new URLSearchParams(location.search).get('case-theme') ?? (id === 'case-stat' ? 'window' : null);
+  const sky = id === 'case-stat' && theme === 'sky';
+  const creamStudy = id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy', 'window'].includes(theme);
+  const reader = creamStudy || sky || (id === 'case-stat' && theme === 'reader');
   const paper = reader || (id === 'case-stat' && theme === 'paper');
-  const secs = paper ? c.sections.map(([title, content]) => [
+  let secs = paper ? c.sections.map(([title, content]) => [
     title,
+function enableScreenZoom(body) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'cm-zoom';
+  dialog.setAttribute('aria-label', 'Увеличенный экран');
+  dialog.innerHTML = `
+    <p class="cm-zoom__caption" aria-live="polite"></p>
+    <button type="button" aria-label="Закрыть изображение">×</button>
+    <div class="cm-zoom__viewport" tabindex="0" aria-label="Область изображения"><div class="cm-zoom__image"></div></div>
+    <div class="cm-zoom__toolbar">
+      <button type="button" data-step="-1" aria-label="Предыдущий экран">←</button>
+      <button type="button" data-scale="-1" aria-label="Отдалить">−</button>
+      <output aria-live="polite">100%</output>
+      <button type="button" data-scale="1" aria-label="Приблизить">+</button>
+      <button type="button" data-step="1" aria-label="Следующий экран">→</button>
+    </div>`;
+  body.append(dialog);
+  dialog.querySelector('button').onclick = () => dialog.close();
+  const viewport = dialog.querySelector('.cm-zoom__viewport');
+  const frame = dialog.querySelector('.cm-zoom__image');
+  const centerImage = () => viewport.scrollTo({
+    left: (viewport.scrollWidth - viewport.clientWidth) / 2,
+    top: (viewport.scrollHeight - viewport.clientHeight) / 2,
+    behavior: 'instant',
+  });
+  const updateScale = () => {
+    frame.style.setProperty('--zoom', scale);
+    dialog.querySelector('output').textContent = `${scale * 100}%`;
+    dialog.querySelector('[data-scale="-1"]').disabled = scale <= .75;
+    dialog.querySelector('[data-scale="1"]').disabled = scale >= 3;
+  };
+  let figures, gallery, index, scale;
+  const showFigure = () => {
+    const figure = figures[index];
+    const source = figure.querySelector('.cm__period-screen') || figure.querySelector('img');
+    const content = source.cloneNode(true);
+    frame.classList.toggle('cm__period--before', source.parentElement.classList.contains('cm__period--before'));
+    frame.replaceChildren(content);
+    dialog.querySelector('.cm-zoom__caption').textContent = figure.querySelector('figcaption').textContent;
+    centerImage();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      frame.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    }
+  };
+  const step = direction => {
+    index = (index + direction + figures.length) % figures.length;
+    gallery?.querySelector(`[data-gallery-step="${direction}"]`)?.click();
+    showFigure();
+  };
+  for (const button of dialog.querySelectorAll('[data-step]')) {
+    button.onclick = () => step(Number(button.dataset.step));
+  }
+  for (const button of dialog.querySelectorAll('[data-scale]')) {
+    button.onclick = () => {
+      scale += Number(button.dataset.scale) * .25;
+      updateScale();
+      centerImage();
+    };
+  }
+  dialog.onkeydown = event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      dialog.close();
+    }
+    if (figures.length > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key) && event.target !== viewport) {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  };
+  for (const title of body.querySelectorAll('.cm__frame-title, .cm__compare:not(.cm__compare--period) figcaption, .cm__compare-label')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'cm__zoom-dot';
+    button.setAttribute('aria-label', 'Увеличить изображение: ' + title.textContent);
+    title.append(button);
+    button.onclick = () => {
+      gallery = title.closest('.cm__gallery');
+      const track = gallery?.querySelector('.cm__gallery-track');
+      figures = track ? [...track.children] : [...title.closest('.cm__compare').querySelectorAll('figure')];
+      index = track && track.scrollWidth > track.clientWidth + 1
+        ? figures.reduce((best, slide, i) => Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(figures[best].offsetLeft - track.scrollLeft) ? i : best, 0)
+        : figures.indexOf(gallery?.querySelector('[data-position="current"]') || title.closest('figure'));
+      scale = 1;
+      updateScale();
+      for (const control of dialog.querySelectorAll('[data-step]')) control.hidden = figures.length < 2;
+      showFigure();
+      dialog.showModal();
+      centerImage();
+    };
+    const preview = title.closest('.cm__gallery')?.querySelector('.cm__gallery-track') || title.closest('figure');
+    preview.addEventListener('click', event => {
+      if (event.target.closest('img:not(.cm__period-arrow)')) button.click();
+    });
+  }
+}
+
     content.replace(statMobileComparison, paperComparison).replace(statPeriodComparison, paperPeriodComparison),
   ]) : c.sections;
   const meta = paper ? ['WEB', 'Mobile', 'Продуктовый дизайн'] : c.meta;
   const lead = `<p class="cm__lead">${c.lead}</p>`;
-  const cover = `<img class="cm__img" src="${c.img}" alt="">`;
+  const cover = `<img class="cm__img" src="${sky ? 'test/sky-case/imgImage.png' : c.img}" alt="">`;
   body.classList.toggle('cm--statistics', id === 'case-stat');
   modal.classList.toggle('case-modal--paper', paper);
   modal.classList.toggle('case-modal--reader', reader);
   body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
+  if (sky) {
+    const image = name => `test/sky-case/${name}`;
+    const before = statBefore.replace('assets/cases/statistics/blue-visits.webp', image('imgImage1.png'));
+    const beforeFull = before.replaceAll('Было', 'Стало');
+    secs = secs.map(([title, content]) => {
+      const updated = content
+        .replace('assets/cases/statistics/blue-overview.webp', image('imgImage2.png'))
+        .replace('assets/cases/statistics/blue-mobile-before.webp', image('imgImage3.png'))
+        .replace('assets/cases/statistics/blue-mobile-after.webp', image('imgImage4.png'))
+        .replace('test/paper-case/period-before.png', image('img14051.png'))
+        .replace('test/paper-case/period-after.png', image('imgImage104.png'))
+        .replace('test/paper-case/period-arrow.svg', image('imgArrow.svg'))
+        .replace('test/paper-case/period-arrow.svg', image('imgArrow1.svg'));
+      return [title, content === statBefore ? before + beforeFull : updated];
+    });
+  }
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper ? cover + lead : lead + cover}</section>
     ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     ${c.next ? `<footer class="cm__next"><a href="#${c.next.id}">Следующий кейс · ${c.next.title} →</a></footer>` : ''}`;
   modal.caseLayout?.abort();
+  modal.classList.toggle('case-modal--sky', sky);
+  if (creamStudy) modal.dataset.creamStudy = theme === 'window' ? 'navy' : theme;
+  else delete modal.dataset.creamStudy;
+  modal.classList.toggle('case-modal--windows', id === 'case-stat' && theme === 'window');
   modal.caseLayout = new AbortController();
   modal.hidden = false;
   body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');
     const slides = [...track.children];
     const caption = gallery.querySelector('.cm__gallery-caption');
+  if (id === 'case-stat' && (paper || theme === 'light')) {
+    const contextLink = body.querySelector('.cm__nav a[data-i="2"]');
+    contextLink.setAttribute('aria-label', 'Контекст');
+    contextLink.querySelector('span').textContent = 'Контекст';
+    for (const [section, label] of [[7, 'Локальная библиотека'], [9, 'UX-тесты мобильной навигации']]) {
+      const link = body.querySelector(`.cm__nav a[data-i="${section}"]`);
+      link.setAttribute('aria-label', label);
+      link.querySelector('span').textContent = label;
+    }
+    for (const gallery of body.querySelectorAll('.cm__gallery')) {
+      const section = gallery.closest('.cm__sec');
+      const parent = section.previousElementSibling;
+      const title = document.createElement('h4');
+      title.className = 'cm__frame-title';
+      title.textContent = gallery.getAttribute('aria-label');
+      gallery.prepend(title);
+      parent.append(gallery);
+      if (!section.querySelector('.cm__gallery')) {
+        body.querySelector(`.cm__nav a[data-i="${section.dataset.i}"]`).remove();
+        section.remove();
+      }
+    }
+    modal.classList.add('case-modal--grouped');
+  } else {
+    modal.classList.remove('case-modal--grouped');
+  }
+  if (modal.classList.contains('case-modal--grouped')) {
+    for (const arrow of body.querySelectorAll('[data-gallery-step]')) arrow.innerHTML = '<span aria-hidden="true">↑</span>';
+  }
     if (paper) {
       const label = gallery.getAttribute('aria-label');
+  if (theme === 'window' && id === 'case-stat') enableScreenZoom(body);
       for (const slide of slides) slide.insertAdjacentHTML('afterbegin', `<span class="cm__gallery-label">${label}</span>`);
     }
     const desktop = matchMedia('(min-width: 1000px)');
@@ -154,17 +302,16 @@ window.openCaseModal = function (modal, body, id) {
     };
     const step = (direction, event) => {
       const from = desktop.matches ? current : nearestSlide();
-      const next = desktop.matches ? (from + direction + slides.length) % slides.length
-        : Math.max(0, Math.min(slides.length - 1, from + direction));
+      const next = (from + direction + slides.length) % slides.length;
       if (next === from) return;
       if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn'));
-      show(next, motion.matches ? 'instant' : 'smooth');
-      if (paper && !reader && desktop.matches && !motion.matches && event.type === 'click') {
-        for (const slide of slides) slide.getAnimations().forEach(animation => animation.cancel());
-        slides[next].animate([
-          { opacity: .72 },
-          { opacity: 1 },
-        ], { duration: 150, easing: 'ease-out' });
+      show(next, 'instant');
+      if (!motion.matches) {
+        track.getAnimations().forEach(animation => animation.cancel());
+        track.animate([{ opacity: .55 }, { opacity: 1 }], {
+          duration: 180,
+          easing: 'ease-out',
+        });
       }
     };
     gallery.querySelectorAll('[data-gallery-step]').forEach(button => {
@@ -190,6 +337,7 @@ window.openCaseModal = function (modal, body, id) {
     const relayout = () => { if (gallery.isConnected) show(current, 'instant'); };
     desktop.addEventListener('change', relayout, { signal: modal.caseLayout.signal });
     show(current, 'instant');
+        caption.textContent = slides[current].querySelector("figcaption").textContent;
   });
   document.documentElement.style.overflow = 'hidden';
   const scroller = modal.querySelector('.case-modal__in'); scroller.scrollTop = 0;

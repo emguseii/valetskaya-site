@@ -1,0 +1,73 @@
+@import url("reader-case.css");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap");
+
+#modal.case-modal--sky {
+  --sky-accent: #e03fac;
+  --reader-gutter: 20px;
+  --reader-close-inset: 48px;
+  --paper-card: var(--white);
+  --paper-label: 500 16px/15.345px "IBM Plex Mono", monospace;
+}
+
+#modal.case-modal--sky .case-modal__in--case {
+  background: var(--sky-card);
+  padding-top: 48px;
+}
+
+#modal.case-modal--sky .case-modal__body { --cm-section-gap: var(--s-80); }
+#modal.case-modal--sky [data-i="0"] .cm__h { text-align: start; }
+#modal.case-modal--sky .cm__meta { justify-content: flex-start; margin-top: var(--s-20); }
+#modal.case-modal--sky .cm__meta .chip { background: #062caa5c; }
+#modal.case-modal--sky .case-modal__x { background: var(--case); }
+#modal.case-modal--sky .cm__h3 {
+  color: var(--sky-accent);
+  font-size: clamp(27px, 4vw, 36px);
+  letter-spacing: -.02em;
+}
+#modal.case-modal--sky .cm__sec p { line-height: 1.4; }
+#modal.case-modal--sky .cm__dl {
+  margin-top: var(--s-24);
+  gap: var(--s-12);
+}
+#modal.case-modal--sky .cm__dl dd {
+  color: var(--ink);
+  font: 400 17px/1.2 var(--text);
+  letter-spacing: 0;
+}
+#modal.case-modal--sky .cm__dl dd a { color: inherit; }
+#modal.case-modal--sky :is(.cm__dl dt, figcaption, .cm__gallery-label, .cm__compare-label) {
+  color: var(--ink);
+}
+#modal.case-modal--sky .cm__dl dt {
+  color: #000;
+  letter-spacing: 0;
+  opacity: .6;
+}
+#modal.case-modal--sky .cm__gallery-label { display: block; }
+#modal.case-modal--sky .cm__gallery { margin-top: var(--s-24); }
+#modal.case-modal--sky .cm__gallery-controls button {
+  background: #f8e0ef;
+  color: var(--sky-accent);
+}
+#modal.case-modal--sky .cm__period--after .cm__period-arrow { rotate: none; }
+
+@media (min-width: 1000px) {
+  #modal.case-modal--sky .cm__img { width: min(921px, calc(100% + 121px)); }
+  #modal.case-modal--sky .cm__gallery-controls {
+    position: absolute;
+    inset: 0 8px;
+    padding: 0;
+  }
+  #modal.case-modal--sky [data-i="3"] .cm__gallery:first-of-type .cm__gallery-track { aspect-ratio: 800 / 444; }
+}
+
+@media (min-width: 701px) {
+  #modal.case-modal--sky [data-i="8"] .cm__dl > div {
+    padding-block: var(--s-32);
+  }
+}
+
+@media (max-width: 700px) {
+  #modal.case-modal--sky .case-modal__in--case { padding-top: 76px; }
+  #modal.case-modal--sky .case-modal__body { --cm-section-gap: var(--s-48); }
+}

@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=11230410">
 <link rel="stylesheet" href="css/mobile.css?v=footer1">
-<link rel="stylesheet" href="css/modal.css?v=case-cues">
+<link rel="stylesheet" href="css/modal.css?v=case-buttons-centered">
 <link rel="stylesheet" href="css/ui-sounds.css?v=1">
 <script>
-  const caseTheme = new URLSearchParams(location.search).get('case-theme');
-  if (['light', 'paper', 'reader'].includes(caseTheme)) {
+  const caseTheme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
+  if (['light', 'paper', 'reader', 'sky', 'lines', 'white', 'bluewash', 'navy', 'window'].includes(caseTheme)) {
     const preview = document.createElement('link');
     preview.rel = 'stylesheet';
-    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress' }[caseTheme];
+    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=window-release', white: 'test/cream-study.css?v=window-release', bluewash: 'test/cream-study.css?v=window-release', navy: 'test/cream-study.css?v=window-release', window: 'test/cream-study.css?v=window-release' }[caseTheme];
     document.head.append(preview);
   }
 </script>
@@ -129,7 +129,7 @@
 
 <script src="js/sky.js?v=11230410"></script>
 <script src="js/eyes.js?v=11230410"></script>
-<script src="js/cases.js?v=reader"></script>
+<script src="js/cases.js?v=window-release"></script>
 <script src="js/mobile.js?v=case-cues"></script>
 <script src="js/ui-sounds.js?v=case-cues"></script>
 </body>

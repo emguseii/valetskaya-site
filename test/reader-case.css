@@ -2,11 +2,13 @@
 
 #modal.case-modal--reader {
   --modal-gap: 20px;
-  padding-inline: clamp(30px, 8.33vw, 160px);
+  --reader-gutter: clamp(30px, 8.33vw, 160px);
+  --reader-close-inset: 28px;
+  padding-inline: var(--reader-gutter);
 }
 
 #modal.case-modal--reader .case-modal__shell {
-  --close-inset: 28px;
+  --close-inset: var(--reader-close-inset);
   box-shadow: 0 24px 72px #04144638;
 }
 
@@ -40,8 +42,18 @@
 #modal.case-modal--reader .cm__gallery-label { display: none; }
 
 @media (min-width: 701px) {
+  #modal.case-modal--reader {
+    --reader-close-size: 48px;
+  }
+
+  #modal.case-modal--reader .case-modal__x {
+    width: var(--reader-close-size);
+    height: var(--reader-close-size);
+  }
+
   #modal.case-modal--reader .cm__nav {
-    right: max(calc(clamp(30px, 8.33vw, 160px) + 18px), calc((100vw - 1440px) / 2 + 18px));
+    /* The center of each dot is 5px from the navigation's right edge. */
+    right: calc(max(var(--reader-gutter), (100vw - 1440px) / 2) + var(--reader-close-inset) + var(--reader-close-size) / 2 - 5px);
   }
 
   #modal.case-modal--reader .case-modal__body {
