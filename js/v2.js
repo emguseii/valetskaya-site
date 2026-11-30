@@ -153,7 +153,7 @@
   // лаймовые год и тип — слева от оси, название — от оси вправо; между блоками названий 154
   const sm = (mod, img, lime, h, coverFirst) => { const cv = `<span class="nc2s__cv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span>`;
     const tx = `<b class="nc2s__lime">${lime}</b><b class="nc2s__t">${h}</b>`;
-    return `<div class="nc2s nc2s--${mod}">${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</div>`; };
+    return `<button type="button" class="nc2s nc2s--${mod}" data-locked ${mod === 'mw' ? 'data-nda' : ''}>${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</button>`; };
   const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
   const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
     sm('mw', 'mediawall-v4', '20<br>26', 'Медиастена<br>профиля<br>(NDA)') +
@@ -241,22 +241,21 @@
     addEventListener('resize', schedule);
   } }
   { const F = (x, y) => [x - 40, y + 14];
-    const pos = { f1: [142, 630, 0], f3: [1160, 256, 0], f2: [838, 702, 0], t1: [45, 267, -3], t3: [1097, 517, 3], t2: [518, 663, -3] };
+    const pos = { f1: [142, 630, 0], f3: [1160, 256, 0], f2: [838, 702, 0], t1: [170, 267, -3], t3: [1162, 517, 3], t2: [518, 663, -3] };
     for (const [id, [l, t, r]] of Object.entries(pos)) { const n = document.getElementById(id); if (!n) continue;
       n.style.left = l + 'px'; n.style.top = t + 'px'; if (id[0] === 't') n.style.setProperty('--r', r + 'deg'); else n.style.rotate = r + 'deg'; }
-    const fm = document.querySelector('#f1 .folder__m'); if (fm) fm.textContent = 'NEW раздел';
     const bh = (id, html) => { const b = document.querySelector('#' + id + ' .big__h'); if (b) b.innerHTML = html; };
     // картинка раскрытой папки — её экспорт из компонента (Figma 290:6321 и др.): 328×175 внизу папки
     for (const [id, img] of [['f1', 'folder-stat'], ['f2', 'folder-path'], ['f3', 'folder-car']]) { const pv = document.querySelector('#' + id + ' .big__pv');
       if (pv) pv.innerHTML = '<img class="big__full" src="assets/' + img + '.webp" alt="" loading="lazy">'; }
     bh('f1', '<em>Редизайн</em> раздела на&nbsp;web и&nbsp;mobile'); bh('f3', '<em>4 A/B‑теста</em> реком блока в&nbsp;ленте');
     // верёвки — её кривые из фрейма (одна чуть опущена, чтобы раскрытая «Статистика» не перекрывала верхнюю линию)
-    const R = { t1: ['matrix(.9382 -.3461 .3461 .9382 198.9531 247.1182)', 'M0 27.586C60.511-4.986 134.313-17.589 156.847 40.139 210.553 177.725-48.902 250.232 41.914 332.958 99.928 385.805 138.791 261.893 232.567 341.993 300.649 400.146 346.464 364.072 356.523 354.139'],
+    const R = { t1: ['translate(40 -14)', 'M615 464C554 553 358 502 346 395 340 340 329 299 293 287'],
       t2: ['translate(656.6641 447)', 'M77.334 0C162.334 112.5-72.264 134.6 23.336 233'],
       f3: ['translate(828 285.6592)', 'M0 166.841C324 401.341 241.5-76.659 421.5 10.841'],
       f1: ['matrix(-.8776 .4793 .4793 .8776 714.6836 444.7695)', 'M0 11.087C54.239 106.231 113.553-16.745 183.595 1.974 253.328 20.611 260.181 96.308 337.237 98.663 371.947 99.723 434.631 80.882 436.04 21.916'],
       f2: ['matrix(.9382 -.3461 .3461 .9382 755.6328 450.6348)', 'M.39 0C91.848 149.379-95.727 194.15 74.773 314.15'],
-      t3: ['translate(802.5 454)', 'M0 0C21 47.167 70.5 132.469 163 126 322 114.881 340-94 455.5 71.5'] };
+      t3: ['translate(802.5 454)', 'M0 0C21 47.167 70.5 132.469 163 126 332 114.881 405-94 520.5 71.5'] };
     for (const [id, [tr, d]] of Object.entries(R)) { const p = document.querySelector('.lines path[data-to="' + id + '"]'); if (!p) continue;
       p.setAttribute('transform', 'translate(-40 14) ' + tr); p.setAttribute('d', d); }
     // 25.11 (её схема 326:7309): каждая верёвка начинается у глаз и растёт к своему узлу. Перестраиваем путь по точкам в координатах сцены
@@ -373,3 +372,10 @@
 })();
 // первый экран собран — показываем (до этого скрыт классом v2-boot из <head>, чтобы не мелькала старая разметка)
 document.documentElement.classList.remove('v2-boot');
+
+
+if (window.PROD) {
+  document.querySelectorAll('.nc__cv img, .nc2s__cv img, .folder .big img').forEach(image => {
+    image.src = 'assets/case-placeholder.svg';
+  });
+}

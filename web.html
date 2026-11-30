@@ -8,17 +8,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Geist:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=11230410">
 <link rel="stylesheet" href="css/web.css?v=11242345">
-<link rel="stylesheet" href="css/modal.css?v=case-buttons-centered">
+<link rel="stylesheet" href="css/modal.css?v=release-notifications">
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.35'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=folder-join">
+<link rel="stylesheet" href="css/v2.css?v=release-notifications">
 <link rel="stylesheet" href="css/ui-sounds.css?v=1">
 <script>
   const caseTheme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
   if (['light', 'paper', 'reader', 'sky', 'lines', 'white', 'bluewash', 'navy', 'window'].includes(caseTheme)) {
     const preview = document.createElement('link');
     preview.rel = 'stylesheet';
-    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=window-release', white: 'test/cream-study.css?v=window-release', bluewash: 'test/cream-study.css?v=window-release', navy: 'test/cream-study.css?v=window-release', window: 'test/cream-study.css?v=window-release' }[caseTheme];
+    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=release-notifications', white: 'test/cream-study.css?v=release-notifications', bluewash: 'test/cream-study.css?v=release-notifications', navy: 'test/cream-study.css?v=release-notifications', window: 'test/cream-study.css?v=release-notifications' }[caseTheme];
     document.head.append(preview);
   }
 </script>
@@ -61,23 +61,23 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     <a class="node folder" id="f1" href="#case-stat" style="left:187px;top:566px">
       <span class="ic"><svg class="ic__back" viewBox="0 0 120 95.1"><path d="M9.06 0H43.02C47.55 0 49.81 2.26 52.08 5.66L55.47 10.19C56.6 11.32 58.87 12.45 61.13 12.45H110.94C115.47 12.45 120 16.98 120 21.51V86.04C120 90.57 115.47 95.09 110.94 95.09H9.06C4.53 95.09 0 90.57 0 86.04V9.06C0 4.53 4.53 0 9.06 0Z"/></svg>
         <img class="ic__in" src="assets/in-stat.webp" alt="" style="left:-2px;top:-8px;width:128px"><i class="ic__front"></i></span>
-      <b class="folder__t">Статистика</b><span class="folder__m">8 статистик → 1</span>
+      <b class="folder__t">Статистика ВК</b><span class="folder__m">Единый раздел</span>
       <span class="big" aria-hidden="true"><svg class="big__shape" viewBox="0 0 328 266.1"><path d="M24.75 0H117.58C129.96 0 136.15 6.34 142.34 15.84L151.62 28.51C154.72 31.68 160.91 34.85 167.09 34.85H303.25C315.62 34.85 328 47.52 328 60.19V240.75C328 253.42 315.62 266.09 303.25 266.09H24.75C12.38 266.09 0 253.42 0 240.75V25.34C0 12.67 12.38 0 24.75 0Z"/></svg>
         <b class="big__h"><em>8 статистик → 1</em> раздел на&nbsp;web и&nbsp;mobile</b><span class="big__pv"><img class="big__img" src="assets/case1-cover.webp" alt="" style="--l:40px;--t:100px;--w:250px"></span><img class="big__img big__img--plain" src="assets/case1-cover.webp" alt=""></span>
     </a>
     <a class="node folder" id="f2" href="#case-path" style="left:855px;top:642px">
       <span class="ic"><svg class="ic__back" viewBox="0 0 120 95.1"><path d="M9.06 0H43.02C47.55 0 49.81 2.26 52.08 5.66L55.47 10.19C56.6 11.32 58.87 12.45 61.13 12.45H110.94C115.47 12.45 120 16.98 120 21.51V86.04C120 90.57 115.47 95.09 110.94 95.09H9.06C4.53 95.09 0 90.57 0 86.04V9.06C0 4.53 4.53 0 9.06 0Z"/></svg>
         <img class="ic__in" src="assets/in-path.webp" alt="" style="left:6px;top:4px;width:116px"><i class="ic__front"></i></span>
-      <b class="folder__t">Путь автора</b><span class="folder__m">+16% сообществ</span>
+      <b class="folder__t">Онбординг автора</b><span class="folder__m">Первые шаги</span>
       <span class="big" aria-hidden="true"><svg class="big__shape" viewBox="0 0 328 266.1"><path d="M24.75 0H117.58C129.96 0 136.15 6.34 142.34 15.84L151.62 28.51C154.72 31.68 160.91 34.85 167.09 34.85H303.25C315.62 34.85 328 47.52 328 60.19V240.75C328 253.42 315.62 266.09 303.25 266.09H24.75C12.38 266.09 0 253.42 0 240.75V25.34C0 12.67 12.38 0 24.75 0Z"/></svg>
-        <b class="big__h"><em>+16%</em> оформленных сообществ</b><span class="big__pv"><img class="big__img" src="assets/case2-cover.webp" alt="" style="--l:16px;--t:88px;--w:296px"></span><img class="big__img big__img--plain" src="assets/case2-cover.webp" alt=""></span>
+        <b class="big__h"><em>Путь нового автора</em> в сообществе</b><span class="big__pv"><img class="big__img" src="assets/case2-cover.webp" alt="" style="--l:16px;--t:88px;--w:296px"></span><img class="big__img big__img--plain" src="assets/case2-cover.webp" alt=""></span>
     </a>
     <a class="node folder" id="f3" href="#case-car" style="left:1166px;top:229px">
       <span class="ic"><svg class="ic__back" viewBox="0 0 120 95.1"><path d="M9.06 0H43.02C47.55 0 49.81 2.26 52.08 5.66L55.47 10.19C56.6 11.32 58.87 12.45 61.13 12.45H110.94C115.47 12.45 120 16.98 120 21.51V86.04C120 90.57 115.47 95.09 110.94 95.09H9.06C4.53 95.09 0 90.57 0 86.04V9.06C0 4.53 4.53 0 9.06 0Z"/></svg>
         <img class="ic__in" src="assets/in-car.webp" alt="" style="left:4px;top:-12px;width:118px"><i class="ic__front"></i></span>
-      <b class="folder__t">Карусель</b><span class="folder__m">4 A/B‑теста</span>
+      <b class="folder__t">Карусель</b><span class="folder__m">A/B‑тесты</span>
       <span class="big big--left" aria-hidden="true"><svg class="big__shape" viewBox="0 0 328 266.1"><path d="M24.75 0H117.58C129.96 0 136.15 6.34 142.34 15.84L151.62 28.51C154.72 31.68 160.91 34.85 167.09 34.85H303.25C315.62 34.85 328 47.52 328 60.19V240.75C328 253.42 315.62 266.09 303.25 266.09H24.75C12.38 266.09 0 253.42 0 240.75V25.34C0 12.67 12.38 0 24.75 0Z"/></svg>
-        <b class="big__h"><em>4 A/B‑теста</em> карусели авторов</b><span class="big__pv"><img class="big__img" src="assets/carousel-cover.webp" alt="" style="--l:75px;--t:76px;--w:199px"></span><img class="big__img big__img--car big__img--plain" src="assets/carousel-cover.webp" alt=""></span>
+        <b class="big__h"><em>A/B‑тесты</em> карусели авторов</b><span class="big__pv"><img class="big__img" src="assets/carousel-cover.webp" alt="" style="--l:75px;--t:76px;--w:199px"></span><img class="big__img big__img--car big__img--plain" src="assets/carousel-cover.webp" alt=""></span>
     </a>
 
     <!-- Бирки — её тексты, чуть под углом -->
@@ -99,21 +99,22 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
       <ul class="chips"><li class="chip">Mobile</li></ul>
           </a>
     <a class="case" href="#case-path">
-      <h2 class="case__h"><em>+16%</em> оформленных сообществ авторами</h2>
+      <h2 class="case__h"><em>Путь нового автора</em> от создания сообщества до первых постов</h2>
       <img class="case__img case__img--2" src="assets/case2-card.webp" alt="Карточки онбординга нового автора" loading="lazy">
       <ul class="chips"><li class="chip">Mobile</li></ul>
           </a>
     <a class="case case--car" href="#case-car">
-      <h2 class="case__h"><em>4 A/B‑теста:</em> почему iOS и&nbsp;Android реагировали по‑разному</h2>
+      <h2 class="case__h"><em>«Авторы для вас»:</em> тесты на iOS и Android</h2>
       <div class="case__spin"><img class="case__img case__img--3" src="assets/carousel-card.webp" alt="Карусель «Авторы для вас»" loading="lazy"><video class="case__video" muted loop playsinline preload="none" data-src="assets/carousel-spin.mp4"></video></div>
       <ul class="chips"><li class="chip">iOS</li><li class="chip">Android</li></ul>
           </a>
   </div>
 
   <!-- Другие работы — без заголовка, файлами -->
+  <a class="nc__notifications" href="#case-notifications">Уведомления от&nbsp;сообщества <span>Кейс в&nbsp;работе</span></a>
   <div class="files">
     <button class="file" type="button" data-locked><span class="file__pv"><img src="assets/subs-card.webp" alt=""><span class="chip">В процессе</span></span>
-      <b class="file__t">Подписчики.case</b><span class="file__m">4 шага → 1</span><span class="plate"><b>Кейс в процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
+      <b class="file__t">Подписчики.case</b><span class="file__m">Модерация сообщества</span><span class="plate"><b>Кейс в процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
     <button class="file" type="button" data-locked><span class="file__pv file__pv--ad"><b>AD</b><span class="chip">В процессе</span></span>
       <b class="file__t">Рекламный баннер.case</b><span class="file__m">запуск за&nbsp;3&nbsp;недели</span><span class="plate"><b>Кейс в процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
     <button class="file" type="button" data-locked><span class="file__pv"><img src="assets/cover-nda.webp" alt="" class="file__nda"><span class="chip">NDA</span></span>
@@ -184,9 +185,9 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 
 <script src="js/sky.js?v=11251100"></script>
 <script src="js/eyes.js?v=11230410"></script>
-<script src="js/cases.js?v=window-release"></script>
-<script src="js/web.js?v=case-cues"></script>
-<script src="js/v2.js?v=folder-join"></script>
-<script src="js/ui-sounds.js?v=case-cues"></script>
+<script src="js/cases.js?v=release-notifications"></script>
+<script src="js/web.js?v=release-notifications"></script>
+<script src="js/v2.js?v=release-notifications"></script>
+<script src="js/ui-sounds.js?v=release-notifications"></script>
 </body>
 </html>

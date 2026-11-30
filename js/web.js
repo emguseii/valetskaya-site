@@ -259,6 +259,11 @@ document.documentElement.classList.add('js');
   });
   car.addEventListener('mouseleave', () => { vid.pause(); car.classList.remove('playing'); });
 
+  document.addEventListener('click', event => {
+    const card = event.target.closest('.nc2s[data-locked]');
+    if (card) toast(card.hasAttribute('data-nda') ? 'Покажу на\u00a0созвоне без\u00a0записи' : 'Кейс в\u00a0работе');
+  });
+
   // Закрытые файлы: дёргаются, как неверный пароль, и показывают плашку
   $$('[data-locked]').forEach(f => f.addEventListener('click', () => {
     f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake', 'plate-on');

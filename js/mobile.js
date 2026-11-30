@@ -47,7 +47,7 @@
   $$('[data-locked]').forEach(f => f.addEventListener('click', () => {
     const s = $('small', f); if (!s.dataset.o) s.dataset.o = s.innerHTML;
     f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake', 'plate-on');
-    s.innerHTML = f.hasAttribute('data-nda') ? 'Покажу на&nbsp;созвоне без&nbsp;записи' : 'Дописываю, расскажу на&nbsp;созвоне';
+    s.innerHTML = f.hasAttribute('data-nda') ? 'Покажу на&nbsp;созвоне без&nbsp;записи' : 'Кейс в&nbsp;работе';
     clearTimeout(f._t); f._t = setTimeout(() => { f.classList.remove('plate-on'); s.innerHTML = s.dataset.o; }, 2600);
   }));
   $$('[data-copy-btn]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copyBtn); toast('Почта скопирована'); } catch { toast(b.dataset.copyBtn); } }));

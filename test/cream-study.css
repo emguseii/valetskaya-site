@@ -201,3 +201,10 @@
 
 
 #modal[data-cream-study="navy"] .cm__dl dd a { color: #fff; }
+#modal.case-modal--windows .cm__period-screen > .cm__image-placeholder {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#modal.case-modal--windows .cm__period-arrow[hidden] { display: none; }

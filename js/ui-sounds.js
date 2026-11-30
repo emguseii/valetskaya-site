@@ -12,6 +12,7 @@
     const glow = {
       hover: [[880, 0, .15, .13], [1318.51, .019, .19, .044], [1760, .051, .16, .019]],
       open: [[659.25, 0, .19, .19], [987.77, .024, .23, .09], [1318.51, .062, .20, .041]],
+      locked: [[370, 0, .105, .14], [220, .09, .16, .16]],
       turn: [[987.77, 0, .15, .115], [659.25, .026, .17, .145]],
     };
 
@@ -80,6 +81,7 @@
         showPreference();
         try { localStorage.setItem(preference, enabled ? 'on' : 'off'); } catch {}
       }
+      if (control.matches('[data-locked]')) { play('locked'); return; }
       play(control.matches('.cm__nav a, .cm__next a, .pile__tidy, .dc__again') ? 'turn' : 'open');
     }, true);
   }

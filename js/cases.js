@@ -43,7 +43,7 @@ window.CASES = {
     img: 'assets/cases/statistics/blue-cover.webp',
     next: { id: 'case-path', title: 'Путь нового автора' },
     sections: [
-      ['Коротко', '<dl class="cm__dl"><dt>Задача</dt><dd>Собрать статистику в одном разделе, чтобы автор видел рост сообщества и мог оценить свой контент.</dd><dt>Ограничение</dt><dd>Каждая команда сохраняет свои метрики и развивает свою вкладку.</dd><dt>Моя роль</dt><dd>Структура и навигация, макеты 10 разделов для веба, дизайн приложения и библиотека компонентов.</dd><dt>Результат</dt><dd>Единый раздел вышел на вебе, затем в приложении.</dd></dl>'],
+      ['Коротко', '<dl class="cm__dl"><dt>Задача</dt><dd>Собрать статистику в одном разделе, чтобы автор видел рост сообщества и мог оценить свой контент.</dd><dt>Ограничение</dt><dd>Каждая команда сохраняет свои метрики и развивает свою вкладку.</dd><dt>Моя роль</dt><dd>Структура и навигация, макеты 10 разделов для веба и их адаптация для приложения и библиотека компонентов.</dd><dt>Результат</dt><dd>Единый раздел вышел на вебе, затем в приложении.</dd></dl>'],
       ['Объединение в один раздел', '<p>Чтобы оценить разные форматы контента, автору приходилось открывать отдельные кабинеты. В них различались навигация, графики и названия метрик.</p>'],
       ['Было', statBefore],
       ['Редизайн веб-версии', '<p>Я спроектировала общую навигацию для статистики постов, видео, историй, клипов, товаров и VK Donut. Во вкладке «Общее» автор видит динамику показателей, в «Аудитории» — кто смотрит контент, а из таблицы публикаций может открыть данные отдельной записи.</p>'],
@@ -51,26 +51,39 @@ window.CASES = {
       ['Статистика в приложении', '<p>До редизайна в приложении была сокращённая версия статистики. Для нового раздела я спроектировала навигацию между форматами и адаптировала графики и управление ими под небольшой экран.</p>' + statMobileComparison],
       ['Библиотека для других продуктов', '<p>Собрала графики, таблицы и шаблоны страниц на основе дизайн-системы ВКонтакте. Команды могли добавлять свои метрики, сохраняя общую логику раздела на вебе и в приложении. Позже компоненты использовали в кабинете автора VK Видео и на страницах монетизации.</p>'],
       ['Что получилось', '<dl class="cm__dl"><dt>Релиз</dt><dd>В декабре 2024 года вышел единый раздел на вебе. Затем запустили версию для приложения.</dd><dt>Доступ</dt><dd>Статистику открыли всем сообществам без порога по подписчикам.</dd><dt>Масштаб</dt><dd>Структуру раздела переиспользовали для статистики личных профилей.</dd><dt>Пресса</dt><dd><a href="https://vk.com/press/authors-data-new">Анонс ВКонтакте</a></dd></dl>'],
-      ['Проверка мобильной навигации', '<p>В немодерируемом тесте с участием около 400 человек проверили, как авторы находят скрытые вкладки и выбирают период. После теста лента вкладок стала прокручиваться при нажатии, а календарь перенесли наверх.</p>' + statPeriodComparison],
+      ['Проверка мобильной навигации', '<p>В немодерируемом тесте с администраторами сообществ проверили, как авторы находят скрытые вкладки и выбирают период. После теста лента вкладок стала прокручиваться при нажатии, а календарь перенесли наверх.</p>' + statPeriodComparison],
       ['Что сделала бы иначе', '<p>С самого начала проверяла бы ключевые решения на обеих платформах и заранее договорилась бы о метриках после запуска.</p>']
     ]
   },
   'case-path': {
     h: 'Как помочь новому автору <em>не&nbsp;бросить сообщество</em>',
-    meta: ['Мар — Июл 2025', 'WEB', 'Mobile'],
-    lead: 'Новые авторы бросали создание сообщества на&nbsp;первом шаге, а&nbsp;созданное оставляли пустым, и&nbsp;в&nbsp;рекомендации оно не&nbsp;попадало. Я&nbsp;пересобрала путь: одна форма создания, оформление прямо в&nbsp;сообществе и&nbsp;блок, который даёт автору один шаг за&nbsp;раз.',
+    meta: ['2025', 'WEB', 'Mobile'],
+    lead: 'Я спроектировала путь нового автора от создания сообщества до первых публикаций: одна форма создания, подсказки в самом сообществе и блок, который показывает текущий шаг.',
     img: 'assets/case2-cover.webp',
     sections: [
-      ['Коротко', '<dl class="cm__dl"><dt>Задача</dt><dd>Упростить создание и&nbsp;довести автора до&nbsp;условий попадания в&nbsp;рекомендации.</dd><dt>Ограничение</dt><dd>В&nbsp;рекомендации попадают только оформленные и&nbsp;активные сообщества, а&nbsp;новый автор об&nbsp;этом не&nbsp;знал.</dd><dt>Моя роль</dt><dd>Дизайн всего трека на&nbsp;iOS, Android и&nbsp;вебе: точка входа, флоу создания, контекстный и&nbsp;блочный онбординг, страница загрузки обложки.</dd><dt>Результат</dt><dd>Онбординг на&nbsp;проде на&nbsp;всех платформах, механику перенесли на&nbsp;бизнес-сообщества и&nbsp;веб.</dd></dl>'],
-      ['Что получилось', '<ul class="cm__ul"><li><b>до +16%</b> полностью оформленных сообществ</li><li><b>~+10%</b> авторов дошли до&nbsp;5 постов</li><li><b>+12–14%</b> сообществ готовы к&nbsp;рекомендациям</li></ul>']
+      ['Моя роль', '<p>Вела дизайн трека на iOS, Android и вебе. Вместе с исследователем проверила, как авторы находят создание сообщества. Спроектировала форму создания, оба сценария онбординга и страницу загрузки обложки.</p>'],
+      ['Создание сообщества', '<p>Вместе с продактом сократили обязательную часть до одной формы. В ней остались название, тематика с поиском и переключатель бизнес-инструментов.</p>'],
+      ['Оформление сообщества', '<p>Я добавила подсказки прямо в сообщество. Когда в тесте убрали дополнительные экраны оформления, авторы реже заполняли часть полей. Поэтому в промежуточной версии команда сохранила эти экраны и добавила к ним подсказки.</p>'],
+      ['Первые шаги автора', '<p>Я предложила показывать один шаг за раз: оформить сообщество, сделать первые публикации, набрать подписчиков, затем публиковать регулярно. Следующий шаг открывается после выполнения текущего.</p>'],
+      ['Что получилось', '<p>В сценарии с блочным онбордингом автор после создания и экрана с приглашением друзей попадает в сообщество, где может завершить оформление и начать публиковать.</p>']
     ]
   },
   'case-car': {
-    h: 'Почему один дизайн <em>по&#8209;разному работает</em> на&nbsp;iOS и&nbsp;Android',
-    meta: ['2025 — 2026', 'iOS', 'Android'],
-    lead: 'Блок рекомендаций авторов в&nbsp;новой ленте ронял подписки. За&nbsp;четыре A/B&#8209;теста мы&nbsp;с&nbsp;продактом и&nbsp;аналитиком нашли вариант, который поднимает подписки на&nbsp;Android, и&nbsp;разобрались, почему iOS реагирует иначе.',
+    h: 'Как мы тестировали карусель <em>«Авторы для вас»</em>',
+    meta: ['iOS', 'Android'],
+    lead: 'При обновлении ленты команда проверяла, как дизайн карусели влияет на подписки и переходы в сообщества. Результаты на iOS и Android различались.',
     img: 'assets/carousel-cover.webp',
-    sections: [['Кейс в&nbsp;процессе', '<p>Полную версию расскажу на&nbsp;созвоне.</p>']]
+    sections: [
+      ['Моя роль', '<p>Готовила варианты дизайна карусели. Вместе с продактом и аналитиком разбирала результаты по платформам и формулировала гипотезы для следующих итераций.</p>'],
+      ['Что проверяли', '<p>В серии A/B-тестов команда меняла оформление кнопок, проверяла роль перехода «Показать больше» и сравнивала варианты с крупными карточками.</p>'],
+      ['Что показали тесты', '<p>Крупные карточки дали рост подписок из блока на Android. На iOS команда увидела снижение показов карточек. Одной из гипотез были различия между исходными версиями блока на двух платформах.</p>']
+    ]
+  },
+  'case-notifications': {
+    h: 'Уведомления от сообщества',
+    meta: [],
+    lead: 'Кейс в работе',
+    sections: [],
   }
 };
 
@@ -93,15 +106,6 @@ const paperPeriodComparison = `<div class="cm__compare cm__compare--period">
   </figure>`).join('')}
 </div>`;
 
-window.openCaseModal = function (modal, body, id) {
-  const c = CASES[id]; if (!c) return false;
-  const theme = new URLSearchParams(location.search).get('case-theme') ?? (id === 'case-stat' ? 'window' : null);
-  const sky = id === 'case-stat' && theme === 'sky';
-  const creamStudy = id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy', 'window'].includes(theme);
-  const reader = creamStudy || sky || (id === 'case-stat' && theme === 'reader');
-  const paper = reader || (id === 'case-stat' && theme === 'paper');
-  let secs = paper ? c.sections.map(([title, content]) => [
-    title,
 function enableScreenZoom(body) {
   const dialog = document.createElement('dialog');
   dialog.className = 'cm-zoom';
@@ -198,15 +202,18 @@ function enableScreenZoom(body) {
   }
 }
 
+window.openCaseModal = function (modal, body, id) {
+  const c = CASES[id]; if (!c) return false;
+  const theme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
+  const sky = id === 'case-stat' && theme === 'sky';
+  const windows = theme === 'window';
+  const creamStudy = windows || (id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy'].includes(theme));
+  const reader = creamStudy || sky || (id === 'case-stat' && theme === 'reader');
+  const paper = reader || (id === 'case-stat' && theme === 'paper');
+  let secs = paper ? c.sections.map(([title, content]) => [
+    title,
     content.replace(statMobileComparison, paperComparison).replace(statPeriodComparison, paperPeriodComparison),
   ]) : c.sections;
-  const meta = paper ? ['WEB', 'Mobile', 'Продуктовый дизайн'] : c.meta;
-  const lead = `<p class="cm__lead">${c.lead}</p>`;
-  const cover = `<img class="cm__img" src="${sky ? 'test/sky-case/imgImage.png' : c.img}" alt="">`;
-  body.classList.toggle('cm--statistics', id === 'case-stat');
-  modal.classList.toggle('case-modal--paper', paper);
-  modal.classList.toggle('case-modal--reader', reader);
-  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
   if (sky) {
     const image = name => `test/sky-case/${name}`;
     const before = statBefore.replace('assets/cases/statistics/blue-visits.webp', image('imgImage1.png'));
@@ -223,22 +230,22 @@ function enableScreenZoom(body) {
       return [title, content === statBefore ? before + beforeFull : updated];
     });
   }
+  const meta = paper && id === 'case-stat' ? ['WEB', 'Mobile', 'Продуктовый дизайн'] : c.meta;
+  const lead = `<p class="cm__lead">${c.lead}</p>`;
+  const cover = c.img || windows ? `<img class="cm__img" src="${windows ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img}" alt="${windows ? 'Иллюстрация готовится' : ''}">` : '';
+  body.classList.toggle('cm--statistics', id === 'case-stat');
+  modal.classList.toggle('case-modal--paper', paper);
+  modal.classList.toggle('case-modal--reader', reader);
+  modal.classList.toggle('case-modal--sky', sky);
+  if (creamStudy) modal.dataset.creamStudy = theme === 'window' ? 'navy' : theme;
+  else delete modal.dataset.creamStudy;
+  modal.classList.toggle('case-modal--windows', windows);
+  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper ? cover + lead : lead + cover}</section>
     ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     ${c.next ? `<footer class="cm__next"><a href="#${c.next.id}">Следующий кейс · ${c.next.title} →</a></footer>` : ''}`;
-  modal.caseLayout?.abort();
-  modal.classList.toggle('case-modal--sky', sky);
-  if (creamStudy) modal.dataset.creamStudy = theme === 'window' ? 'navy' : theme;
-  else delete modal.dataset.creamStudy;
-  modal.classList.toggle('case-modal--windows', id === 'case-stat' && theme === 'window');
-  modal.caseLayout = new AbortController();
-  modal.hidden = false;
-  body.querySelectorAll('.cm__gallery').forEach(gallery => {
-    const track = gallery.querySelector('.cm__gallery-track');
-    const slides = [...track.children];
-    const caption = gallery.querySelector('.cm__gallery-caption');
   if (id === 'case-stat' && (paper || theme === 'light')) {
     const contextLink = body.querySelector('.cm__nav a[data-i="2"]');
     contextLink.setAttribute('aria-label', 'Контекст');
@@ -265,12 +272,30 @@ function enableScreenZoom(body) {
   } else {
     modal.classList.remove('case-modal--grouped');
   }
+  if (windows) {
+    modal.classList.add('case-modal--grouped');
+    for (const image of body.querySelectorAll('.cm__gallery-track img, .cm__compare img')) {
+      if (image.classList.contains('cm__period-arrow')) image.hidden = true;
+      else {
+        image.src = 'assets/case-placeholder.svg';
+        image.classList.add('cm__image-placeholder');
+        image.alt = 'Иллюстрация готовится';
+      }
+    }
+  }
   if (modal.classList.contains('case-modal--grouped')) {
     for (const arrow of body.querySelectorAll('[data-gallery-step]')) arrow.innerHTML = '<span aria-hidden="true">↑</span>';
   }
+  modal.caseLayout?.abort();
+  modal.caseLayout = new AbortController();
+  if (windows && body.querySelector('.cm__gallery, .cm__compare')) enableScreenZoom(body);
+  modal.hidden = false;
+  body.querySelectorAll('.cm__gallery').forEach(gallery => {
+    const track = gallery.querySelector('.cm__gallery-track');
+    const slides = [...track.children];
+    const caption = gallery.querySelector('.cm__gallery-caption');
     if (paper) {
       const label = gallery.getAttribute('aria-label');
-  if (theme === 'window' && id === 'case-stat') enableScreenZoom(body);
       for (const slide of slides) slide.insertAdjacentHTML('afterbegin', `<span class="cm__gallery-label">${label}</span>`);
     }
     const desktop = matchMedia('(min-width: 1000px)');
@@ -330,6 +355,7 @@ function enableScreenZoom(body) {
         const next = nearestSlide();
         if (next === current) return;
         current = next;
+        caption.textContent = slides[current].querySelector("figcaption").textContent;
         if (navigator.userActivation?.hasBeenActive) document.dispatchEvent(new Event('portfolio:turn'));
       }, 160);
     }, { passive: true });
@@ -337,7 +363,6 @@ function enableScreenZoom(body) {
     const relayout = () => { if (gallery.isConnected) show(current, 'instant'); };
     desktop.addEventListener('change', relayout, { signal: modal.caseLayout.signal });
     show(current, 'instant');
-        caption.textContent = slides[current].querySelector("figcaption").textContent;
   });
   document.documentElement.style.overflow = 'hidden';
   const scroller = modal.querySelector('.case-modal__in'); scroller.scrollTop = 0;
