@@ -168,6 +168,10 @@ ul{list-style:none}
     linear-gradient(180deg,var(--sky-1,#071f72),var(--sky-2,#163d9c) 58%,var(--sky-3,#4c79c2));
 }
 
+:is(html[data-mini-cases="white"], .web-contacts-preview) {
+  --case-glass: rgba(3,56,158,.20);
+}
+
 :is(html[data-mini-cases="white"], .web-contacts-preview) .case {
-  background: rgba(3,56,158,.20);
+  background: var(--case-glass);
 }

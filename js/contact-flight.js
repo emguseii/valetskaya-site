@@ -19,12 +19,14 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
       const ang = i * 2.39996 + .4, rad = 600 + ((i * .618034) % 1) * 420; // золотой угол: соседние по глубине — в разных сторонах, без кучек
       return { n, w: it.photo ? 210 : 230, x: compact ? lanes[i] : Math.cos(ang) * rad, y: Math.sin(ang) * rad * .6, z0: -(i / N) * D }; });
     // центр блока подстраивается под высоту окна: при невысоком окне заголовок и кнопки меньше, картинки тоже
-    let ck = 1, launch = 0, climb = 0; const cxFit = () => { const h = cx.offsetHeight; ck = compact ? Math.min(.55, cx.clientWidth / 1350) : Math.max(.6, Math.min(1.1, (h + 96) / 900));
+    let ck = 1, launch = 0, climb = 0, clearUntil = 0; const cxFit = () => { const h = cx.offsetHeight; ck = compact ? Math.min(.55, cx.clientWidth / 1350) : Math.max(.6, Math.min(1.1, (h + 96) / 900));
       if (compact) {
         const top = cx.getBoundingClientRect().top;
         const headingTop = cx.querySelector('h2').getBoundingClientRect().top - top;
         launch = cx.parentElement.getBoundingClientRect().bottom - top;
         climb = Math.max(0, launch - headingTop + 24);
+        const linksTop = cx.querySelector('.contacts-preview__links').getBoundingClientRect().top - top;
+        clearUntil = Math.min(.95, (launch - linksTop) / Math.max(1, climb));
         cxFx.style.bottom = (h - launch) + 'px';
         cxFx.style.setProperty('--cy', launch + 'px');
         cxFx.style.perspectiveOrigin = `50% ${launch}px`;
@@ -54,12 +56,13 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
           fog = Math.min(1, Math.max(0, (z + 1450) / 750)), near = z > 420 ? Math.max(0, 1 - (z - 420) / 140) : 1;
         if (compact) {
           const rise = Math.min(1, Math.max(0, (z + 1450) / 2010));
-          const depth = z * .5;
+          const depth = -440 + rise * 760;
           const y = -climb * rise * (1 - depth / 800);
-          const fade = Math.min(1, (1 - rise) / .48);
-          o.n.style.transform = `translate3d(${o.x * ck}px,${y}px,${depth}px)`;
+          const fade = Math.min(1, (1 - rise) / .40);
+          const blur = Math.max(0, (rise - clearUntil) / (1 - clearUntil));
+          o.n.style.transform = `translate3d(${o.x * ck}px,${y}px,${depth}px) scale(${.62 + rise * .75})`;
           o.n.style.opacity = (fog * fade * .88).toFixed(3);
-          o.n.style.filter = `blur(${(rise * rise * 7).toFixed(1)}px)`;
+          o.n.style.filter = `blur(${(blur * 9).toFixed(1)}px)`;
           return;
         }
         o.n.style.transform = `translate3d(${(o.x * ck).toFixed(1)}px,${(o.y * ck).toFixed(1)}px,${z.toFixed(1)}px)`; o.n.style.opacity = (fog * near).toFixed(3); });

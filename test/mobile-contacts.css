@@ -1,7 +1,7 @@
 .contacts-preview-end {
   display: grid;
   grid-template-rows: 1fr auto;
-  min-height: 100svh;
+  min-height: calc(100svh + 96px);
 }
 
 .web-contacts-preview .contacts-preview {
@@ -10,7 +10,7 @@
   justify-items: center;
   gap: 38px;
   min-height: 440px;
-  padding: 64px var(--m-margin);
+  padding: 64px var(--m-margin) clamp(176px, 30svh, 280px);
   text-align: center;
 }
 
@@ -103,8 +103,9 @@
 }
 
 .web-contacts-preview .dock {
-  left: calc(50% - 23px);
-  max-width: calc(100% - 64px);
+  left: calc(50% - 32px);
+  max-width: calc(100% - 76px);
+  padding-block: 2px;
 }
 
 .web-contacts-preview .dock a:not(.dock__cv) {
@@ -114,17 +115,30 @@
 .web-contacts-preview > .sound-toggle {
   position: fixed;
   z-index: 60;
-  right: max(8px, env(safe-area-inset-right));
+  right: var(--m-margin);
   bottom: max(12px, env(safe-area-inset-bottom));
-  width: 44px;
-  min-height: 44px;
+  width: 48px;
+  height: 48px;
   justify-content: center;
   margin: 0;
   border-radius: 50%;
-  background: var(--chip);
-  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,.1);
+  color: #fff;
 }
 
 .web-contacts-preview.at-contacts > .sound-toggle {
-  bottom: calc(76px + env(safe-area-inset-bottom));
+  bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+
+.web-contacts-preview > .sound-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 350px) {
+  .web-contacts-preview .dock a:not(.dock__cv) {
+    padding-inline: 5px;
+    font-size: 14px;
+  }
 }

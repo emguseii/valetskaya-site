@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=11230410">
-<link rel="stylesheet" href="css/mobile.css?v=shared-sky">
+<link rel="stylesheet" href="css/mobile.css?v=unified-cards">
 <link rel="stylesheet" href="css/modal.css?v=case-nav-aligned">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
@@ -20,24 +20,24 @@
   }
 </script>
 <script>
-  if (new URLSearchParams(location.search).get('contacts') === 'web') {
+  if ((new URLSearchParams(location.search).get('contacts') ?? 'web') === 'web') {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = 'test/mobile-contacts.css?v=7';
+    styles.href = 'test/mobile-contacts.css?v=8';
     document.head.append(styles);
   }
 </script>
 <script>
-  if (new URLSearchParams(location.search).get('mini-cases') === 'white') {
+  if ((new URLSearchParams(location.search).get('mini-cases') ?? 'white') === 'white') {
     document.documentElement.dataset.miniCases = 'white';
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = 'test/mobile-mini-cases.css?v=6';
+    styles.href = 'test/mobile-mini-cases.css?v=7';
     document.head.append(styles);
   }
 </script>
 <script>
-  if (new URLSearchParams(location.search).get('about') === 'compact') {
+  if ((new URLSearchParams(location.search).get('about') ?? 'compact') === 'compact') {
     document.documentElement.dataset.aboutPreview = 'compact';
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
@@ -168,7 +168,7 @@
 </div>
 </template>
 <script>
-  if (new URLSearchParams(location.search).get('contacts') === 'web') {
+  if ((new URLSearchParams(location.search).get('contacts') ?? 'web') === 'web') {
     const preview = document.getElementById('web-contacts-preview').content.cloneNode(true);
     const contacts = preview.querySelector('section');
     document.getElementById('contacts').remove();
@@ -200,8 +200,8 @@
 </script>
 <script src="js/sky.js?v=11230410"></script>
 <script src="js/eyes.js?v=relaxed-center"></script>
-<script src="js/cases.js?v=case-periods"></script>
-<script src="js/contact-flight.js?v=4"></script>
+<script src="js/cases.js?v=case-nav-vertical"></script>
+<script src="js/contact-flight.js?v=5"></script>
 <script>
   ContactFlight(document.querySelector('.contacts-preview'), document.querySelector('.contacts-preview .cx__fx'), { compact: true });
 </script>
