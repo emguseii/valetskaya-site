@@ -251,13 +251,17 @@ document.documentElement.classList.add('js');
   Sky([{ sel: '#top', d: skyTop, pal: DAY }, { sel: '.cases__grid', d: .6, pal: DAY }, { sel: '#about', d: .3, pal: DUSK }, { sel: '#contacts', d: .5, low: 1, pal: DAY }, { sel: '.foot', d: .3, pal: DAY }]);
 
   // Кейс карусели: в одном положении начинает крутиться — её видео, если лежит в assets
-  const car = $('.case--car'), vid = $('.case__video', car); let vidOk = null;
-  car.addEventListener('mouseenter', () => {
-    if (vidOk === false) return;
-    if (!vid.src) { vid.src = vid.dataset.src; vid.addEventListener('error', () => vidOk = false, { once: true }); vid.addEventListener('canplay', () => vidOk = true, { once: true }); }
-    vid.play().then(() => car.classList.add('playing')).catch(() => {});
-  });
-  car.addEventListener('mouseleave', () => { vid.pause(); car.classList.remove('playing'); });
+  const car = $('.case--car');
+  const vid = car?.querySelector('.case__video');
+  if (vid) {
+    let vidOk = null;
+    car.addEventListener('mouseenter', () => {
+      if (vidOk === false) return;
+      if (!vid.src) { vid.src = vid.dataset.src; vid.addEventListener('error', () => vidOk = false, { once: true }); vid.addEventListener('canplay', () => vidOk = true, { once: true }); }
+      vid.play().then(() => car.classList.add('playing')).catch(() => {});
+    });
+    car.addEventListener('mouseleave', () => { vid.pause(); car.classList.remove('playing'); });
+  }
 
   document.addEventListener('click', event => {
     const card = event.target.closest('.nc2s[data-locked]');
@@ -360,6 +364,13 @@ document.documentElement.classList.add('js');
   let inside = false;
   addEventListener('hashchange', () => { inside = true; route(); }); route();
   const close = event => { if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); if (inside && CASES[location.hash.slice(1)]) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); } };
+  body.addEventListener('click', event => {
+    const link = event.target.closest('.cm__next a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(history.state, '', link.hash);
+    route();
+  });
   $('.case-modal__x').addEventListener('click', close);
   modal.addEventListener('click', e => { if (e.target === modal) close(e); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(e); });

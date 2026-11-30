@@ -248,8 +248,18 @@ function enableScreenZoom(body) {
   }
 }
 
+const caseOrder = [
+  ['case-stat', 'Статистика ВКонтакте'],
+  ['case-notifications', 'Уведомления от&nbsp;сообществ ВКонтакте'],
+  ['case-path', 'Путь автора'],
+  ['case-car', 'Карусель «Авторы для вас»'],
+];
+
 window.openCaseModal = function (modal, body, id) {
   const c = CASES[id]; if (!c) return false;
+  const index = caseOrder.findIndex(([key]) => key === id);
+  const previous = caseOrder[(index + caseOrder.length - 1) % caseOrder.length];
+  const next = caseOrder[(index + 1) % caseOrder.length];
   const theme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
   const sky = id === 'case-stat' && theme === 'sky';
   const windows = theme === 'window';
@@ -303,7 +313,10 @@ window.openCaseModal = function (modal, body, id) {
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper ? cover + lead : lead + cover}</section>
     ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
-    ${c.next ? `<footer class="cm__next"><a href="#${c.next.id}">Следующий кейс · ${c.next.title} →</a></footer>` : ''}`;
+    <nav class="cm__next" aria-label="Другие кейсы">
+      <a href="#${previous[0]}"><span>← Предыдущий кейс</span>${previous[1]}</a>
+      <a href="#${next[0]}"><span>Следующий кейс →</span>${next[1]}</a>
+    </nav>`;
   if (id === 'case-stat' && (paper || theme === 'light')) {
     const contextLink = body.querySelector('.cm__nav a[data-i="2"]');
     contextLink.setAttribute('aria-label', 'Контекст');

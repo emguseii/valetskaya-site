@@ -351,3 +351,8 @@
 }
 #modal#modal.case-modal--grouped :is(.case-modal__x,.cm__gallery-controls button,.cm-zoom > button):active { background-color: color-mix(in srgb,var(--control-ink) 20%,transparent); }
 #modal#modal.case-modal--grouped :is(.case-modal__x,.cm__gallery-controls button,.cm-zoom > button,.cm__zoom-dot):focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+
+.cm__next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-16); }
+.cm__next a { display: grid; gap: 6px; padding: var(--s-16); border-radius: 18px; background: #ffffff16; }
+.cm__next a:last-child { text-align: end; }
+.cm__next a span { font-size: 14px; }

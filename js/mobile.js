@@ -70,5 +70,12 @@
   let inside = false;
   addEventListener('hashchange', () => { inside = true; route(); }); route();
   const close = event => { if (event.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); if (inside && CASES[location.hash.slice(1)]) history.back(); else { history.replaceState(null, '', location.pathname + location.search); route(); } };
+  body.addEventListener('click', event => {
+    const link = event.target.closest('.cm__next a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(history.state, '', link.hash);
+    route();
+  });
   $('.case-modal__x').addEventListener('click', close);
 }

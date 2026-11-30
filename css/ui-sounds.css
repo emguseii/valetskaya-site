@@ -22,3 +22,13 @@
 @media (pointer: coarse) {
   .sound-toggle { min-height: 44px; }
 }
+
+.bar .sound-toggle, .dock .sound-toggle {
+  justify-content: center;
+  width: 44px;
+  flex: none;
+  margin: 0;
+}
+.bar .sound-toggle { margin-inline-start: auto; }
+.bar .sound-toggle + .bar__cv { margin-inline-start: 0; }
+.bar .sound-toggle { min-height: 30px; }

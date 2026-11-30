@@ -268,7 +268,7 @@ html[data-v="2"] .nc__d{order:-1}
 
 /* ══ Вариант №2 · 25.11 ночью: кейсы по Figma 230:4427, «Обо мне» по 252:10056, кнопки 270:5745/5787 ══ */
 /* Кейсы: всё привязано к центральной оси (центр блока = ось и длинная верёвка). Координаты — как во фрейме, от верха статистики */
-html[data-v="2"] .nc{display:block;position:relative;max-width:none;height:2501px;margin-top:84px}
+html[data-v="2"] .nc{display:block;position:relative;max-width:none;height:2779px;margin-top:84px}
 html[data-v="2"] .nc > *{position:absolute;margin:0}
 html[data-v="2"] .nc__big--1{left:calc(50% - 490px);top:0;width:490px}
 html[data-v="2"] .nc__big--2{left:50%;top:695px;width:500px}
@@ -450,3 +450,8 @@ html[data-v="2"] .folder .ic__back path { clip-path: inset(0 round 0 0 16px 16px
 .nc__notifications { display: block; width: fit-content; margin: 16px auto 48px; font: 600 20px/1.3 var(--text); }
 .nc__notifications span { display: block; color: var(--lime); font-size: 14px; }
 button.nc2s { border: 0; padding: 0; background: none; text-align: left; }
+
+html[data-v="2"] .win__top span { font: 600 16px/1 var(--text); }
+html[data-v="2"] .nc2s--car { top: 2655px; right: auto; left: calc(50% - 224px); gap: 8px; }
+.nc2s--car .nc2s__cv { width: 175px; height: 124px; }
+.nc2s--car .nc2s__lime { width: 41px; }

@@ -121,7 +121,7 @@
   const small = (img, meta, h) => `<div class="nc__sm"><span class="nc__scv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"><b class="nc__g">${meta}</b></span><b class="nc__sh">${h}</b></div>`;
   cs.insertAdjacentHTML('beforeend', `<div class="nc">
     ${big('nc__big--1', '#case-stat', '1x1', 'stat', '<em>Статистика ВКонтакте</em><br>для веба и приложения', 'июль — декабрь 2024 · WEB · Mobile')}
-    ${big('nc__big--2', '#case-car', '3x2', 'carousel', '<em>4 A/B‑теста:</em> почему iOS<br>и Android реагировали<br>по‑разному', 'февраль 2025 · февраль 2026 · WEB · Mobile')}
+    ${big('nc__big--2', '#case-notifications', '3x2', 'carousel', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', 'ноябрь–декабрь 2025 · веб, iOS и&nbsp;Android')}
     ${big('nc__big--3', '#case-path', '5x4', 'onboarding', '<em>+16%</em> оформленных<br>сообществ авторами', 'апрель — июль 2025 · WEB · Mobile')}
     <span class="nc__more">(+3) ещё в работе</span>
     <div class="nc__small">
@@ -148,7 +148,7 @@
   // обложка статистики (кейс стал 490) и мелкие кейсы по её новой вёрстке (Figma 230:4446, 24.11 22:37): метки слева от оси, порядок NDA → DS → WIP
   const st = document.querySelector('.nc__big--1 img'); if (st) st.src = 'assets/cases/stat-v4.webp';
   // её новые обложки x5 (25.11), сжаты до 2x webp; фон 20 % уже внутри картинок
-  const car = document.querySelector('.nc__big--2 img'); if (car) car.src = 'assets/cases/carousel-v4.webp';
+  const car = document.querySelector('.nc__big--2 img'); if (car) car.src = 'assets/case-placeholder.svg';
   // мелкие кейсы по её новой вёрстке (Figma 230:4427, 25.11): у каждого своя композиция, все привязаны к центральной оси;
   // лаймовые год и тип — слева от оси, название — от оси вправо; между блоками названий 154
   const sm = (mod, img, lime, h, coverFirst) => { const cv = `<span class="nc2s__cv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span>`;
@@ -157,6 +157,7 @@
   const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
   const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
     sm('mw', 'mediawall-v4', '20<br>26', 'Медиастена<br>профиля<br>(NDA)') +
+    '<a class="nc2s nc2s--car" href="#case-car"><span class="nc2s__cv"><img src="assets/cases/carousel-v4.webp" alt="" loading="lazy"></span><span class="nc2s__tx"><b class="nc2s__lime">20<br>25<br>AB</b><b class="nc2s__t">Карусель<br>«Авторы для вас»<br>в&nbsp;ленте</b></span></a>' +
     sm('ad', 'ad-v4', '20<br>26<br><br><br>DS', 'компо-<br>нент<br>для<br>марке-<br>тинга', true) +
     sm('subs', 'subs-v4', '20<br>25<br><br><br>WIP', 'дизайн<br>лифтинг<br>раздела<br>подпис-<br>чиков'));
   // Первый блок по её компонентам (Figma 290:6454 Folders / Default, 25.11): кадр 1520 → наша сцена 1440 (сдвиг −40 по x, +14 по y,
@@ -372,3 +373,8 @@
 })();
 // первый экран собран — показываем (до этого скрыт классом v2-boot из <head>, чтобы не мелькала старая разметка)
 document.documentElement.classList.remove('v2-boot');
+
+const desktopFooter = document.querySelector('.foot');
+if (desktopFooter) new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--foot-h', desktopFooter.offsetHeight + 'px');
+}).observe(desktopFooter);
