@@ -21,11 +21,11 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
     // центр блока подстраивается под высоту окна: при невысоком окне заголовок и кнопки меньше, картинки тоже
     let ck = 1, launch = 0, climb = 0; const cxFit = () => { const h = cx.offsetHeight; ck = compact ? Math.min(.55, cx.clientWidth / 1350) : Math.max(.6, Math.min(1.1, (h + 96) / 900));
       if (compact) {
-        const links = cx.querySelector('.contacts-preview__links');
         const top = cx.getBoundingClientRect().top;
-        const headingBottom = cx.querySelector('h2').getBoundingClientRect().bottom - top;
-        launch = Math.min(h - 12, links.getBoundingClientRect().bottom - top + Math.max(32, h * .14));
-        climb = Math.max(0, launch - headingBottom);
+        const headingTop = cx.querySelector('h2').getBoundingClientRect().top - top;
+        launch = cx.parentElement.getBoundingClientRect().bottom - top;
+        climb = Math.max(0, launch - headingTop + 24);
+        cxFx.style.bottom = (h - launch) + 'px';
         cxFx.style.setProperty('--cy', launch + 'px');
         cxFx.style.perspectiveOrigin = `50% ${launch}px`;
       } else {
@@ -35,28 +35,28 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
       }
       cards.forEach(o => { o.n.style.width = Math.round(o.w * ck) + 'px'; }); };
     cxFit(); addEventListener('resize', cxFit);
-    if (compact) new ResizeObserver(cxFit).observe(cx.querySelector('.contacts-preview__links'));
+    if (compact) new ResizeObserver(cxFit).observe(cx.parentElement);
     // скролл вниз в конце страницы → вперёд
     const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     let pend = 0, ty = null;
     addEventListener('wheel', e => { if (e.deltaY > 0 && atEnd()) { e.preventDefault(); pend += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY; } }, { passive: false });
     addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-    addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0 && atEnd()) { e.preventDefault(); pend += d * 2; } }, { passive: false });
+    addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0 && atEnd()) { e.preventDefault(); pend += d * (compact ? 3 : 2); } }, { passive: false });
     addEventListener('keydown', e => { if (!atEnd() || e.target.closest('input,textarea') || !document.getElementById('modal').hidden) return;
       if (e.key === ' ' && e.target.closest('button, [role="button"]')) return;
       const k = { ArrowDown: 120, PageDown: 600, ' ': 600 }[e.key]; if (k && !e.shiftKey) { e.preventDefault(); pend += k; } });
     // кадр — только пока блок виден
     let drift = 0, extra = 0, last = 0, raf = 0;
     const frame = now => { const dt = Math.min(50, now - (last || now)); last = now; if (!reduce) drift += dt * .06;
-      const u = pend * Math.min(1, .012 * dt); pend -= u; extra += u * 1.6;
-      const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = enter * 900 + drift + extra;
+      const u = pend * Math.min(1, (compact ? .026 : .012) * dt); pend -= u; extra += u * (compact ? 3.2 : 1.6);
+      const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = enter * (compact ? 1560 : 900) + drift + extra;
       cards.forEach(o => { const z = (((o.z0 + cam) % D) + D) % D - D + 560,                 // от −2640 до +560: подлетают вплотную и растут
           fog = Math.min(1, Math.max(0, (z + 1450) / 750)), near = z > 420 ? Math.max(0, 1 - (z - 420) / 140) : 1;
         if (compact) {
           const rise = Math.min(1, Math.max(0, (z + 1450) / 2010));
           const depth = z * .5;
           const y = -climb * rise * (1 - depth / 800);
-          const fade = Math.min(1, 2 * (1 - rise));
+          const fade = Math.min(1, (1 - rise) / .48);
           o.n.style.transform = `translate3d(${o.x * ck}px,${y}px,${depth}px)`;
           o.n.style.opacity = (fog * fade * .88).toFixed(3);
           o.n.style.filter = `blur(${(rise * rise * 7).toFixed(1)}px)`;
