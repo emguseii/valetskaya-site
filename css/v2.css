@@ -411,7 +411,7 @@ html[data-v="2"] .name{top:160px}
 /* Зелёные линии главной используют тот же акцент, что и подписи папок. */
 html[data-v="2"] .v7 .lines path{stroke:var(--lime);stroke-width:2.4}
 html[data-v="2"] .v7 .stage.focus .lines path.on{stroke:url(#ropeFade)}
-html[data-v="2"] .longrope__p{stroke:rgba(255,255,255,.55);stroke-width:calc(2.4px * var(--s,1))}
+html[data-v="2"] .longrope__p{stroke:rgba(255,255,255,.55);stroke-width:calc(1.2px * var(--s,1))}
 /* футер — поля 48 (Figma 243:8878) */
 html[data-v="2"] .foot{height:auto;padding:16px var(--foot-edge) var(--foot-edge);align-items:center}
 html[data-v="2"] .foot__meta{font-size:14px;line-height:1.45;color:rgba(255,255,255,.9);white-space:normal}
@@ -443,3 +443,6 @@ html[data-v="2"] .stage > .lines{z-index:1}
 html[data-v="2"] .stage .folder{z-index:4}
 html[data-v="2"] .stage .folder.on{z-index:8}
 html[data-v="2"]:has(.stage.focus) .longrope{filter:blur(3px)}
+
+/* Нижние углы задней и передней стенок совпадают. */
+html[data-v="2"] .folder .ic__back path { clip-path: inset(0 round 0 0 16px 16px); }

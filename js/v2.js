@@ -260,7 +260,7 @@
     for (const [id, [tr, d]] of Object.entries(R)) { const p = document.querySelector('.lines path[data-to="' + id + '"]'); if (!p) continue;
       p.setAttribute('transform', 'translate(-40 14) ' + tr); p.setAttribute('d', d); }
     // 25.11 (её схема 326:7309): каждая верёвка начинается у глаз и растёт к своему узлу. Перестраиваем путь по точкам в координатах сцены
-    // (начало — у окна, конец — у узла), без transform и без класса rev. У папок конец ровно на контуре папки (её форма .ic__back) — без зазора и без хвоста внутри
+    // (начало — у окна, конец — у узла), без transform и без класса rev. У папок конец немного заходит за контур .ic__back
     const svgL = document.querySelector('.lines'), win = document.querySelector('.win');
     if (svgL && win) { const sr = svgL.getBoundingClientRect(), k = sr.width / 1440 || 1, wr = win.getBoundingClientRect(), S = svgL.getScreenCTM();
       const W = { x: (wr.left + wr.width / 2 - sr.left) / k, y: (wr.bottom - sr.top) / k };
@@ -284,24 +284,14 @@
           const hit = pts.findIndex((q, i) => i > 4 && inside(q));
           if (hit > 0) { let a = pts[hit - 1], b = pts[hit];
             for (let i = 0; i < 12; i++) { const mid = new DOMPoint((a.x + b.x) / 2, (a.y + b.y) / 2); if (inside(mid)) b = mid; else a = mid; }
-            // Проверяем весь круглый кончик обводки: при косом входе половины толщины вдоль кривой мало.
-            const prev = pts[hit - 1], dx = b.x - prev.x, dy = b.y - prev.y;
+            // Небольшой нахлёст соединяет круглый конец верёвки с контуром.
+            const insidePoint = pts[hit];
+            const outsidePoint = pts[hit - 1];
+            const dx = insidePoint.x - outsidePoint.x;
+            const dy = insidePoint.y - outsidePoint.y;
             const length = Math.hypot(dx, dy) || 1;
-            const radius = parseFloat(getComputedStyle(p).strokeWidth) / 2;
-            const touches = point => {
-              for (let i = 0; i < 16; i++) {
-                const angle = i * Math.PI / 8;
-                if (inside(new DOMPoint(point.x + radius * Math.cos(angle), point.y + radius * Math.sin(angle)))) return true;
-              }
-              return false;
-            };
-            let end = b;
-            for (let inset = .25; inset <= 12 && touches(end); inset += .25) {
-              end = new DOMPoint(b.x - dx / length * inset, b.y - dy / length * inset);
-            }
-            pts = pts.slice(0, hit);
-            while (pts.length > 2 && Math.hypot(pts.at(-1).x - b.x, pts.at(-1).y - b.y) < Math.hypot(end.x - b.x, end.y - b.y)) pts.pop();
-            pts.push(end);
+            const overlap = 1.2;
+            pts = [...pts.slice(0, hit), new DOMPoint(b.x + dx * overlap / length, b.y + dy * overlap / length)];
           }
         }
         p.removeAttribute('transform'); p.classList.remove('rev'); p.setAttribute('d', curve(pts)); }); } }
