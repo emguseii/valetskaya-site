@@ -201,10 +201,6 @@
 
 
 #modal[data-cream-study="navy"] .cm__dl dd a { color: #fff; }
-#modal.case-modal--windows .cm__period-screen > .cm__image-placeholder {
-  position: static;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-#modal.case-modal--windows .cm__period-arrow[hidden] { display: none; }
+#modal.case-modal--windows .cm__case-illustration { margin: 28px 0 0; }
+#modal.case-modal--windows .cm__case-illustration img { display: block; width: 100%; border-radius: var(--r-card); }
+#modal.case-modal--windows .cm__case-illustration figcaption { margin-top: 8px; }

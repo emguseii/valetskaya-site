@@ -372,10 +372,3 @@
 })();
 // первый экран собран — показываем (до этого скрыт классом v2-boot из <head>, чтобы не мелькала старая разметка)
 document.documentElement.classList.remove('v2-boot');
-
-
-if (window.PROD) {
-  document.querySelectorAll('.nc__cv img, .nc2s__cv img, .folder .big img').forEach(image => {
-    image.src = 'assets/case-placeholder.svg';
-  });
-}
