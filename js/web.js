@@ -59,7 +59,8 @@ document.documentElement.classList.add('js');
       // одна скорость на экране, но короткие стартуют чуть позже — все приходят к своим узлам одновременно (её правка 10:06)
       const ids = ['t2', 'f2', 'f1', 't3', 'f3', 't1'], durs = ids.map(id => lineFor(id).getTotalLength() * k / v); end = Math.max(...durs); window.ROPE_END = end;
       ids.forEach((id, i) => lineFor(id).animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: durs[i], delay: T.lines + end - durs[i], easing: 'linear', fill: 'forwards' }));
-      ['t2', 'f2', 'f1', 't3', 'f3', 't1'].forEach(id => show($('#' + id), T.lines + end - 80));
+      const previewRopes = root.dataset.heroPreview === 'folders';
+      ids.forEach(id => show($('#' + id), T.lines + end - (previewRopes ? 0 : 80)));
       setTimeout(() => paths.forEach(p => { p.getAnimations().forEach(a => { a.commitStyles?.(); a.cancel(); }); p.style.strokeDasharray = 'none'; }), T.lines + end + 60);
       if (NEWEYES) setTimeout(() => eyes.sleep(false), T.lines + end);
       return; }
@@ -180,12 +181,14 @@ document.documentElement.classList.add('js');
       // чтобы верёвки не прилипали к его бокам (её правка 23.11)
       const win = $('.win'); if (win) { const ws = Math.min(1, K.l, K.r); win.style.transformOrigin = '50% 100%'; win.style.scale = ws < .999 ? ws.toFixed(3) : ''; } };
     let running = false;
-    const still = () => items.forEach(it => { it.n.style.translate = `${it.ox.toFixed(2)}px 0px`; if (it.r) stretch(it.p, it.r, it.ox, 0); });
+    const still = () => {
+      items.forEach(it => { it.n.style.translate = `${it.ox.toFixed(2)}px 0px`; if (it.r) stretch(it.p, it.r, it.ox, 0); });
+    };
     const prep = () => { spread(); items.forEach(it => { it.n.style.translate = `${it.ox.toFixed(2)}px 0px`; });
     const k = S(), sb = svg.getBoundingClientRect();
     items.forEach(it => { if (!it.p) return; it.r = sample(it.p);
       const hole = $('.tag__j', it.n); // точка, где верёвка расходится в петлю над биркой (уже с учётом раздвижки)
-      if (hole) { const h = hole.getBoundingClientRect(), c = { x: (h.left + h.width / 2 - sb.left) / k - it.ox, y: (h.top + h.height / 2 - sb.top) / k };
+      if (hole && !(root.dataset.heroPreview === 'folders' && it.n.id === 't1')) { const h = hole.getBoundingClientRect(), c = { x: (h.left + h.width / 2 - sb.left) / k - it.ox, y: (h.top + h.height / 2 - sb.top) / k };
         const pts = it.r.pts, n = pts.length - 1, z = pts[n], ex = c.x - z.x, ey = c.y - z.y;
         it.r.pts = pts.map((q, i) => { const w = Math.pow(i / n, 3); return new DOMPoint(q.x + ex * w, q.y + ey * w); }); } });
     still(); };

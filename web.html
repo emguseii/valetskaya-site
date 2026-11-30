@@ -1,24 +1,35 @@
 <!DOCTYPE html>
 <html lang="ru" class="smooth-float">
 <head>
-<meta charset="utf-8"><link rel="icon" href="data:,">
+<meta charset="utf-8"><link rel="icon" type="image/webp" href="assets/favicon.webp?v=eyes-2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Валентина Валецкая · Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Geist:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=11230410">
-<link rel="stylesheet" href="css/web.css?v=11242345">
-<link rel="stylesheet" href="css/modal.css?v=case-navigation">
+<link rel="stylesheet" href="css/web.css?v=eyes-light-all">
+<link rel="stylesheet" href="css/modal.css?v=case-nav-aligned">
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.35'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=footer-edge-release">
+<link rel="stylesheet" href="css/v2.css?v=mini-case-gap-all">
+<script>
+  const heroPreview = new URLSearchParams(location.search);
+  const heroVariant = heroPreview.get('hero');
+  if (!heroVariant || heroVariant === 'folders') {
+    document.documentElement.dataset.heroPreview = 'folders';
+  }
+  if (heroPreview.get('folder-hover') === 'glass' && heroVariant !== 'folders') {
+    document.documentElement.dataset.folderHover = 'glass';
+  }
+</script>
+<link rel="stylesheet" href="css/hero-folders.css?v=release-folders">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
   const caseTheme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
   if (['light', 'paper', 'reader', 'sky', 'lines', 'white', 'bluewash', 'navy', 'window'].includes(caseTheme)) {
     const preview = document.createElement('link');
     preview.rel = 'stylesheet';
-    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=case-media', white: 'test/cream-study.css?v=case-media', bluewash: 'test/cream-study.css?v=case-media', navy: 'test/cream-study.css?v=case-media', window: 'test/cream-study.css?v=case-media' }[caseTheme];
+    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=case-results', white: 'test/cream-study.css?v=case-results', bluewash: 'test/cream-study.css?v=case-results', navy: 'test/cream-study.css?v=case-results', window: 'test/cream-study.css?v=case-results' }[caseTheme];
     document.head.append(preview);
   }
 </script>
@@ -65,6 +76,17 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     </div>
 
     <!-- Папки: стекло, внутри — кусочки кейса. При наведении папка раскрывается в большую -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <linearGradient id="folderGlassEdge" x1="0%" y1="65%" x2="100%" y2="20%">
+          <stop offset="0%" stop-color="#ff9cba" stop-opacity=".75"/>
+          <stop offset="27%" stop-color="#ffe3a0" stop-opacity=".7"/>
+          <stop offset="53%" stop-color="#fff" stop-opacity=".72"/>
+          <stop offset="78%" stop-color="#a5f8e6" stop-opacity=".65"/>
+          <stop offset="100%" stop-color="#83bcff" stop-opacity=".72"/>
+        </linearGradient>
+      </defs>
+    </svg>
     <a class="node folder" id="f1" href="#case-stat" style="left:187px;top:566px">
       <span class="ic"><svg class="ic__back" viewBox="0 0 120 95.1"><path d="M9.06 0H43.02C47.55 0 49.81 2.26 52.08 5.66L55.47 10.19C56.6 11.32 58.87 12.45 61.13 12.45H110.94C115.47 12.45 120 16.98 120 21.51V86.04C120 90.57 115.47 95.09 110.94 95.09H9.06C4.53 95.09 0 90.57 0 86.04V9.06C0 4.53 4.53 0 9.06 0Z"/></svg>
         <img class="ic__in" src="assets/in-stat.webp" alt="" style="left:-2px;top:-8px;width:128px"><i class="ic__front"></i></span>
@@ -103,17 +125,17 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     <a class="case" href="#case-stat">
       <h2 class="case__h"><em>Статистика ВКонтакте</em> для веба и приложения</h2>
       <img class="case__img" src="assets/case1-card.webp" alt="Экраны новой статистики сообществ" loading="lazy">
-      <ul class="chips"><li class="chip">Mobile</li></ul>
+      <ul class="chips"><li class="chip" data-case-period="case-stat"></li><li class="chip">Mobile</li></ul>
           </a>
     <a class="case" href="#case-path">
       <h2 class="case__h"><em>Путь нового автора</em> от создания сообщества до первых постов</h2>
       <img class="case__img case__img--2" src="assets/case2-card.webp" alt="Карточки онбординга нового автора" loading="lazy">
-      <ul class="chips"><li class="chip">Mobile</li></ul>
+      <ul class="chips"><li class="chip" data-case-period="case-path"></li><li class="chip">Mobile</li></ul>
           </a>
     <a class="case" href="#case-notifications">
       <h2 class="case__h"><em>Уведомления</em> от&nbsp;сообществ ВКонтакте</h2>
       <img class="case__img" src="assets/case-placeholder.svg" alt="" loading="lazy">
-      <ul class="chips"><li class="chip">Ноябрь–декабрь 2025</li></ul>
+      <ul class="chips"><li class="chip" data-case-period="case-notifications"></li></ul>
     </a>
   </div>
 
@@ -124,7 +146,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     <button class="file" type="button" data-locked><span class="file__pv file__pv--ad"><b>AD</b><span class="chip">В процессе</span></span>
       <b class="file__t">Рекламный баннер.case</b><span class="file__m">запуск за&nbsp;3&nbsp;недели</span><span class="plate"><b>Кейс в процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
     <button class="file" type="button" data-locked><span class="file__pv"><img src="assets/cover-nda.webp" alt="" class="file__nda"><span class="chip">NDA</span></span>
-      <b class="file__t">Кое-что для профиля.case</b><span class="file__m">2026, ещё не&nbsp;вышел</span><span class="plate"><b>Под NDA</b>Покажу на&nbsp;созвоне без&nbsp;записи</span></button>
+      <b class="file__t">Кое-что для профиля.case</b><span class="file__m"><time data-case-year="case-mediawall"></time>, ещё не&nbsp;вышел</span><span class="plate"><b>Под NDA</b>Покажу на&nbsp;созвоне без&nbsp;записи</span></button>
   </div>
 </section>
 
@@ -181,10 +203,10 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <div class="toast" role="status"></div>
 
 <script src="js/sky.js?v=11251100"></script>
-<script src="js/eyes.js?v=11230410"></script>
-<script src="js/cases.js?v=case-navigation"></script>
-<script src="js/web.js?v=restore-sections"></script>
-<script src="js/v2.js?v=footer-edge-release"></script>
+<script src="js/eyes.js?v=relaxed-center"></script>
+<script src="js/cases.js?v=case-periods"></script>
+<script src="js/web.js?v=hero-reference-curves"></script>
+<script src="js/v2.js?v=hero-reference-curves"></script>
 <script src="js/ui-sounds.js?v=release-notifications"></script>
 </body>
 </html>

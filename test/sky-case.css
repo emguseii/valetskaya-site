@@ -62,7 +62,7 @@
 }
 
 @media (min-width: 701px) {
-  #modal.case-modal--sky [data-i="8"] .cm__dl > div {
+  #modal.case-modal--sky [data-i="9"] .cm__dl > div {
     padding-block: var(--s-32);
   }
 }

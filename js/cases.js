@@ -38,6 +38,21 @@ const statPeriodComparison = `<div class="cm__compare">
 const caseCards = entries => `<dl class="cm__dl">${entries.map(([label, text]) => `<dt>${label}</dt><dd>${text}</dd>`).join('')}</dl>`;
 const caseIllustration = title => `<figure class="cm__case-illustration"><img src="assets/case-placeholder.svg" alt="" loading="lazy"><figcaption>${title}</figcaption></figure>`;
 
+const casePeriods = Object.freeze({
+  'case-stat': 'июль–декабрь 2024',
+  'case-path': 'апрель–июль 2025',
+  'case-car': 'февраль 2025',
+  'case-notifications': 'ноябрь–декабрь 2025',
+  'case-subs': 'сентябрь–октябрь 2025',
+  'case-ad': 'апрель 2026',
+  'case-mediawall': 'август–сентябрь 2026',
+});
+const caseYear = id => casePeriods[id].slice(-4);
+document.querySelectorAll('[data-case-period], [data-case-year]').forEach(element => {
+  const { casePeriod, caseYear: yearOf } = element.dataset;
+  element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
+});
+
 window.CASES = {
   'case-stat': {
     h: 'Статистика ВКонтакте',
@@ -53,14 +68,14 @@ window.CASES = {
       ['Стало', statAfter],
       ['Статистика в приложении', '<p>До редизайна в приложении была сокращённая версия статистики. Для нового раздела я спроектировала навигацию между форматами и адаптировала графики и управление ими под небольшой экран.</p>' + statMobileComparison],
       ['Библиотека для других продуктов', '<p>Собрала графики, таблицы и шаблоны страниц на основе дизайн-системы ВКонтакте. Команды могли добавлять свои метрики, сохраняя общую логику раздела на вебе и в приложении. Позже компоненты использовали в кабинете автора VK Видео и на страницах монетизации.</p>'],
+      ['Проверка мобильной навигации', '<p>В&nbsp;немодерируемом тесте администраторы сообществ с&nbsp;трудом находили вкладки за&nbsp;краем экрана и&nbsp;путали календарь внизу с&nbsp;переключателем «по&nbsp;дням». После теста добавили прокрутку ряда при нажатии на&nbsp;вкладку, чтобы показать соседние разделы, и&nbsp;перенесли общий календарь наверх</p>' + statPeriodComparison],
       ['Что получилось', '<dl class="cm__dl"><dt>Релиз</dt><dd>В декабре 2024 года вышел единый раздел на вебе. Затем запустили версию для приложения.</dd><dt>Доступ</dt><dd>Статистику открыли всем сообществам без порога по подписчикам.</dd><dt>Масштаб</dt><dd>Структуру раздела переиспользовали для статистики личных профилей.</dd><dt>Пресса</dt><dd><a href="https://vk.com/press/authors-data-new">Анонс ВКонтакте</a></dd></dl>'],
-      ['Проверка мобильной навигации', '<p>В немодерируемом тесте с администраторами сообществ проверили, как авторы находят скрытые вкладки и выбирают период. После теста лента вкладок стала прокручиваться при нажатии, а календарь перенесли наверх.</p>' + statPeriodComparison],
       ['Что сделала бы иначе', '<p>С самого начала проверяла бы ключевые решения на обеих платформах и заранее договорилась бы о метриках после запуска.</p>']
     ]
   },
   'case-path': {
     h: 'Как помочь новому автору <em>не&nbsp;бросить сообщество</em>',
-    meta: ['2025', 'WEB', 'Mobile'],
+    meta: ['WEB', 'Mobile'],
     lead: 'Я спроектировала путь нового автора от создания сообщества до первых публикаций: одна форма создания, подсказки в самом сообществе и блок, который показывает текущий шаг.',
     img: 'assets/case2-cover.webp',
     sections: [
@@ -100,8 +115,7 @@ window.CASES = {
     "h": "Уведомления от&nbsp;сообществ ВКонтакте",
     "meta": [
       "Продуктовый дизайн",
-      "Веб, iOS и Android",
-      "Ноябрь–декабрь 2025"
+      "Веб, iOS и Android"
     ],
     "lead": "Я спроектировала настройку уведомлений по&nbsp;видам спорта для VK Спорт и&nbsp;адаптировала тот же интерфейс для подписки по&nbsp;форматам контента в&nbsp;других сообществах",
     "sections": [
@@ -260,6 +274,11 @@ window.openCaseModal = function (modal, body, id) {
   const index = caseOrder.findIndex(([key]) => key === id);
   const previous = caseOrder[(index + caseOrder.length - 1) % caseOrder.length];
   const next = caseOrder[(index + 1) % caseOrder.length];
+  const caseLink = ([key, title], label) => {
+    const image = CASES[key].img ?? 'assets/case-placeholder.svg';
+    const thumbnail = `<img src="${image}" alt="" loading="lazy">`;
+    return `<a href="#${key}">${thumbnail}<div><span>${label}</span><strong>${title}</strong></div></a>`;
+  };
   const theme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
   const sky = id === 'case-stat' && theme === 'sky';
   const windows = theme === 'window';
@@ -286,7 +305,8 @@ window.openCaseModal = function (modal, body, id) {
       return [title, content === statBefore ? before + beforeFull : updated];
     });
   }
-  const meta = paper && id === 'case-stat' ? ['WEB', 'Mobile', 'Продуктовый дизайн'] : c.meta;
+  const platformMeta = paper && id === 'case-stat' ? ['WEB', 'Mobile', 'Продуктовый дизайн'] : c.meta;
+  const meta = [casePeriods[id], ...platformMeta];
   const lead = `<p class="cm__lead">${c.lead}</p>`;
   const placeholder = windows && id !== 'case-stat';
   const coverSource = placeholder ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
@@ -314,14 +334,14 @@ window.openCaseModal = function (modal, body, id) {
       ${paper ? cover + lead : lead + cover}</section>
     ${secs.map((s, i) => `<section class="cm__sec" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     <nav class="cm__next" aria-label="Другие кейсы">
-      <a href="#${previous[0]}"><span>← Предыдущий кейс</span>${previous[1]}</a>
-      <a href="#${next[0]}"><span>Следующий кейс →</span>${next[1]}</a>
+      ${caseLink(previous, '← Предыдущий кейс')}
+      ${caseLink(next, 'Следующий кейс →')}
     </nav>`;
   if (id === 'case-stat' && (paper || theme === 'light')) {
     const contextLink = body.querySelector('.cm__nav a[data-i="2"]');
     contextLink.setAttribute('aria-label', 'Контекст');
     contextLink.querySelector('span').textContent = 'Контекст';
-    for (const [section, label] of [[7, 'Локальная библиотека'], [9, 'UX-тесты мобильной навигации']]) {
+    for (const [section, label] of [[7, 'Локальная библиотека'], [8, 'UX-тесты мобильной навигации']]) {
       const link = body.querySelector(`.cm__nav a[data-i="${section}"]`);
       link.setAttribute('aria-label', label);
       link.querySelector('span').textContent = label;

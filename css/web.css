@@ -65,6 +65,7 @@ ul{list-style:none}
 .win__top span{position:absolute;left:0;right:0;text-align:center;font-size:12px;font-weight:500;pointer-events:none}
 .win__eyes{position:relative;height:147px;overflow:hidden}
 .win__eyes img{width:100%;height:100%;object-fit:cover;transform:scale(1.22);transform-origin:50% 60%} /* кадр плотнее к глазам: брови и щёки уходят за край (23.11) */
+.win__eyes img{filter:brightness(1.08)}
 /* 8.2 (23.11): уголки — её векторы из Shared/Window 41:119: «Г» 20×20 со скруглённым изгибом, линия 4 px, круглые концы,
    18 px от краёв фото. Цвет — токен лайма (форма — маской) */
 .cnr{position:absolute;inset:16px;pointer-events:none;background:var(--lime);

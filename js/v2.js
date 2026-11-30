@@ -120,14 +120,14 @@
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
   const small = (img, meta, h) => `<div class="nc__sm"><span class="nc__scv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"><b class="nc__g">${meta}</b></span><b class="nc__sh">${h}</b></div>`;
   cs.insertAdjacentHTML('beforeend', `<div class="nc">
-    ${big('nc__big--1', '#case-stat', '1x1', 'stat', '<em>Статистика ВКонтакте</em><br>для веба и приложения', 'июль — декабрь 2024 · WEB · Mobile')}
-    ${big('nc__big--2', '#case-notifications', '3x2', 'carousel', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', 'ноябрь–декабрь 2025 · веб, iOS и&nbsp;Android')}
-    ${big('nc__big--3', '#case-path', '5x4', 'onboarding', '<em>+16%</em> оформленных<br>сообществ авторами', 'апрель — июль 2025 · WEB · Mobile')}
+    ${big('nc__big--1', '#case-stat', '1x1', 'stat', '<em>Статистика ВКонтакте</em><br>для веба и приложения', casePeriods['case-stat'] + ' · WEB · Mobile')}
+    ${big('nc__big--2', '#case-notifications', '3x2', 'carousel', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', casePeriods['case-notifications'] + ' · веб, iOS и&nbsp;Android')}
+    ${big('nc__big--3', '#case-path', '5x4', 'onboarding', '<em>+16%</em> оформленных<br>сообществ авторами', casePeriods['case-path'] + ' · WEB · Mobile')}
     <span class="nc__more">(+3) ещё в работе</span>
     <div class="nc__small">
-      ${small('subs', 'SPA · 2025 · в процессе', 'UX/UI<br>Улучшения<br>раздела<br>подписчиков')}
-      ${small('ad', 'DS · 2026', 'маркетинговый<br>компонент<br>для быстрого<br>запуска кампаний')}
-      ${small('mediawall', 'NDA · 2026', 'Медиастена<br>профиля')}
+      ${small('subs', 'SPA · ' + caseYear('case-subs') + ' · в процессе', 'UX/UI<br>Улучшения<br>раздела<br>подписчиков')}
+      ${small('ad', 'DS · ' + caseYear('case-ad'), 'маркетинговый<br>компонент<br>для быстрого<br>запуска кампаний')}
+      ${small('mediawall', 'NDA · ' + caseYear('case-mediawall'), 'Медиастена<br>профиля')}
     </div></div>`);
 })();
 
@@ -156,10 +156,10 @@
     return `<button type="button" class="nc2s nc2s--${mod}" data-locked ${mod === 'mw' ? 'data-nda' : ''}>${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</button>`; };
   const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
   const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
-    sm('mw', 'mediawall-v4', '20<br>26', 'Медиастена<br>профиля<br>(NDA)') +
-    '<a class="nc2s nc2s--car" href="#case-car"><span class="nc2s__cv"><img src="assets/cases/carousel-v4.webp" alt="" loading="lazy"></span><span class="nc2s__tx"><b class="nc2s__lime">20<br>25<br>AB</b><b class="nc2s__t">Карусель<br>«Авторы для вас»<br>в&nbsp;ленте</b></span></a>' +
-    sm('ad', 'ad-v4', '20<br>26<br><br><br>DS', 'компо-<br>нент<br>для<br>марке-<br>тинга', true) +
-    sm('subs', 'subs-v4', '20<br>25<br><br><br>WIP', 'дизайн<br>лифтинг<br>раздела<br>подпис-<br>чиков'));
+    sm('mw', 'mediawall-v4', caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '', 'Медиастена<br>профиля<br>(NDA)') +
+    '<a class="nc2s nc2s--car" href="#case-car"><span class="nc2s__cv"><img src="assets/cases/carousel-v4.webp" alt="" loading="lazy"></span><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-car').replace(/^(..)/, '$1<br>') + '<br>AB</b><b class="nc2s__t">Карусель<br>«Авторы для вас»<br>в&nbsp;ленте</b></span></a>' +
+    sm('ad', 'ad-v4', caseYear('case-ad').replace(/^(..)/, '$1<br>') + '<br><br><br>DS', 'компо-<br>нент<br>для<br>марке-<br>тинга', true) +
+    sm('subs', 'subs-v4', caseYear('case-subs').replace(/^(..)/, '$1<br>') + '<br><br><br>WIP', 'дизайн<br>лифтинг<br>раздела<br>подпис-<br>чиков'));
   // Первый блок по её компонентам (Figma 290:6454 Folders / Default, 25.11): кадр 1520 → наша сцена 1440 (сдвиг −40 по x, +14 по y,
   // чтобы окно встало на своё место). Папки — пустые стеклянные 120×95 с новыми подписями, бирки и верёвки — как во фрейме
   // лого — её компонент Web/Logo/Имя (Figma 41:91) векторами: рукописная фамилия с обводкой 1px цветом фона
@@ -243,6 +243,10 @@
   } }
   { const F = (x, y) => [x - 40, y + 14];
     const pos = { f1: [142, 630, 0], f3: [1160, 256, 0], f2: [838, 702, 0], t1: [170, 267, -3], t3: [1162, 517, 3], t2: [518, 663, -3] };
+    if (document.documentElement.dataset.heroPreview === 'folders') Object.assign(pos, {
+      f1: [142, 620, 0], f2: [865, 748, 0], f3: [1190, 285, 0],
+      t1: [150, 303, -3], t2: [480, 709, -3], t3: [1180, 540, 3],
+    });
     for (const [id, [l, t, r]] of Object.entries(pos)) { const n = document.getElementById(id); if (!n) continue;
       n.style.left = l + 'px'; n.style.top = t + 'px'; if (id[0] === 't') n.style.setProperty('--r', r + 'deg'); else n.style.rotate = r + 'deg'; }
     const bh = (id, html) => { const b = document.querySelector('#' + id + ' .big__h'); if (b) b.innerHTML = html; };
@@ -268,7 +272,46 @@
         for (let i = 0; i < q.length - 1; i++) { const a = q[i - 1] || q[i], b = q[i], c = q[i + 1], e = q[i + 2] || c;
           d += 'C' + (b.x + (c.x - a.x) / 6).toFixed(2) + ' ' + (b.y + (c.y - a.y) / 6).toFixed(2) + ' ' + (c.x - (e.x - b.x) / 6).toFixed(2) + ' ' + (c.y - (e.y - b.y) / 6).toFixed(2) + ' ' + c.x.toFixed(2) + ' ' + c.y.toFixed(2); }
         return d; };
-      svgL.querySelectorAll('path[data-to]').forEach(p => { const m = p.transform.baseVal.consolidate()?.matrix || svgL.createSVGMatrix(), L = p.getTotalLength(), N = 72;
+      // Контрольные точки шести ниток с референса. Координаты привязаны к окну и к узлам.
+      const referenceRopes = {
+        t1: [[498, 212], [426, 279], [266, 229], [254, 133]],
+        f1: [[569, 212], [560, 308], [469, 226], [416, 278], [360, 331], [402, 409], [306, 438], [270, 449], [235, 443], [217, 414]],
+        t2: [[592, 212], [634, 288], [492, 322], [511, 387]],
+        f2: [[617, 212], [714, 298], [605, 403], [760, 450]],
+        t3: [[650, 212], [720, 350], [808, 348], [924, 279], [1005, 231], [1050, 173], [1122, 250]],
+        f3: [[685, 212], [793, 283], [854, 283], [905, 204], [953, 130], [979, 9], [1064, 53]],
+      };
+      const preview = document.documentElement.dataset.heroPreview === 'folders';
+      const toScene = S.inverse();
+      svgL.querySelectorAll('path[data-to]').forEach(p => {
+        if (preview) {
+          const id = p.dataset.to;
+          const points = referenceRopes[id];
+          const target = document.getElementById(id);
+          const folder = id.startsWith('f');
+          const rect = target.querySelector(folder ? '.ic' : '.tag__c').getBoundingClientRect();
+          const x = folder ? (id === 'f1' ? rect.right : rect.left)
+            : rect.left + rect.width * (id === 't1' ? .77 : .5);
+          const y = folder ? rect.top + rect.height * ({ f1: .56, f2: .2, f3: .44 }[id])
+            : (id === 't1' ? rect.bottom : rect.top);
+          const scale = wr.width / 552;
+          const [lastX, lastY] = points.at(-1);
+          const dx = x - (wr.left + (lastX - 331) * scale);
+          const dy = y - (wr.bottom + (lastY - 212) * scale);
+          const mapped = points.map(([px, py], index) => {
+            const progress = index / (points.length - 1);
+            const q = new DOMPoint(wr.left + (px - 331) * scale + dx * progress,
+              wr.bottom + (py - 212) * scale + dy * progress).matrixTransform(toScene);
+            return `${q.x.toFixed(2)} ${q.y.toFixed(2)}`;
+          });
+          let d = `M${mapped[0]}`;
+          for (let i = 1; i < mapped.length; i += 3) d += `C${mapped.slice(i, i + 3).join(' ')}`;
+          p.removeAttribute('transform');
+          p.classList.remove('rev');
+          p.setAttribute('d', d);
+          return;
+        }
+        const m = p.transform.baseVal.consolidate()?.matrix || svgL.createSVGMatrix(), L = p.getTotalLength(), N = 72;
         let pts = []; for (let i = 0; i <= N; i++) { const q = p.getPointAtLength(L * i / N); pts.push(new DOMPoint(q.x, q.y).matrixTransform(m)); }
         if (Math.hypot(pts[0].x - W.x, pts[0].y - W.y) > Math.hypot(pts[N].x - W.x, pts[N].y - W.y)) pts.reverse();
         // начало — ровно на нижнем крае окна (маски больше нет: верёвка не заходит под стекло окна)

@@ -7,7 +7,6 @@
 window.Eyes = function (img, mode, opt = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  // Прямо — кадр center-relaxed: в center.webp взгляд на самом деле вверх (её поправка 23.11 ~03:36); center.webp не используется
   const QE = new URLSearchParams(location.search).get('eyes');
   const CENTER = opt.center || (QE === 'open' ? 'center' : 'center-relaxed');
   const SECTORS = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right']; // по 45°, 0° — вправо
