@@ -1,0 +1,29 @@
+html[data-about-preview="compact"] #about-h {
+  margin: 17px auto 0;
+  text-align: center;
+}
+
+html[data-about-preview="compact"] .dc--end.dc--me {
+  background: rgba(255, 255, 255, .20);
+  box-shadow: none;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+html[data-about-preview="compact"] .dc--end.dc--me img {
+  left: 7%;
+  top: 4%;
+  width: 86%;
+  height: 69%;
+}
+
+html[data-about-preview="compact"] .dc--end.dc--me .dc__me {
+  position: relative;
+  inset: auto;
+  color: #fff;
+  text-shadow: 0 1px 5px #071f72;
+}
+
+html[data-about-preview="compact"] .dc--end.dc--me .dc__again {
+  margin-top: 0;
+}

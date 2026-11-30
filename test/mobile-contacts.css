@@ -1,0 +1,130 @@
+.contacts-preview-end {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+}
+
+.web-contacts-preview .contacts-preview {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 38px;
+  min-height: 440px;
+  padding: 64px var(--m-margin);
+  text-align: center;
+}
+
+.contacts-preview h2 {
+  font: 400 clamp(38px, 12vw, 82px)/.88 var(--display);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-shadow: 0 6px 30px rgba(4,16,70,.25);
+}
+
+.contacts-preview__links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 3vw, 28px);
+  width: min(100%, 352px);
+}
+
+.contacts-preview__links > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font: 500 clamp(10px, 3vw, 13px)/1.3 "IBM Plex Mono", monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.9);
+}
+
+.web-contacts-preview .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: var(--s-24) var(--m-margin) calc(var(--s-20) + env(safe-area-inset-bottom));
+  background: linear-gradient(rgba(7,31,114,0), rgba(7,31,114,.55));
+}
+
+.web-contacts-preview .foot__meta {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+}
+
+.web-contacts-preview .foot__meta a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.web-contacts-preview .foot__up {
+  width: 48px;
+  height: 48px;
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+.web-contacts-preview .foot__up svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.contacts-preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.contacts-preview .cx__fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 800px;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+
+.contacts-preview .cx__it {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  translate: -50% -50%;
+}
+
+.web-contacts-preview .hero__bubble {
+  width: min(238px, 61.6vw);
+  max-width: none;
+  top: -84px;
+  left: 25%;
+}
+
+.web-contacts-preview .dock {
+  left: calc(50% - 23px);
+  max-width: calc(100% - 64px);
+}
+
+.web-contacts-preview .dock a:not(.dock__cv) {
+  padding-inline: clamp(5px, calc((100vw - 290px) / 8), 12px);
+}
+
+.web-contacts-preview > .sound-toggle {
+  position: fixed;
+  z-index: 60;
+  right: max(8px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--chip);
+  backdrop-filter: blur(8px);
+}
+
+.web-contacts-preview.at-contacts > .sound-toggle {
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}

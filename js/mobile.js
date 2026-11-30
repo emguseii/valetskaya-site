@@ -8,8 +8,20 @@
 
   Eyes($('#eyes'), 'scroll');
 
-  // Облака-шейдер сгущаются на блоке кейсов
-  Sky('#cases');
+  const previewContacts = $('.contacts-preview');
+  if (root.dataset.miniCases === 'white' || previewContacts) {
+    const palette = { sky: ['#071f72', '#163d9c', '#4c79c2'], L: '#f8efe0', H: '#9aa3c2' };
+    Sky([
+      { sel: '#top', d: 0, pal: palette },
+      { sel: '.case--notifications', d: .55, pal: palette },
+      { sel: '#mini-cases', d: .08, pal: palette },
+      { sel: '#about', d: .05, pal: palette },
+      { sel: '.contacts-preview', d: .5, low: .75, pal: palette },
+      { sel: '.contacts-preview-end .foot', d: .3, low: .75, pal: palette },
+    ]);
+  } else {
+    Sky('#cases');
+  }
 
   // Стопка: смахни верхнюю. Подсказка — первая карточка сама слегка смахивается.
   // В конце — карточка «Это всё» с конфетти и «Смотреть сначала»: карточки аккуратно поднимаются на место по очереди, снизу.
@@ -43,12 +55,9 @@
   layout();
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !touched && !reduce) { const top = cards[0]; setTimeout(() => { top.classList.remove('hint'); void top.offsetWidth; top.classList.add('hint'); }, 400); } }), { threshold: .6 }).observe(deck);
 
-  // Закрытые файлы
-  $$('[data-locked]').forEach(f => f.addEventListener('click', () => {
-    const s = $('small', f); if (!s.dataset.o) s.dataset.o = s.innerHTML;
-    f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake', 'plate-on');
-    s.innerHTML = f.hasAttribute('data-nda') ? 'Покажу на&nbsp;созвоне без&nbsp;записи' : 'Кейс в&nbsp;работе';
-    clearTimeout(f._t); f._t = setTimeout(() => { f.classList.remove('plate-on'); s.innerHTML = s.dataset.o; }, 2600);
+  // Закрытые кейсы показывают статус в общем бабле.
+  $$('[data-locked]').forEach(card => card.addEventListener('click', () => {
+    toast(card.hasAttribute('data-nda') ? 'Покажу на созвоне без записи' : 'Кейс в работе');
   }));
   $$('[data-copy-btn]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copyBtn); toast('Почта скопирована'); } catch { toast(b.dataset.copyBtn); } }));
 
@@ -59,6 +68,7 @@
   let lastY = scrollY;
   addEventListener('scroll', () => { const y = scrollY, down = y > lastY + 4, up = y < lastY - 4;
     const atContacts = contacts.getBoundingClientRect().top < innerHeight * .55;
+    document.body.classList.toggle('at-contacts', atContacts);
     if (atContacts || (down && y > 200)) dock.classList.add('hide'); else if (up || y < 200) dock.classList.remove('hide');
     if (Math.abs(y - lastY) > 4) lastY = y; }, { passive: true });
 

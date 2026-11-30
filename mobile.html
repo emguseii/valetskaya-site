@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Валентина Валецкая · Mobile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=11230410">
-<link rel="stylesheet" href="css/mobile.css?v=mini-case-gap">
+<link rel="stylesheet" href="css/mobile.css?v=shared-sky">
 <link rel="stylesheet" href="css/modal.css?v=case-nav-aligned">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
@@ -17,6 +17,32 @@
     preview.rel = 'stylesheet';
     preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=case-results', white: 'test/cream-study.css?v=case-results', bluewash: 'test/cream-study.css?v=case-results', navy: 'test/cream-study.css?v=case-results', window: 'test/cream-study.css?v=case-results' }[caseTheme];
     document.head.append(preview);
+  }
+</script>
+<script>
+  if (new URLSearchParams(location.search).get('contacts') === 'web') {
+    const styles = document.createElement('link');
+    styles.rel = 'stylesheet';
+    styles.href = 'test/mobile-contacts.css?v=7';
+    document.head.append(styles);
+  }
+</script>
+<script>
+  if (new URLSearchParams(location.search).get('mini-cases') === 'white') {
+    document.documentElement.dataset.miniCases = 'white';
+    const styles = document.createElement('link');
+    styles.rel = 'stylesheet';
+    styles.href = 'test/mobile-mini-cases.css?v=6';
+    document.head.append(styles);
+  }
+</script>
+<script>
+  if (new URLSearchParams(location.search).get('about') === 'compact') {
+    document.documentElement.dataset.aboutPreview = 'compact';
+    const styles = document.createElement('link');
+    styles.rel = 'stylesheet';
+    styles.href = 'test/mobile-about.css?v=1';
+    document.head.append(styles);
   }
 </script>
 </head>
@@ -60,7 +86,7 @@
     <img class="case__img case__img--2" src="assets/case2-card.webp" alt="Карточки онбординга нового автора" loading="lazy">
     <ul class="chips"><li class="chip" data-case-period="case-path"></li><li class="chip">WEB</li><li class="chip">Mobile</li></ul>
   </a>
-  <div class="files">
+  <div class="files" id="mini-cases">
     <a class="file" href="#case-car"><img src="assets/carousel-card.webp" alt=""><span><b>Карусель «Авторы для вас»</b><small><time data-case-year="case-car"></time> · A/B-тесты</small></span></a>
     <button class="file" type="button" data-locked><img src="assets/subs-card.webp" alt=""><span><b>Подписчики.case</b><small><time data-case-year="case-subs"></time> · Модерация сообщества</small></span><span class="chip">в процессе</span></button>
     <button class="file" type="button" data-locked><i class="file__ad">AD</i><span><b>Рекламный баннер.case</b><small><time data-case-year="case-ad"></time> · запуск за&nbsp;3&nbsp;недели</small></span><span class="chip">в процессе</span></button>
@@ -122,10 +148,64 @@
 </div>
 <div class="toast" role="status"></div>
 
+
+<template id="web-contacts-preview">
+<div class="contacts-preview-end">
+  <section class="contacts-preview" id="contacts" aria-labelledby="contacts-h">
+    <div class="cx__fx" aria-hidden="true"></div>
+    <h2 id="contacts-h" lang="en">Let’s work<br>together</h2>
+    <div class="contacts-preview__links">
+      <a href="https://t.me/emgusei" target="_blank" rel="noopener"><img src="assets/contacts/Telegram.png" alt="" width="60" height="60"><span>Telegram</span></a>
+      <a href="https://www.linkedin.com/in/vvalentin%D0%B5/" target="_blank" rel="noopener"><img src="assets/contacts/Linkedin.png" alt="" width="60" height="60"><span>LinkedIn</span></a>
+      <button type="button" data-copy-btn="valentine.valetskaya@gmail.com" aria-label="Скопировать почту"><img src="assets/contacts/Email.svg?v=3" alt="" width="60" height="60"><span>Почта</span></button>
+      <a href="cv.pdf" target="_blank" rel="noopener"><img src="assets/contacts/CV.png" alt="" width="60" height="60"><span>Резюме</span></a>
+    </div>
+  </section>
+  <footer class="foot">
+    <p class="foot__meta">© 2026 Валентина Валецкая · Нидерланды<br>Шрифт <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat — Riesling Type</a></p>
+    <a class="foot__up" href="#top" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.9999 3C12.2651 3.00006 12.5195 3.10549 12.707 3.29298L20.707 11.2932C21.0973 11.6837 21.0973 12.3168 20.707 12.7073C20.3165 13.0978 19.6834 13.0977 19.2929 12.7073L12.9999 6.41416V20.0005C12.9999 20.5527 12.5521 21.0004 11.9999 21.0005C11.4476 21.0005 10.9999 20.5528 10.9999 20.0005V6.41416L4.70696 12.7073C4.31647 13.0978 3.68343 13.0977 3.29289 12.7073C2.90237 12.3168 2.90237 11.6837 3.29289 11.2932L11.2929 3.29298L11.3661 3.22657C11.5441 3.0808 11.7679 3 11.9999 3Z"/></svg></a>
+  </footer>
+</div>
+</template>
+<script>
+  if (new URLSearchParams(location.search).get('contacts') === 'web') {
+    const preview = document.getElementById('web-contacts-preview').content.cloneNode(true);
+    const contacts = preview.querySelector('section');
+    document.getElementById('contacts').remove();
+    document.querySelector('.foot').replaceWith(preview);
+    document.body.classList.add('web-contacts-preview');
+    const dock = document.querySelector('.dock');
+    dock.after(dock.querySelector('.sound-toggle'));
+    if (location.hash === '#contacts') {
+      addEventListener('load', () => contacts.scrollIntoView({ behavior: 'instant' }), { once: true });
+    }
+  }
+</script>
+
+<script>
+  if (document.documentElement.dataset.aboutPreview === 'compact') {
+    const about = document.getElementById('about');
+    about.querySelector('.win__bot').remove();
+    const heading = document.getElementById('about-h');
+    heading.className = 'hero__offer';
+    about.querySelector('.about__title').replaceWith(heading);
+
+    const photo = about.querySelector('.dc--me');
+    const end = about.querySelector('.dc--end');
+    end.classList.add('dc--me');
+    end.querySelector('.dc__h').replaceWith(...photo.children);
+    end.querySelector('p').remove();
+    photo.remove();
+  }
+</script>
 <script src="js/sky.js?v=11230410"></script>
 <script src="js/eyes.js?v=relaxed-center"></script>
 <script src="js/cases.js?v=case-periods"></script>
-<script src="js/mobile.js?v=case-navigation"></script>
+<script src="js/contact-flight.js?v=3"></script>
+<script>
+  ContactFlight(document.querySelector('.contacts-preview'), document.querySelector('.contacts-preview .cx__fx'), { compact: true });
+</script>
+<script src="js/mobile.js?v=contact-controls"></script>
 <script src="js/ui-sounds.js?v=release-notifications"></script>
 </body>
 </html>
