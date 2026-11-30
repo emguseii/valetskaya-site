@@ -11,9 +11,9 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
     ['subs-card', 1], ['in-path', 0], ['hero-photo', 0], ['in-car', 0], ['case1-card', 0]
   ].map(([src, photo]) => ({ url: `assets/${src}.webp`, photo }));
   if (cx && cxFx && !(compact && reduce)) {
-    const items = compact ? [CX_ITEMS[1], CX_ITEMS[4], CX_ITEMS[3], CX_ITEMS[8], CX_ITEMS[2], CX_ITEMS[6], CX_ITEMS[0]] : CX_ITEMS;
+    const items = compact ? [CX_ITEMS[1], CX_ITEMS[4], CX_ITEMS[3], CX_ITEMS[8], CX_ITEMS[2], CX_ITEMS[6], CX_ITEMS[0], CX_ITEMS[5], CX_ITEMS[9]] : CX_ITEMS;
     const N = compact ? items.length : 16, D = 3200;
-    const lanes = [410, -470, 240, -340, -590, 510, -225];
+    const lanes = [410, -470, 240, -340, -590, 510, -225, 350, -420];
     const cards = Array.from({ length: N }, (_, i) => { const it = items[i % items.length], n = document.createElement('div');
       n.className = 'cx__it' + (it.photo ? ' is-photo' : ''); const im = new Image(); im.src = it.url; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im); cxFx.appendChild(n);
       const ang = i * 2.39996 + .4, rad = 600 + ((i * .618034) % 1) * 420; // золотой угол: соседние по глубине — в разных сторонах, без кучек
@@ -43,14 +43,14 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
     let pend = 0, ty = null;
     addEventListener('wheel', e => { if (e.deltaY > 0 && atEnd()) { e.preventDefault(); pend += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY; } }, { passive: false });
     addEventListener('touchstart', e => { ty = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
-    addEventListener('touchmove', e => { if (ty === null || e.touches.length !== 1) { ty = null; return; } const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0 && atEnd()) { e.preventDefault(); pend += d * (compact ? 3.65 : 2); } }, { passive: false });
+    addEventListener('touchmove', e => { if (ty === null || e.touches.length !== 1) { ty = null; return; } const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0 && atEnd()) { e.preventDefault(); pend += d * (compact ? 3.4 : 2); } }, { passive: false });
     addEventListener('keydown', e => { if (!atEnd() || e.target.closest('input,textarea') || !document.getElementById('modal').hidden) return;
       if (e.key === ' ' && e.target.closest('button, [role="button"]')) return;
       const k = { ArrowDown: 120, PageDown: 600, ' ': 600 }[e.key]; if (k && !e.shiftKey) { e.preventDefault(); pend += k; } });
     // кадр — только пока блок виден
     let drift = 0, extra = 0, last = 0, raf = 0;
     const frame = now => { const dt = Math.min(50, now - (last || now)); last = now; if (!reduce) drift += dt * .06;
-      const u = pend * Math.min(1, (compact ? .032 : .012) * dt); pend -= u; extra += u * (compact ? 3.65 : 1.6);
+      const u = pend * Math.min(1, (compact ? .032 : .012) * dt); pend -= u; extra += u * (compact ? 3.45 : 1.6);
       const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = enter * (compact ? 1720 : 900) + drift + extra;
       cards.forEach(o => { const z = (((o.z0 + cam) % D) + D) % D - D + 560,                 // от −2640 до +560: подлетают вплотную и растут
           fog = Math.min(1, Math.max(0, (z + 1450) / 750)), near = z > 420 ? Math.max(0, 1 - (z - 420) / 140) : 1;
