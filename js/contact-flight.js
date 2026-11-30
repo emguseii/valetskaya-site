@@ -42,16 +42,16 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
     const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     let pend = 0, ty = null;
     addEventListener('wheel', e => { if (e.deltaY > 0 && atEnd()) { e.preventDefault(); pend += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY; } }, { passive: false });
-    addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-    addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0 && atEnd()) { e.preventDefault(); pend += d * (compact ? 3 : 2); } }, { passive: false });
+    addEventListener('touchstart', e => { ty = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+    addEventListener('touchmove', e => { if (ty === null || e.touches.length !== 1) { ty = null; return; } const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0 && atEnd()) { e.preventDefault(); pend += d * (compact ? 3.65 : 2); } }, { passive: false });
     addEventListener('keydown', e => { if (!atEnd() || e.target.closest('input,textarea') || !document.getElementById('modal').hidden) return;
       if (e.key === ' ' && e.target.closest('button, [role="button"]')) return;
       const k = { ArrowDown: 120, PageDown: 600, ' ': 600 }[e.key]; if (k && !e.shiftKey) { e.preventDefault(); pend += k; } });
     // кадр — только пока блок виден
     let drift = 0, extra = 0, last = 0, raf = 0;
     const frame = now => { const dt = Math.min(50, now - (last || now)); last = now; if (!reduce) drift += dt * .06;
-      const u = pend * Math.min(1, (compact ? .026 : .012) * dt); pend -= u; extra += u * (compact ? 3.2 : 1.6);
-      const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = enter * (compact ? 1560 : 900) + drift + extra;
+      const u = pend * Math.min(1, (compact ? .032 : .012) * dt); pend -= u; extra += u * (compact ? 3.65 : 1.6);
+      const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = enter * (compact ? 1720 : 900) + drift + extra;
       cards.forEach(o => { const z = (((o.z0 + cam) % D) + D) % D - D + 560,                 // от −2640 до +560: подлетают вплотную и растут
           fog = Math.min(1, Math.max(0, (z + 1450) / 750)), near = z > 420 ? Math.max(0, 1 - (z - 420) / 140) : 1;
         if (compact) {
@@ -60,7 +60,7 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
           const y = -climb * rise * (1 - depth / 800);
           const fade = Math.min(1, (1 - rise) / .40);
           const blur = Math.max(0, (rise - clearUntil) / (1 - clearUntil));
-          o.n.style.transform = `translate3d(${o.x * ck}px,${y}px,${depth}px) scale(${.62 + rise * .75})`;
+          o.n.style.transform = `translate3d(${o.x * ck}px,${y}px,${depth}px) scale(${.62 + rise * .9})`;
           o.n.style.opacity = (fog * fade * .88).toFixed(3);
           o.n.style.filter = `blur(${(blur * 9).toFixed(1)}px)`;
           return;

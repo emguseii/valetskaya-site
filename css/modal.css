@@ -391,3 +391,25 @@
 @media (max-width: 700px) {
   .cm__next { grid-template-columns: 1fr; }
 }
+
+/* На мобильной странице оболочка кейса занимает весь экран. */
+html.mobile-page #modal.case-modal--edge {
+  --modal-gap: 0px;
+  padding: 0;
+}
+
+html.mobile-page #modal.case-modal--edge .case-modal__shell {
+  width: 100%;
+  border-radius: 0;
+  animation: none;
+}
+
+html.mobile-page #modal.case-modal--edge .case-modal__in--case {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+html.mobile-page #modal.case-modal--edge .case-modal__x {
+  top: max(var(--close-inset), calc(env(safe-area-inset-top) + 8px));
+  right: max(var(--close-inset), calc(env(safe-area-inset-right) + 8px));
+}

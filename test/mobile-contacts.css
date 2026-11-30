@@ -52,7 +52,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  font-size: 14px;
+  font: 500 12px/1.5 "IBM Plex Mono", monospace;
 }
 
 .web-contacts-preview .foot__meta a {
@@ -106,6 +106,7 @@
   left: calc(50% - 32px);
   max-width: calc(100% - 76px);
   padding-block: 2px;
+  padding-right: 0;
 }
 
 .web-contacts-preview .dock a:not(.dock__cv) {
