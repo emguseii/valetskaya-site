@@ -127,7 +127,7 @@
     <div class="nc__small">
       ${small('subs', 'SPA · ' + caseYear('case-subs') + ' · в процессе', 'UX/UI<br>Улучшения<br>раздела<br>подписчиков')}
       ${small('ad', 'DS · ' + caseYear('case-ad'), 'маркетинговый<br>компонент<br>для быстрого<br>запуска кампаний')}
-      ${small('mediawall', 'NDA · ' + caseYear('case-mediawall'), 'Медиастена<br>профиля')}
+      <a class="nc__sm" href="#case-mediawall"><span class="nc__scv"><img src="assets/case-placeholder.svg" alt="" loading="lazy"><b class="nc__g">${caseYear('case-mediawall')}</b></span><b class="nc__sh">Медиастена<br>профиля</b></a>
     </div></div>`);
 })();
 
@@ -145,7 +145,7 @@
     d.insertAdjacentHTML('beforeend', '<linearGradient id="ropeGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#e9f2ff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#cfe0ff" stop-opacity=".35"/><stop offset=".85" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>'); }
   // 3) обложка онбординга
   const ob = document.querySelector('.nc__big--3 img'); if (ob) ob.src = 'assets/cases/onboarding-v4.webp';
-  // обложка статистики (кейс стал 490) и мелкие кейсы по её новой вёрстке (Figma 230:4446, 24.11 22:37): метки слева от оси, порядок NDA → DS → WIP
+  // обложка статистики (кейс стал 490) и мелкие кейсы по её новой вёрстке (Figma 230:4446, 24.11 22:37): метки слева от оси, порядок медиастена → DS → WIP
   const st = document.querySelector('.nc__big--1 img'); if (st) st.src = 'assets/cases/stat-v4.webp';
   // её новые обложки x5 (25.11), сжаты до 2x webp; фон 20 % уже внутри картинок
   const car = document.querySelector('.nc__big--2 img'); if (car) car.src = 'assets/case-placeholder.svg';
@@ -153,7 +153,7 @@
   // лаймовые год и тип — слева от оси, название — от оси вправо; между блоками названий 154
   const sm = (mod, img, lime, h, coverFirst) => { const cv = `<span class="nc2s__cv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span>`;
     const tx = `<b class="nc2s__lime">${lime}</b><b class="nc2s__t">${h}</b>`;
-    return `<button type="button" class="nc2s nc2s--${mod}" data-locked ${mod === 'mw' ? 'data-nda' : ''}>${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</button>`; };
+    return `<button type="button" class="nc2s nc2s--${mod}" data-locked>${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</button>`; };
   const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
   const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
     '<a class="nc2s nc2s--mw" href="#case-mediawall"><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '</b><b class="nc2s__t">Медиастена<br>профиля</b></span><span class="nc2s__cv"><img src="assets/case-placeholder.svg" alt="" loading="lazy"></span></a>' +

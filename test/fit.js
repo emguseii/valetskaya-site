@@ -127,7 +127,7 @@
     <div class="nc__small">
       ${small('subs', 'SPA · 2025 · в процессе', 'UX/UI<br>Улучшения<br>раздела<br>подписчиков')}
       ${small('ad', 'DS · 2026', 'маркетинговый<br>компонент<br>для быстрого<br>запуска кампаний')}
-      ${small('mediawall', 'NDA · 2026', 'Медиастена<br>профиля')}
+      <a class="nc__sm" href="test/index.html#case-mediawall"><span class="nc__scv"><img src="assets/case-placeholder.svg" alt="" loading="lazy"><b class="nc__g">${caseYear('case-mediawall')}</b></span><b class="nc__sh">Медиастена<br>профиля</b></a>
     </div></div>`);
 })();
 
@@ -156,7 +156,7 @@
     return `<div class="nc2s nc2s--${mod}">${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</div>`; };
   const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
   const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
-    sm('mw', 'mediawall-v4', '20<br>26', 'Медиастена<br>профиля<br>(NDA)') +
+    '<a class="nc2s nc2s--mw" href="test/index.html#case-mediawall"><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '</b><b class="nc2s__t">Медиастена<br>профиля</b></span><span class="nc2s__cv"><img src="assets/case-placeholder.svg" alt="" loading="lazy"></span></a>' +
     sm('ad', 'ad-v4', '20<br>26<br><br><br>DS', 'компо-<br>нент<br>для<br>марке-<br>тинга', true) +
     sm('subs', 'subs-v4', '20<br>25<br><br><br>WIP', 'дизайн<br>лифтинг<br>раздела<br>подпис-<br>чиков'));
   // Первый блок по её компонентам (Figma 290:6454 Folders / Default, 25.11): кадр 1520 → наша сцена 1440 (сдвиг −40 по x, +14 по y,
