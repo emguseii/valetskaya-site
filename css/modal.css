@@ -413,3 +413,102 @@ html.mobile-page #modal.case-modal--edge .case-modal__x {
   top: max(var(--close-inset), calc(env(safe-area-inset-top) + 8px));
   right: max(var(--close-inset), calc(env(safe-area-inset-right) + 8px));
 }
+
+/* Веб-навигация по фрейму 495:8790. */
+.cm__next.cm__next--text {
+  width: min(100%, 800px);
+  margin-inline: auto;
+  gap: var(--s-20);
+}
+
+.cm__next--text a {
+  grid-template-columns: minmax(0, 1fr) 45px;
+  align-items: center;
+  gap: var(--s-16);
+  padding: var(--s-20);
+  background: rgb(255 255 255 / 6%);
+}
+
+.cm__next--text .cm__next-previous {
+  grid-template-columns: 45px minmax(0, 1fr);
+}
+
+.cm__next--text .cm__next-previous .cm__next-arrow {
+  grid-area: 1 / 1;
+}
+
+.cm__next--text .cm__next-copy {
+  display: grid;
+  gap: var(--s-8);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cm__next--text .cm__next-copy > span {
+  margin: 0;
+  font: var(--type-case-label, 400 13px/18px var(--mono));
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-case-label, rgb(255 255 255 / 72%));
+}
+
+.cm__next--text .cm__next-copy > strong {
+  font: var(--type-case-detail, 400 16px/20px var(--text));
+}
+
+.cm__next--text .cm__next-arrow {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  margin: 0;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 10%);
+  font: 900 24px/1 var(--text);
+}
+
+.cm__next--text .cm__next-forward .cm__next-arrow {
+  color: var(--lime);
+}
+
+@media (max-width: 900px) {
+  .cm__next.cm__next--text {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--s-16);
+  }
+
+  .cm__next--text .cm__next-forward {
+    order: -1;
+  }
+
+  .cm__next--text a,
+  .cm__next--text .cm__next-previous {
+    grid-template-columns: 45px minmax(0, 1fr);
+  }
+
+  .cm__next--text .cm__next-arrow {
+    grid-area: 1 / 1;
+  }
+
+  .cm__next--text .cm__next-copy {
+    grid-area: 1 / 2;
+  }
+}
+
+html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.case-modal--windows .cm__nav a span {
+  font: 500 14px/18px var(--text);
+}
+
+html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.case-modal--windows .cm__nav a:is(.on, :hover, :focus-visible) span {
+  font-weight: 600;
+}
+
+html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal#modal.case-modal--windows :is(
+  figcaption, .cm__gallery-caption, .cm__frame-title, .cm__compare-label, .cm__gallery-label
+),
+html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.case-modal--windows .cm-zoom__caption {
+  font: 400 13px/18px var(--mono);
+  color: var(--white);
+  letter-spacing: 0;
+}

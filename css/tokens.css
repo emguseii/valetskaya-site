@@ -16,3 +16,8 @@
   --grid-max:1280px; --grid-margin:80px; --grid-gutter:24px; --m-margin:16px; --m-gutter:12px;
   --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
+
+
+.foot :is(.foot__meta, .foot__nav, .foot__cv) {
+  font-family: var(--mono);
+}

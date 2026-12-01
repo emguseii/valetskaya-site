@@ -161,7 +161,7 @@ ul{list-style:none}
 
 .sky__clouds{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
 
-.win__top span { font: 600 14px/1 var(--text); }
+.win__top span { font: 500 14px/18px var(--text); }
 
 /* Общее небо в мобильной примерочной */
 :is(html[data-mini-cases="white"], .web-contacts-preview) .sky {
@@ -175,4 +175,10 @@ ul{list-style:none}
 
 :is(html[data-mini-cases="white"], .web-contacts-preview) .case {
   background: var(--case-glass);
+}
+
+@media (max-width: 389px) {
+  .mobile-page .deck {
+    min-height: 340px;
+  }
 }

@@ -450,7 +450,7 @@ button.nc2s { border: 0; padding: 0; background: none; text-align: left; }
 
 html[data-v="2"] .win { height: 181px; }
 html[data-v="2"] .win__top { height: 34px; }
-html[data-v="2"] .win__top span { font: 500 14px/1.2 var(--text); }
+html[data-v="2"] .win__top span { font: 500 14px/18px var(--text); }
 html[data-v="2"] .nc2s--car { top: calc(2655px + var(--mini-case-gap-extra)); gap: 8px; }
 
 
