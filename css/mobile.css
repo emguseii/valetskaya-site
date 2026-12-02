@@ -64,7 +64,7 @@ ul{list-style:none}
 /* Figma Frame 91: окно (поля 21) → «ОБО МНЕ» 326 px → стопка 368 px (поля 31) */
 .about{padding:60px 21px var(--s-64);max-width:520px;margin:0 auto}
 .about__title{width:75.8%;margin:17px auto 0}
-.win{width:100%;border-radius:18px;overflow:hidden;background:var(--glass);backdrop-filter:blur(33px);-webkit-backdrop-filter:blur(33px);box-shadow:inset 0 0 0 .66px var(--glass-stroke),0 12px 22.7px rgba(0,0,0,.22)}
+.win{width:100%;border-radius:0;overflow:hidden;background:var(--glass);backdrop-filter:blur(33px);-webkit-backdrop-filter:blur(33px);box-shadow:inset 0 0 0 .66px var(--glass-stroke),0 12px 22.7px rgba(0,0,0,.22)}
 .win__top{height:26px;display:flex;align-items:center;gap:5px;padding:0 14px;position:relative}
 .win__top i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.win__top i:nth-child(2){background:#febc2e}.win__top i:nth-child(3){background:#28c840}
 .win__top span{position:absolute;left:0;right:0;text-align:center;font-size:11px;font-weight:500}

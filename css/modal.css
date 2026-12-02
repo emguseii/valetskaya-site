@@ -83,7 +83,7 @@
   --cm-section-gap:var(--s-80);
   --cm-card-gap:var(--s-16);
   --cm-card-pad:var(--s-24);
-  --cm-radius:24px;
+  --cm-radius:0px;
 }
 .case-modal__body .cm__sec{padding-right:0;text-align:start}
 .case-modal__body .cm__sec + .cm__sec{margin-top:var(--cm-section-gap)}
@@ -364,7 +364,7 @@
   align-items: start;
   gap: var(--s-12);
   padding: var(--s-16);
-  border-radius: 18px;
+  border-radius: 0;
   background: #ffffff16;
   text-align: start;
 }
@@ -374,7 +374,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 0;
   background: #ffffff16;
 }
 .cm__next a span {
@@ -511,4 +511,10 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
   font: 400 13px/18px var(--mono);
   color: var(--white);
   letter-spacing: 0;
+}
+
+/* Keep case content panels and media frames square across themes. */
+#modal :is(.cm__dl > div, .cm__gallery, .cm__figure, .cm__figure img,
+  .cm__img, .cm__period-screen, .cm__case-illustration img, .cm__next a, .cm__next img) {
+  border-radius: 0 !important;
 }

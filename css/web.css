@@ -57,7 +57,7 @@ ul{list-style:none}
 
 /* Окно — стекло, уголки лаймовые */
 /* 8.4 (23.11): материал как у карточек кейсов (синий + размытие + внутреннее свечение + линия), но прозрачнее и размытие меньше */
-.win{position:absolute;left:427px;top:232px;width:586px;height:239px;z-index:2;border-radius:28px;overflow:hidden;
+.win{position:absolute;left:427px;top:232px;width:586px;height:239px;z-index:2;border-radius:0;overflow:hidden;
   background:rgba(3,56,158,.08);backdrop-filter:blur(8px) saturate(1.15);-webkit-backdrop-filter:blur(8px) saturate(1.15);
   box-shadow:inset 0 0 72px rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.55),0 18px 34px rgba(0,0,0,.22)}
 .win__top{height:28px;display:flex;align-items:center;gap:6px;padding:0 21px;position:relative}
