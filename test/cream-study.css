@@ -220,9 +220,14 @@
   font: 400 16px/20px var(--text);
 }
 
-#modal#modal.case-modal--windows :is(.cm__meta .chip, .cm__dl dt) {
-  font: 400 13px/18px var(--mono);
+#modal#modal.case-modal--windows .cm__meta .chip {
+  font: var(--type-card-meta);
   color: rgb(255 255 255 / 72%);
+}
+
+#modal#modal.case-modal--windows .cm__dl dt {
+  font: 400 13px/18px var(--mono);
+  color: var(--white);
 }
 
 #modal#modal.case-modal--windows :is(figcaption, .cm__gallery-caption, .cm__frame-title, .cm__compare-label, .cm__gallery-label, .cm-zoom__caption) {
