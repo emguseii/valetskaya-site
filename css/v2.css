@@ -170,7 +170,7 @@ html[data-cxb=mono] .cx__mono{display:flex}
 .nc{display:none}
 html[data-cases=n1] .cases__grid,html[data-cases=n1] .files{display:none}
 html[data-cases=n1] .nc{display:grid;grid-template-columns:628px 628px;max-width:1256px;margin:0 auto;align-items:start;justify-content:center}
-.nc__big{display:flex;flex-direction:column;gap:var(--s-24);color:#fff;text-decoration:none}
+.nc__big{display:flex;flex-direction:column;gap:var(--s-12);color:#fff;text-decoration:none}
 .nc__big--1{grid-column:1;grid-row:1;width:628px;justify-self:end}
 .nc__big--2{grid-column:2;grid-row:2;width:500px;justify-self:start;margin-top:-32px}
 .nc__big--3{grid-column:1;grid-row:3;width:592px;justify-self:end;margin-top:60px}
@@ -262,7 +262,7 @@ html[data-v="2"] #pile :is(.card,.toy).grab{animation:none}
 html[data-v="2"] .pile__glass{transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){html[data-v="2"] #pile :is(.card,.toy){animation:none}}
 
-/* Большие кейсы по обновлённым компонентам Case / Big (Figma 238:8737 и соседние, 24.11 23:26): сначала заголовок и мета, под ними (через 24 px) обложка */
+/* Большие кейсы по обновлённым компонентам Case / Big (Figma 238:8737 и соседние, 24.11 23:26): сначала заголовок и мета, под ними (через 12 px) обложка */
 html[data-v="2"] .nc__d{order:-1}
 
 
