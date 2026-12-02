@@ -43,7 +43,7 @@
 .cm__nav a{position:relative;display:block;width:28px;height:14px}
 .cm__nav a::before{content:"";position:absolute;right:0;top:5px;width:16px;height:3px;border-radius:1.5px;background:rgba(22,22,22,.22);transition:width .25s var(--ease),background .25s}
 .cm__nav a.on::before{width:28px;background:var(--ink)}
-.cm__nav a span{position:absolute;right:40px;top:-3px;white-space:nowrap;font:500 13px/1 var(--text);color:var(--ink);background:var(--white);padding:4px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.cm__nav a span{position:absolute;right:40px;top:-3px;white-space:nowrap;font:500 13px/1 var(--text);color:var(--ink);background:var(--white);padding:var(--s-4) var(--s-8);border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 .cm__nav a:hover span,.cm__nav a:focus-visible span{opacity:1}
 .cm__sec{padding-right:var(--s-48)}
 .cm__sec + .cm__sec{margin-top:var(--s-64)}
