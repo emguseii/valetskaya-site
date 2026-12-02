@@ -210,3 +210,29 @@
 #modal.case-modal--windows .cm__case-illustration { margin: 28px 0 0; }
 #modal.case-modal--windows .cm__case-illustration img { display: block; width: 100%; border-radius: var(--r-card); }
 #modal.case-modal--windows .cm__case-illustration figcaption { margin-top: 8px; }
+
+/* Typography shared by the default blue case windows. */
+#modal#modal.case-modal--windows :is(.cm__lead, .cm__sec p, .cm__ul li) {
+  font: 400 18px/25px var(--text);
+}
+
+#modal#modal.case-modal--windows .cm__dl dd {
+  font: 400 16px/20px var(--text);
+}
+
+#modal#modal.case-modal--windows :is(.cm__meta .chip, .cm__dl dt) {
+  font: 400 13px/18px var(--mono);
+  color: rgb(255 255 255 / 72%);
+}
+
+#modal#modal.case-modal--windows :is(figcaption, .cm__gallery-caption, .cm__frame-title, .cm__compare-label, .cm__gallery-label, .cm-zoom__caption) {
+  font: 400 13px/18px var(--mono);
+  color: var(--white);
+  letter-spacing: 0;
+}
+
+@media (max-width: 700px) {
+  #modal#modal.case-modal--windows :is(.cm__lead, .cm__sec p, .cm__ul li) {
+    font: 400 16px/20px var(--text);
+  }
+}
