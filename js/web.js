@@ -40,8 +40,9 @@ document.documentElement.classList.add('js');
     pick.append(lab('Герой:'), link('Основной', 'fix'), link('Прежний', 'now'), link('Старая версия', 'old'));
     document.body.appendChild(pick);
   }
+  const figmaIntro = stage.closest('.intro-figma');
   const NEWEYES = HERO !== 'now';
-  const eyes = Eyes($('#eyes'), 'cursor', NEWEYES ? { armOnHover: true, idle: 3000, blinkEvery: 3000 } : {});
+  const eyes = Eyes($('#eyes'), 'cursor', NEWEYES ? { armOnHover: !figmaIntro, trackMouse: Boolean(figmaIntro), initialPointer: figmaIntro ? window.readIntroPointer?.() : null, idle: 3000, blinkEvery: 3000 } : {});
   if (NEWEYES && !reduce) eyes.sleep(true);
   const paths = $$('.lines path'), lineFor = id => paths.find(p => p.dataset.to === id);
 
@@ -51,6 +52,7 @@ document.documentElement.classList.add('js');
   const show = (el, t) => el && setTimeout(() => { el.classList.add('in');
     el.addEventListener('animationend', () => { el.classList.remove('in'); el.classList.add('shown'); }, { once: true }); }, t);
   const intro = () => {
+    if (figmaIntro) { window.playFigmaIntro(figmaIntro, eyes); return; }
     if (reduce) { $$('.name,.tip,.win,.node').forEach(n => n.classList.add('shown')); eyes.sleep(false); return; }
     show($('.name'), T.name); show($('.win'), T.win); show($('.tip'), T.tip);
     const V2 = root.dataset.v === '2';
@@ -73,7 +75,7 @@ document.documentElement.classList.add('js');
     // fix/old: пока линии не вышли — глаза закрыты (её аннотация к кадру «Загрузка ≈360 мс»)
     if (NEWEYES) setTimeout(() => eyes.sleep(false), T.lines + 6 * T.step + T.line);
   };
-  if (document.readyState === 'complete') intro(); else addEventListener('load', intro);
+  if (figmaIntro || document.readyState === 'complete') intro(); else addEventListener('load', intro);
 
   /* ── Верёвки: берём ТВОЮ кривую как точки и при перетаскивании сдвигаем только конец у узла,
      плавно затухая к окну. Форма не ломается, верёвка просто тянется. */

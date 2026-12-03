@@ -356,7 +356,8 @@
   const pileItems = [...document.querySelectorAll('#pile .card, #pile .toy')];
   const zfix = () => { const z = [10, 11, 14, 13, 17, 18, 16]; /* курсы над образованием, но под «сильной стороной» */ pileItems.forEach((el, i) => { if (z[i] != null) el.style.zIndex = z[i]; }); };
   zfix(); document.querySelector('.pile__tidy')?.addEventListener('click', () => setTimeout(zfix, 50));
-  const free = on => { card.classList.toggle('free', on); svg.classList.toggle('off', on); if (!on) setTimeout(draw, 950); };
+  const introFolder = document.querySelector('.intro-figma .intro-folder');
+  const free = on => { card.classList.toggle('free', on); if (!introFolder) svg.classList.toggle('off', on); if (!on) setTimeout(draw, 950); };
   card.addEventListener('pointerdown', e => { if (e.button > 0) return; free(true); });
   document.querySelector('.pile__tidy')?.addEventListener('click', () => free(false));
   const svg = document.createElementNS(NS, 'svg'); svg.classList.add('longrope'); svg.setAttribute('aria-hidden', 'true');
@@ -376,12 +377,14 @@
 
     const caseBounds = cases.getBoundingClientRect(), holeBounds = hole.getBoundingClientRect();
     const x = caseBounds.left + caseBounds.width / 2 + scrollX;
-    const top = firstCase.getBoundingClientRect().top + scrollY;
+    const folder = introFolder?.getBoundingClientRect();
+    const startX = folder ? folder.left + folder.width / 2 + scrollX : x;
+    const top = (folder?.bottom ?? firstCase.getBoundingClientRect().top) + scrollY;
     const bottom = caseBounds.bottom + scrollY;
     const endX = holeBounds.left + holeBounds.width / 2 + scrollX;
     const endY = holeBounds.top + holeBounds.height / 2 + scrollY;
     const bend = Math.min(220, Math.max(0, (endY - bottom) / 2));
-    path.setAttribute('d', `M${x} ${top} V${bottom} C${x} ${bottom + bend} ${endX} ${endY - bend} ${endX} ${endY}`);
+    path.setAttribute('d', `M${startX} ${top} L${x} ${bottom} C${x} ${bottom + bend} ${endX} ${endY - bend} ${endX} ${endY}`);
   };
   draw();
   let t; const later = () => { clearTimeout(t); t = setTimeout(draw, 80); };

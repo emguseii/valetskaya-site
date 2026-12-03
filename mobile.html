@@ -45,6 +45,7 @@
     document.head.append(styles);
   }
 </script>
+<link rel="stylesheet" href="assets/intro/hero.css">
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -62,15 +63,20 @@
 
 <main>
 <!-- 1 · ГЕРОЙ — старая версия приветственного экрана, как на живом сайте -->
-<header class="hero" id="top">
+<header class="hero intro-figma intro-figma-mobile" id="top">
   <h1 class="vh">Валентина Валецкая — продуктовый дизайнер</h1>
-  <img class="hero__name" src="assets/hero-name.webp" alt="" width="860" height="338">
-  <div class="hero__photo">
-    <img class="hero__bubble" src="assets/hero-bubble.webp" alt="Product Designer" width="340" height="170">
-    <svg class="hero__star" viewBox="0 0 39 45" aria-hidden="true"><path fill="#fff" d="M19.49 0l2.2 18.68 17.28-7.43-15.07 11.25 15.07 11.25-17.28-7.43L19.49 45l-2.21-18.68L0 33.75l15.08-11.25L0 11.25l17.28 7.43z"/></svg>
-    <img src="assets/hero-photo.webp" alt="Валентина в очках на лаймовом фоне" width="420" height="403">
-  </div>
-  <p class="hero__offer">Разбираюсь в&nbsp;сложных задачах → нахожу простые решения</p>
+  <div class="intro-name" aria-hidden="true"><img src="assets/intro/name.svg" alt="" width="469" height="72"><img src="assets/intro/surname.svg?v=19" alt="" width="392" height="87"></div>
+<div class="win"><div class="win__top" aria-hidden="true"><i></i><i></i><i></i></div><div class="win__eyes"><img id="eyes" src="assets/eyes/closed.webp" alt="Глаза Вали" width="1172" height="294"></div></div>
+<ul class="intro-labels">
+  <li><a href="#case-stat">Статистика сообществ</a></li>
+  <li>Продуктовый дизайнер</li>
+  <li><a href="#case-path">Онбординг авторов</a></li>
+  <li>2,5 года ВКонтакте</li>
+  <li><a href="#case-mediawall">Медиастена профиля</a></li>
+  <li>Команда опыта автора</li>
+</ul>
+<p class="intro-offer">Проектирую для&nbsp;авторов<br>и&nbsp;их подписчиков</p>
+<a class="intro-folder" href="#cases"><img src="assets/intro/folder.svg?v=3" alt="" width="225" height="201"><span>К кейсам</span></a>
 </header>
 
 <!-- 2 · КЕЙСЫ — без заголовка, ничего вбок -->
@@ -100,7 +106,7 @@
   <h2 class="vh" id="about-h">Обо мне</h2>
   <div class="win">
     <div class="win__top"><i></i><i></i><i></i><span>Валя.app</span></div>
-    <div class="win__eyes"><img id="eyes" src="assets/eyes/center-relaxed.webp" alt="Глаза Вали смотрят туда, куда вы листаете" width="1172" height="294"><b class="cnr"></b></div>
+    <div class="win__eyes"><img id="about-eyes" src="assets/eyes/center-relaxed.webp" alt="Глаза Вали смотрят туда, куда вы листаете" width="1172" height="294"><b class="cnr"></b></div>
     <div class="win__bot"><a class="pill" href="https://t.me/emgusei" target="_blank" rel="noopener">TG ↗</a><a class="pill" href="cv.pdf" target="_blank" rel="noopener">CV ↓</a></div>
   </div>
   <img class="about__title" src="assets/about-title.webp" alt="" aria-hidden="true">
@@ -199,13 +205,15 @@
   }
 </script>
 <script src="js/sky.js?v=11230410"></script>
-<script src="js/eyes.js?v=relaxed-center"></script>
+<script src="assets/intro/animation.js"></script>
+<script src="js/eyes.js?v=intro-release-21"></script>
 <script src="js/cases.js?v=statistics-content-dec03"></script>
 <script src="js/contact-flight.js?v=7"></script>
 <script>
   ContactFlight(document.querySelector('.contacts-preview'), document.querySelector('.contacts-preview .cx__fx'), { compact: true });
 </script>
-<script src="js/mobile.js?v=contact-controls"></script>
-<script src="js/ui-sounds.js?v=release-notifications"></script>
+<script src="js/mobile.js?v=intro-release-21"></script>
+<script src="js/ui-sounds.js?v=intro-release-21"></script>
+<script type="module" src="assets/intro/thread.js"></script>
 </body>
 </html>

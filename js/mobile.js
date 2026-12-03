@@ -6,7 +6,12 @@
   const toastEl = $('.toast'); let tt;
   const toast = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2400); };
 
-  Eyes($('#eyes'), 'scroll');
+  const figmaIntro = $('.intro-figma-mobile');
+  const eyes = Eyes($('#eyes'), 'scroll');
+  if (figmaIntro) {
+    window.playFigmaIntro(figmaIntro, eyes);
+    Eyes($('#about-eyes'), 'scroll');
+  }
 
   const previewContacts = $('.contacts-preview');
   if (root.dataset.miniCases === 'white' || previewContacts) {

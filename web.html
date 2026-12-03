@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="ru" class="smooth-float">
 <head>
+<script>
+  {
+    let pointer;
+    const sampling = new AbortController();
+    const capture = event => { pointer = { x: event.clientX, y: event.clientY }; };
+    for (const type of ['mouseover', 'mousemove']) {
+      addEventListener(type, capture, { passive: true, signal: sampling.signal });
+    }
+    window.readIntroPointer = () => {
+      sampling.abort();
+      return pointer;
+    };
+  }
+</script>
+
 <meta charset="utf-8"><link rel="icon" type="image/webp" href="assets/favicon.webp?v=eyes-2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Валентина Валецкая · Web</title>
@@ -9,7 +24,7 @@
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
 <link rel="stylesheet" href="css/web.css?v=case-panels-media">
 <link rel="stylesheet" href="css/modal.css?v=case-panels-media">
-<script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.35'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
+<script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.28'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
 <link rel="stylesheet" href="css/v2.css?v=type-unified">
 <script>
@@ -33,6 +48,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     document.head.append(preview);
   }
 </script>
+<link rel="stylesheet" href="assets/intro/hero.css">
 </head>
 <body class="v7">
 <div class="sky" aria-hidden="true"></div>
@@ -55,7 +71,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <h1 class="vh">Валентина Валецкая — продуктовый дизайнер</h1>
 
 <!-- 1 · ГЕРОЙ — её фрейм 24:4008, ховер — 24:4088 -->
-<section class="hero" id="top">
+<section class="hero intro-figma" id="top">
   <div class="stage" id="stage">
     <svg class="lines" viewBox="0 0 1440 900" aria-hidden="true">
       <path data-to="t1" class="rev" pathLength="1" transform="matrix(.93821 -.34606 .34606 .93821 198.9531 247.1184)" d="M0 27.586C60.511-4.986 134.313-17.589 156.847 40.139 210.553 177.725-48.902 250.232 41.914 332.958 99.928 385.805 138.791 261.893 232.567 341.993 300.649 400.146 346.464 364.072 356.523 354.139"/>
@@ -71,10 +87,21 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 
     <div class="win">
       <div class="win__top"><i></i><i></i><i></i><span>Валя.app</span></div>
-      <div class="win__eyes"><img id="eyes" src="assets/eyes/center-relaxed.webp" alt="Глаза Вали следят за курсором" width="1172" height="294"><b class="cnr"></b></div>
+      <div class="win__eyes"><img id="eyes" src="assets/eyes/closed.webp" alt="Глаза Вали следят за курсором" width="1172" height="294"><b class="cnr"></b></div>
       <div class="win__bot"><a class="pill" href="https://t.me/emgusei" target="_blank" rel="noopener">TG ↗</a><a class="pill" href="cv.pdf" target="_blank" rel="noopener">CV ↓</a></div>
     </div>
 
+<div class="intro-name" aria-hidden="true"><img src="assets/intro/name.svg" alt="" width="469" height="72"><img src="assets/intro/surname.svg?v=19" alt="" width="392" height="87"></div>
+<ul class="intro-labels">
+  <li><a href="#case-stat">Статистика сообществ</a></li>
+  <li><span>Продуктовый дизайнер</span></li>
+  <li><a href="#case-path">Онбординг авторов</a></li>
+  <li>2,5 года ВКонтакте</li>
+  <li><a href="#case-mediawall">Медиастена профиля</a></li>
+  <li>Команда опыта автора</li>
+</ul>
+<p class="intro-offer">Проектирую для&nbsp;авторов<br>и&nbsp;их подписчиков</p>
+<a class="intro-folder" href="#cases"><img src="assets/intro/folder.svg?v=3" alt="" width="225" height="201"><span>К кейсам</span></a>
     <!-- Папки: стекло, внутри — кусочки кейса. При наведении папка раскрывается в большую -->
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
       <defs>
@@ -202,11 +229,12 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <div class="toast" role="status"></div>
 
 <script src="js/sky.js?v=11251100"></script>
-<script src="js/eyes.js?v=relaxed-center"></script>
+<script src="assets/intro/animation.js"></script>
+<script src="js/eyes.js?v=intro-release-21"></script>
 <script src="js/cases.js?v=statistics-content-dec03"></script>
 <script src="js/contact-flight.js?v=1"></script>
-<script src="js/web.js?v=shared-contact-flight"></script>
-<script src="js/v2.js?v=mediawall-open"></script>
-<script src="js/ui-sounds.js?v=release-notifications"></script>
+<script src="js/web.js?v=intro-release-21"></script>
+<script src="js/v2.js?v=intro-release-21"></script>
+<script src="js/ui-sounds.js?v=intro-release-21"></script>
 </body>
 </html>

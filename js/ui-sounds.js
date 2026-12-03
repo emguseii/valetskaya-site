@@ -10,6 +10,7 @@
     const buffers = new Map();
     // Each note is [frequency, start time, duration, amplitude].
     const glow = {
+      intro: [[880, 0, .105, .055], [1318.51, .014, .12, .016]],
       hover: [[880, 0, .15, .13], [1318.51, .019, .19, .044], [1760, .051, .16, .019]],
       open: [[659.25, 0, .19, .19], [987.77, .024, .23, .09], [1318.51, .062, .20, .041]],
       locked: [[370, 0, .105, .14], [220, .09, .16, .16]],
@@ -72,6 +73,13 @@
       } catch {}
     };
 
+    document.addEventListener('portfolio:intro-pair', () => {
+      if (!enabled) return;
+      try {
+        context ||= new Audio();
+        cue('intro');
+      } catch {}
+    });
     document.addEventListener('portfolio:turn', () => play('turn'));
     document.addEventListener('click', event => {
       const control = controlFor(event.target);

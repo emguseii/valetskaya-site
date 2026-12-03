@@ -25,7 +25,8 @@ window.Eyes = function (img, mode, opt = {}) {
   Object.assign(lid.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', objectFit: 'cover', opacity: '0', pointerEvents: 'none', transition: 'opacity 70ms ease-in-out' });
   img.parentElement.insertBefore(lid, img.nextSibling);
 
-  let look = CENTER, lock = false, asleep = false, armed = !opt.armOnHover, ptr = null, raf = 0, idleT, blinkT, holdT;
+  let holdingCenter = false;
+  let look = CENTER, lock = false, asleep = false, armed = !opt.armOnHover, ptr = opt.initialPointer ?? null, raf = 0, idleT, blinkT, holdT;
   const show = n => { if (!ready[n]) n = ready[CENTER] === false ? img.dataset.n : CENTER; // кадр не готов — центр
     if (img.dataset.n !== n) { img.dataset.n = n; img.src = url(n); } };
   const set = n => { look = n; show(n); };
@@ -51,13 +52,18 @@ window.Eyes = function (img, mode, opt = {}) {
     document.body.append(c); });
   const update = () => { raf = 0; if (!ptr || lock || !armed) return; set(dir(ptr.x, ptr.y)); };
   const queue = () => { if (!raf) raf = requestAnimationFrame(update); }; // кадр только по событию, без вечного цикла
-  const idleRearm = () => { if (!opt.idle) return; clearTimeout(idleT); idleT = setTimeout(() => { if (!lock) set(CENTER); }, opt.idle); };
+  const idleRearm = () => { if (!opt.idle) return; clearTimeout(idleT); idleT = setTimeout(() => { if (!lock) { if (opt.trackMouse) ptr = null; set(CENTER); } }, opt.idle); };
 
   const on = [];
   const listen = (t, ev, fn, o) => { t.addEventListener(ev, fn, o); on.push([t, ev, fn, o]); };
   if (mode === 'cursor') {
-    if (fine) {
-      listen(window, 'mousemove', e => { ptr = { x: e.clientX, y: e.clientY }; if (armed && !lock) { queue(); idleRearm(); } }, { passive: true });
+    if (fine || opt.trackMouse) {
+      const track = e => {
+        ptr = { x: e.clientX, y: e.clientY };
+        if (armed && !lock) { queue(); idleRearm(); }
+      };
+      listen(window, 'mousemove', track, { passive: true });
+      if (opt.trackMouse) listen(window, 'mouseover', track, { passive: true });
       listen(window, 'scroll', () => ptr && queue(), { passive: true });
       listen(window, 'resize', () => ptr && queue());
       // 6. Курсор ушёл со страницы — смотрим прямо
@@ -72,14 +78,15 @@ window.Eyes = function (img, mode, opt = {}) {
 
   // 5. Моргание: closed ≈120 мс, потом — последний актуальный взгляд (он обновляется и во время моргания). 7. Без reduce-motion.
   const blink = () => { clearTimeout(blinkT); if (reduce || document.hidden) return;
-    blinkT = setTimeout(() => { if (!asleep) { lidOn(true); holdT = setTimeout(() => { if (!asleep) lidOn(false); blink(); }, 120); } else blink(); },
+    blinkT = setTimeout(() => { if (!asleep && !holdingCenter) { lidOn(true); holdT = setTimeout(() => { if (!asleep) lidOn(false); blink(); }, 120); } else blink(); },
       opt.blinkEvery || 2800 + Math.random() * 3600); };
   blink();
   listen(document, 'visibilitychange', () => { if (document.hidden) { clearTimeout(blinkT); clearTimeout(holdT); clearTimeout(idleT); if (!asleep) lidOn(false); } else blink(); });
 
   return {
+    holdCenter() { holdingCenter = true; lock = true; set(CENTER); },
     lookAt(el) { armed = true; lock = true; const r = el.getBoundingClientRect(); set(dir(r.left + r.width / 2, r.top + r.height / 2)); idleRearm(); },
-    free() { lock = false; if (mode === 'cursor') { if (armed && ptr) queue(); else set(CENTER); } else dispatchEvent(new Event('scroll')); },
+    free() { holdingCenter = false; lock = false; if (mode === 'cursor') { if (armed && ptr) { queue(); if (opt.trackMouse) idleRearm(); } else set(CENTER); } else dispatchEvent(new Event('scroll')); },
     sleep(v) { asleep = v; lidOn(v); },
     destroy() { on.forEach(([t, ev, fn, o]) => t.removeEventListener(ev, fn, o)); cancelAnimationFrame(raf);
       [idleT, blinkT, holdT].forEach(clearTimeout); lid.remove(); }
