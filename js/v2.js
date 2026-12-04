@@ -10,20 +10,38 @@
   };
   const BOX = { y: 56, w: 1320, h: 790 }, BAR = 30, PAD = 24;
   const q = new URLSearchParams(location.search);
+  const folderlessIntro = root.classList.contains('case-folderless-preview');
+  const centerIntro = (q.get('intro-align') === 'center' || folderlessIntro) && document.querySelector('.hero.intro-figma');
+  if (centerIntro) centerIntro.classList.add('intro-spacing-preview');
+  const largerIntro = centerIntro && (folderlessIntro || q.get('intro-size') === 'large');
+  if (largerIntro) root.classList.add('unified-scale-preview');
   let mode = 'A'; // 24.11 её выбор: по умолчанию A
   // web.js считает --s/--sb в своём обработчике resize (он зарегистрирован раньше) — здесь перекрываем
   const over = () => { root.dataset.fit = mode; const p = P[mode];
-    const W = innerWidth, H = innerHeight, s0 = Math.min((W - 2 * PAD) / BOX.w, (H - BAR - 2 * PAD) / BOX.h, 1.4), s = s0 * p.hero;
+    const W = innerWidth, H = innerHeight;
+    const s0 = Math.min((W - 2 * PAD) / BOX.w, (H - BAR - 2 * PAD) / BOX.h, 1.4);
+    const heroScale = largerIntro ? Math.min(s0 * p.hero * 1.12, (W - 2 * PAD) / 1160) : s0 * p.hero;
+    const sectionScale = Math.min(W / 1440, H / 900, 1.25) * p.kb * (+root.dataset.kz || 1);
+    const boost = q.get('web-scale') !== 'base' && largerIntro && mode !== 'now' && W >= 700
+      ? Math.max(1, Math.min(1.06, (W - 2 * PAD) / (1160 * heroScale), W / (1440 * sectionScale)))
+      : 1;
+    const s = heroScale * boost;
     ['--sbc', '--sba'].forEach(v => root.style.removeProperty(v));
     if (mode === 'now') { const sbw = Math.min(W / 1440, 1.25) * .92;                       // как на сайте — по ширине окна
       root.style.setProperty('--sbc', (sbw * p.kc).toFixed(4)); root.style.setProperty('--sba', (sbw * p.ka).toFixed(4));
       const ck = parseFloat(getComputedStyle(root).getPropertyValue('--ck')) || 1; root.style.setProperty('--ck', Math.min(1.25, (ck * p.kx)).toFixed(3)); }
-    const hh = BAR + 2 * PAD + 2 * p.air + BOX.h * s;
+    const hh = BAR + 2 * PAD + 2 * p.air + BOX.h * (largerIntro ? s0 * p.hero * boost : s);
     root.style.setProperty('--s', s.toFixed(4));
     const cut = root.dataset.v === '2' ? 60 : 0; // №2 (её правка 322:7296, 25.11): верхний отступ над первым экраном подрезан — окно с глазами ~157 от меню, как на её макете
-    root.style.setProperty('--st', (BAR + PAD + p.air - BOX.y * s - cut).toFixed(1) + 'px');
-    root.style.setProperty('--hh', (hh - cut).toFixed(0) + 'px');
-    if (mode !== 'now') root.style.setProperty('--sb', (Math.min(W / 1440, H / 900, 1.25) * p.kb * (+root.dataset.kz || 1)).toFixed(4)); };
+    const extraTop = folderlessIntro ? Math.min(32, H * .035) : 0;
+    const previewTop = folderlessIntro && q.get('web-scale') !== 'base' ? Math.min(16, H * .02) : 0;
+    const stageTop = centerIntro
+      ? (BAR + hh - cut - (185 + 786.716) * s) / 2 + Math.min(32, H * .04) + extraTop + previewTop
+      : BAR + PAD + p.air - BOX.y * s - cut;
+    root.style.setProperty('--st', stageTop.toFixed(1) + 'px');
+    const heroHeight = largerIntro ? Math.max(hh - cut, stageTop + 786.716 * s + PAD) : hh - cut;
+    root.style.setProperty('--hh', heroHeight.toFixed(0) + 'px');
+    if (mode !== 'now') root.style.setProperty('--sb', (sectionScale * boost).toFixed(4)); };
   addEventListener('resize', over); over();
 
   const pick = document.createElement('nav'); pick.className = 'fitpick'; pick.setAttribute('aria-label', 'Варианты масштаба (тест)');
@@ -117,13 +135,17 @@
 /* Кейсы NEW (Figma 238:8845, её компоненты Case / Big и Case / Small, 24.11 вечером). Всё выровнено по центральной оси:
    большие кейсы слева кончаются у центра, справа — начинаются от центра; мелкие — колонкой справа от центра */
 (() => { const cs = document.querySelector('.cases'); if (!cs) return;
+  const mediawallPreview = new URLSearchParams(location.search).get('web-cases') !== 'base';
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
+  const notifications = slot => big(slot, '#case-notifications', '3x2', 'carousel', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', casePeriods['case-notifications'] + ' · WEB, iOS и&nbsp;Android');
+  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall-v4', '<em>Медиастена</em><br>в&nbsp;профиле ВКонтакте', casePeriods['case-mediawall'] + ' · Мобильное приложение');
   const small = (img, meta, h) => `<div class="nc__sm"><span class="nc__scv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"><b class="nc__g">${meta}</b></span><b class="nc__sh">${h}</b></div>`;
-  cs.insertAdjacentHTML('beforeend', `<div class="nc">
+  cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
     ${big('nc__big--1', '#case-stat', '1x1', 'stat', '<em>Статистика ВКонтакте</em><br>для веба и приложения', casePeriods['case-stat'] + ' · WEB · Mobile')}
-    ${big('nc__big--2', '#case-notifications', '3x2', 'carousel', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', casePeriods['case-notifications'] + ' · веб, iOS и&nbsp;Android')}
+    ${mediawallPreview ? mediawall('nc__big--2') : notifications('nc__big--2')}
     ${big('nc__big--3', '#case-path', '5x4', 'onboarding', '<em>+16%</em> оформленных<br>сообществ авторами', casePeriods['case-path'] + ' · WEB · Mobile')}
-    <span class="nc__more">(+3) ещё в работе</span>
+    ${mediawallPreview ? notifications('nc__big--4') : ''}
+    ${mediawallPreview ? '' : '<span class="nc__more">(+3) ещё в работе</span>'}
     <div class="nc__small">
       ${small('subs', 'SPA · ' + caseYear('case-subs') + ' · в процессе', 'UX/UI<br>Улучшения<br>раздела<br>подписчиков')}
       ${small('ad', 'DS · ' + caseYear('case-ad'), 'маркетинговый<br>компонент<br>для быстрого<br>запуска кампаний')}
@@ -148,7 +170,7 @@
   // обложка статистики (кейс стал 490) и мелкие кейсы по её новой вёрстке (Figma 230:4446, 24.11 22:37): метки слева от оси, порядок медиастена → DS → WIP
   const st = document.querySelector('.nc__big--1 img'); if (st) st.src = 'assets/cases/stat-v4.webp';
   // её новые обложки x5 (25.11), сжаты до 2x webp; фон 20 % уже внутри картинок
-  const car = document.querySelector('.nc__big--2 img'); if (car) car.src = 'assets/case-placeholder.svg';
+  const car = document.querySelector('.nc__big[href="#case-notifications"] img'); if (car) car.src = 'assets/case-placeholder.svg';
   // мелкие кейсы по её новой вёрстке (Figma 230:4427, 25.11): у каждого своя композиция, все привязаны к центральной оси;
   // лаймовые год и тип — слева от оси, название — от оси вправо; между блоками названий 154
   const sm = (mod, img, lime, h, coverFirst) => { const cv = `<span class="nc2s__cv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span>`;
@@ -156,10 +178,33 @@
     return `<button type="button" class="nc2s nc2s--${mod}" data-locked>${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</button>`; };
   const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
   const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
-    '<a class="nc2s nc2s--mw" href="#case-mediawall"><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '</b><b class="nc2s__t">Медиастена<br>профиля</b></span><span class="nc2s__cv"><img src="assets/case-placeholder.svg" alt="" loading="lazy"></span></a>' +
+    (nc.classList.contains('nc--mediawall') ? '' :
+    '<a class="nc2s nc2s--mw" href="#case-mediawall"><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '</b><b class="nc2s__t">Медиастена<br>профиля</b></span><span class="nc2s__cv"><img src="assets/case-placeholder.svg" alt="" loading="lazy"></span></a>') +
     '<a class="nc2s nc2s--car" href="#case-car"><span class="nc2s__cv"><img src="assets/cases/carousel-v4.webp" alt="" loading="lazy"></span><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-car').replace(/^(..)/, '$1<br>') + '<br>AB</b><b class="nc2s__t">Карусель<br>«Авторы для вас»<br>в&nbsp;ленте</b></span></a>' +
     sm('ad', 'ad-v4', caseYear('case-ad').replace(/^(..)/, '$1<br>') + '<br><br><br>DS', 'компо-<br>нент<br>для<br>марке-<br>тинга', true) +
     sm('subs', 'subs-v4', caseYear('case-subs').replace(/^(..)/, '$1<br>') + '<br><br><br>WIP', 'дизайн<br>лифтинг<br>раздела<br>подпис-<br>чиков'));
+  if (nc?.classList.contains('nc--mediawall')) {
+    nc.querySelectorAll('.nc2s').forEach(card => {
+      const tile = document.createElement('div');
+      tile.className = card.className;
+      tile.append(...card.childNodes);
+      card.replaceWith(tile);
+    });
+    const previous = nc.querySelector('.nc__big--3');
+    const last = nc.querySelector('.nc__big--4');
+    const firstMini = nc.querySelector('.nc2s--ad');
+    const alignMiniCases = () => {
+      const gap = Math.max(0, last.offsetTop - previous.offsetTop - previous.offsetHeight);
+      const currentOffset = parseFloat(nc.style.getPropertyValue('--mini-case-gap-extra')) || 498;
+      const desiredTop = last.offsetTop + last.offsetHeight + gap;
+      nc.style.setProperty('--mini-case-gap-extra', (currentOffset + desiredTop - firstMini.offsetTop) + 'px');
+    };
+    // Match the preceding gap as titles and covers settle.
+    const caseSizeObserver = new ResizeObserver(alignMiniCases);
+    caseSizeObserver.observe(previous);
+    caseSizeObserver.observe(last);
+    alignMiniCases();
+  }
   // Первый блок по её компонентам (Figma 290:6454 Folders / Default, 25.11): кадр 1520 → наша сцена 1440 (сдвиг −40 по x, +14 по y,
   // чтобы окно встало на своё место). Папки — пустые стеклянные 120×95 с новыми подписями, бирки и верёвки — как во фрейме
   // лого — её компонент Web/Logo/Имя (Figma 41:91) векторами: рукописная фамилия с обводкой 1px цветом фона
@@ -354,16 +399,42 @@
   // её идея 25.11: карточку на верёвке тоже можно тащить — схватили, она перестаёт качаться и верёвка исчезает; ↺ возвращает всё
   // слои «Обо мне» (её правка 25.11): «курсы» (кремовая) над «образованием» (белая), игрушка над голубой «после работы»
   const pileItems = [...document.querySelectorAll('#pile .card, #pile .toy')];
-  const zfix = () => { const z = [10, 11, 14, 13, 17, 18, 16]; /* курсы над образованием, но под «сильной стороной» */ pileItems.forEach((el, i) => { if (z[i] != null) el.style.zIndex = z[i]; }); };
+  const aboutPreview = document.getElementById('pile').classList.contains('about-copy-preview');
+  const pileLayers = aboutPreview ? [10, 11, 20, 19, 17, 18, 16] : [10, 11, 14, 13, 17, 18, 16];
+  const zfix = () => {
+    pileItems.forEach((el, i) => {
+      if (pileLayers[i] != null) el.style.zIndex = pileLayers[i];
+    });
+  };
   zfix(); document.querySelector('.pile__tidy')?.addEventListener('click', () => setTimeout(zfix, 50));
   const introFolder = document.querySelector('.intro-figma .intro-folder');
   const free = on => { card.classList.toggle('free', on); if (!introFolder) svg.classList.toggle('off', on); if (!on) setTimeout(draw, 950); };
-  card.addEventListener('pointerdown', e => { if (e.button > 0) return; free(true); });
+  if (!root.classList.contains('static-about')) {
+    card.addEventListener('pointerdown', e => { if (e.button > 0) return; free(true); });
+  }
   document.querySelector('.pile__tidy')?.addEventListener('click', () => free(false));
   const svg = document.createElementNS(NS, 'svg'); svg.classList.add('longrope'); svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = '<path class="longrope__p"/>';
   document.body.prepend(svg);
   const path = svg.querySelector('path');
+  const animateLine = root.classList.contains('case-folderless-preview')
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (animateLine) {
+    path.style.visibility = 'hidden';
+    const showLine = () => {
+      clearTimeout(lineFallback);
+      path.style.visibility = '';
+      draw();
+      const start = path.getPointAtLength(0).y;
+      const revealEnd = Math.max(start + 180, innerHeight + scrollY + 40);
+      svg.animate([
+        { clipPath: `inset(0 0 calc(100% - ${start}px) 0)` },
+        { clipPath: `inset(0 0 calc(100% - ${revealEnd}px) 0)` }
+      ], { duration: 380, easing: 'cubic-bezier(.3,.1,.25,1)' });
+    };
+    const lineFallback = setTimeout(() => { path.style.visibility = ''; }, 6000);
+    document.addEventListener('portfolio:intro-line', showLine, { once: true });
+  }
   const draw = () => {
     const cases = document.querySelector('.nc'), firstCase = cases?.querySelector('.nc__big--1');
     const hole = card.querySelector('.card__hole');
@@ -377,9 +448,12 @@
 
     const caseBounds = cases.getBoundingClientRect(), holeBounds = hole.getBoundingClientRect();
     const x = caseBounds.left + caseBounds.width / 2 + scrollX;
-    const folder = introFolder?.getBoundingClientRect();
+    const folder = introFolder?.getClientRects().length ? introFolder.getBoundingClientRect() : null;
     const startX = folder ? folder.left + folder.width / 2 + scrollX : x;
-    const top = (folder?.bottom ?? firstCase.getBoundingClientRect().top) + scrollY;
+    const offer = root.classList.contains('case-folderless-preview')
+      ? document.querySelector('.intro-figma .intro-offer')?.getBoundingClientRect()
+      : null;
+    const top = (folder?.bottom ?? (offer ? offer.bottom + 24 : firstCase.getBoundingClientRect().top)) + scrollY;
     const bottom = caseBounds.bottom + scrollY;
     const endX = holeBounds.left + holeBounds.width / 2 + scrollX;
     const endY = holeBounds.top + holeBounds.height / 2 + scrollY;
@@ -397,7 +471,7 @@
   // Открытость считается по самим буквам (маска about-title.webp), а не по прямоугольнику надписи; проверка — elementFromPoint,
   // поэтому учитываются наклоны карточек. Считается только при перетаскивании и не чаще кадра.
   const pile = document.getElementById('pile'), word = pile && pile.querySelector('.pile__glass'), tidy = document.querySelector('.pile__tidy');
-  if (pile && word) { word.insertAdjacentHTML('beforeend', '<i class="hi"></i>');
+  if (pile && word && !root.classList.contains('static-about')) { word.insertAdjacentHTML('beforeend', '<i class="hi"></i>');
     const N = .57, STEPS = 6, MAX = 12; let pts = [], f0 = null, q = 0;
     const mask = new Image(); mask.src = 'assets/about-title.webp';
     mask.onload = () => { const c = document.createElement('canvas'), W = 112, H = 28; c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(mask, 0, 0, W, H);

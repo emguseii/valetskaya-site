@@ -25,7 +25,9 @@ window.playFigmaIntro = async function (hero, eyes) {
   const appear = [{ opacity: 0 }, { opacity: 1 }];
   const easing = 'cubic-bezier(.22,.61,.36,1)';
   const folder = stage.querySelector('.intro-folder');
-  const captions = [offer, ...labels, folder];
+  const drawLine = hero.classList.contains('intro-figma') && document.documentElement.classList.contains('case-folderless-preview');
+  const offerFromStart = drawLine;
+  const captions = offerFromStart ? [...labels, folder] : [offer, ...labels, folder];
   for (const element of captions) element.style.opacity = '0';
 
   const reveal = (element, delay = 0, duration = 240) => {
@@ -39,7 +41,7 @@ window.playFigmaIntro = async function (hero, eyes) {
     eyes.sleep(false);
     setTimeout(() => {
       lid.style.transitionDuration = '';
-      eyes.free();
+      eyes.free({ waitForMouseMove: hero.classList.contains('intro-figma') });
     }, 1200);
   }
 
@@ -54,9 +56,11 @@ window.playFigmaIntro = async function (hero, eyes) {
     document.dispatchEvent(new Event('portfolio:intro-pair'));
     await Promise.all(labels.slice(i, i + 2).map(label => {
       label.style.opacity = '1';
-      return label.animate(pop, { duration: 170, easing }).finished;
+      return label.animate(pop, { duration: drawLine ? 250 : 170, easing }).finished;
     }));
   }
+  if (drawLine) await new Promise(resolve => setTimeout(resolve, 150));
   openEyes();
-  await reveal(offer);
+  if (drawLine) document.dispatchEvent(new Event('portfolio:intro-line'));
+  if (!offerFromStart) await reveal(offer);
 };

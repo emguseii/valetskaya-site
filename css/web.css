@@ -417,7 +417,7 @@ html{overscroll-behavior-y:none} /* без «пружины» в конце ст
 .foot__sp{flex:1}
 .foot__up{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:600}
 .foot__meta{position:absolute;left:48px;bottom:8px;font-size:11px;color:rgba(255,255,255,.55)}
-.foot__meta a{text-decoration:underline;text-underline-offset:2px}
+.foot__meta a{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.cx__btn{transition:none}}
 
 /* ══ 24.11 · перенесено из теста (её выбор) ══ */

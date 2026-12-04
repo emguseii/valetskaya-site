@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
-<link rel="stylesheet" href="css/mobile.css?v=case-panels-media">
+<link rel="stylesheet" href="css/mobile.css?v=footer-link-final">
 <link rel="stylesheet" href="css/modal.css?v=case-panels-media">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
@@ -23,29 +23,97 @@
   if ((new URLSearchParams(location.search).get('contacts') ?? 'web') === 'web') {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = 'test/mobile-contacts.css?v=10';
-    document.head.append(styles);
-  }
-</script>
-<script>
-  if ((new URLSearchParams(location.search).get('mini-cases') ?? 'white') === 'white') {
-    document.documentElement.dataset.miniCases = 'white';
-    const styles = document.createElement('link');
-    styles.rel = 'stylesheet';
-    styles.href = 'test/mobile-mini-cases.css?v=7';
-    document.head.append(styles);
-  }
-</script>
-<script>
-  if ((new URLSearchParams(location.search).get('about') ?? 'compact') === 'compact') {
-    document.documentElement.dataset.aboutPreview = 'compact';
-    const styles = document.createElement('link');
-    styles.rel = 'stylesheet';
-    styles.href = 'test/mobile-about.css?v=1';
+    styles.href = 'test/mobile-contacts.css?v=footer-link-final';
     document.head.append(styles);
   }
 </script>
 <link rel="stylesheet" href="assets/intro/hero.css?v=intro-label-white">
+<style>
+  .intro-figma-mobile .intro-labels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-portrait {
+    min-height: clamp(540px, 81svh, 700px);
+    justify-content: flex-start;
+    padding-top: max(clamp(48px, 11svh, 92px), env(safe-area-inset-top));
+    padding-bottom: 0;
+    gap: clamp(16px, 4vw, 22px);
+  }
+  .intro-portrait .intro-name {
+    margin-bottom: 8px;
+  }
+  .intro-portrait__photo {
+    width: clamp(136px, 43vw, 190px);
+    height: auto;
+  }
+  .intro-portrait__thread {
+    flex: 1 0 56px;
+    width: 1px;
+    background: rgba(255,255,255,.55);
+  }
+
+  .mobile-page :is(.case, .dc) {
+    border-radius: 0;
+  }
+  .cases > .case {
+    width: 90%;
+    justify-self: center;
+  }
+  .cases > .case--short {
+    aspect-ratio: 387 / 354;
+  }
+  .cases > .case {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding: 0;
+  }
+  .case > .case__h {
+    margin: 22px 22px 8px;
+  }
+  .case > .case__img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  .case--short > .case__img {
+    object-fit: cover;
+  }
+  .case__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    align-content: center;
+    min-height: 34px;
+    padding: 6px 12px;
+    border-top: 1px solid rgba(255,255,255,.25);
+    color: #e4edff;
+    font: 500 11px/1.35 var(--mono);
+  }
+  .case__meta span + span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+  .case__meta span + span::before {
+    content: '·' / '';
+  }
+  .about .deck {
+    margin-top: 0;
+  }
+  .dc--me img {
+    height: 72%;
+  }
+  .dc--me .dc__me p { font: inherit; }
+  .dc--me .dc__me h2 {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font: 400 26px/.94 var(--display);
+    text-transform: uppercase;
+  }
+</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -62,61 +130,49 @@
 </nav>
 
 <main>
-<!-- 1 · ГЕРОЙ — старая версия приветственного экрана, как на живом сайте -->
-<header class="hero intro-figma intro-figma-mobile" id="top">
+<!-- 1 · ГЕРОЙ С ПОРТРЕТОМ -->
+<header class="hero intro-figma intro-figma-mobile intro-portrait" id="top">
   <h1 class="vh">Валентина Валецкая — продуктовый дизайнер</h1>
   <div class="intro-name" aria-hidden="true"><img src="assets/intro/name.svg" alt="" width="469" height="72"><img src="assets/intro/surname.svg?v=19" alt="" width="392" height="87"></div>
-<div class="win"><div class="win__top" aria-hidden="true"><i></i><i></i><i></i></div><div class="win__eyes"><img id="eyes" src="assets/eyes/closed.webp" alt="Глаза Вали" width="1172" height="294"></div></div>
+<img class="intro-portrait__photo" src="assets/hero-photo.webp" alt="Валентина в очках" width="420" height="403">
 <ul class="intro-labels">
-  <li><a href="#case-stat">Статистика сообществ</a></li>
   <li>Продуктовый дизайнер</li>
-  <li><a href="#case-path">Онбординг авторов</a></li>
   <li>2,5 года ВКонтакте</li>
-  <li><a href="#case-mediawall">Медиастена профиля</a></li>
   <li>Команда опыта автора</li>
 </ul>
 <p class="intro-offer">Проектирую для&nbsp;авторов<br>и&nbsp;их подписчиков</p>
-<a class="intro-folder" href="#cases"><img src="assets/intro/folder.svg?v=3" alt="" width="225" height="201"><span>К кейсам</span></a>
+<div class="intro-portrait__thread" aria-hidden="true"></div>
 </header>
 
-<!-- 2 · КЕЙСЫ — без заголовка, ничего вбок -->
-<section class="cases" id="cases" aria-label="Кейсы">
+<!-- 2 · КЕЙСЫ -->
+<section class="cases" id="cases" aria-label="Кейсы" data-case-sequence>
   <a class="case" href="#case-stat">
     <h2 class="case__h"><em>Статистика ВКонтакте</em> для веба и приложения</h2>
     <img class="case__img" src="assets/case1-card.webp" alt="Экраны новой статистики сообществ" loading="lazy">
-    <ul class="chips"><li class="chip" data-case-period="case-stat"></li><li class="chip">WEB</li><li class="chip">Mobile</li></ul>
+    <p class="case__meta"><span data-case-period="case-stat"></span><span>WEB</span><span>Mobile</span></p>
   </a>
-  <a class="case case--notifications" href="#case-notifications"><h2 class="case__h">Уведомления от&nbsp;сообществ ВКонтакте</h2><img class="case__img" src="assets/case-placeholder.svg" alt="" loading="lazy"><ul class="chips"><li class="chip" data-case-period="case-notifications"></li></ul></a>
+  <a class="case case--short" href="#case-mediawall">
+    <h2 class="case__h"><em>Медиастена</em> в&nbsp;профиле</h2>
+    <img class="case__img" src="assets/case-placeholder.svg" alt="" loading="lazy">
+    <p class="case__meta"><span data-case-period="case-mediawall"></span><span>Mobile</span></p>
+  </a>
   <a class="case" href="#case-path">
     <h2 class="case__h"><em>Путь нового автора</em> от создания сообщества до первых постов</h2>
     <img class="case__img case__img--2" src="assets/case2-card.webp" alt="Карточки онбординга нового автора" loading="lazy">
-    <ul class="chips"><li class="chip" data-case-period="case-path"></li><li class="chip">WEB</li><li class="chip">Mobile</li></ul>
+    <p class="case__meta"><span data-case-period="case-path"></span><span>WEB</span><span>Mobile</span></p>
   </a>
-  <div class="files" id="mini-cases">
-    <a class="file" href="#case-car"><img src="assets/carousel-card.webp" alt=""><span><b>Карусель «Авторы для вас»</b><small><time data-case-year="case-car"></time> · A/B-тесты</small></span></a>
-    <button class="file" type="button" data-locked><img src="assets/subs-card.webp" alt=""><span><b>Подписчики.case</b><small><time data-case-year="case-subs"></time> · Модерация сообщества</small></span><span class="chip">в процессе</span></button>
-    <button class="file" type="button" data-locked><i class="file__ad">AD</i><span><b>Рекламный баннер.case</b><small><time data-case-year="case-ad"></time> · запуск за&nbsp;3&nbsp;недели</small></span><span class="chip">в процессе</span></button>
-    <a class="file" href="#case-mediawall"><img src="assets/case-placeholder.svg" alt=""><span><b>Медиастена в профиле</b><small><time data-case-year="case-mediawall"></time> · Мобильное приложение</small></span></a>
-  </div>
+  <a class="case case--notifications case--short" href="#case-notifications"><h2 class="case__h">Уведомления от&nbsp;сообществ ВКонтакте</h2><img class="case__img" src="assets/case-placeholder.svg" alt="" loading="lazy"><p class="case__meta"><span data-case-period="case-notifications"></span></p></a>
 </section>
 
-<!-- 3 · ОБО МНЕ — Figma Frame 91 (117:130762): окно с глазами → «ОБО МНЕ» → стопка (сверху лаймовая карточка «это я, Валя»).
-     Глаза живут здесь: окно входит снизу — смотрят вверх, в центре — прямо, уходя — вниз -->
+<!-- 3 · ОБО МНЕ -->
 <section class="about" id="about" aria-labelledby="about-h">
-  <h2 class="vh" id="about-h">Обо мне</h2>
-  <div class="win">
-    <div class="win__top"><i></i><i></i><i></i><span>Валя.app</span></div>
-    <div class="win__eyes"><img id="about-eyes" src="assets/eyes/center-relaxed.webp" alt="Глаза Вали смотрят туда, куда вы листаете" width="1172" height="294"><b class="cnr"></b></div>
-    <div class="win__bot"><a class="pill" href="https://t.me/emgusei" target="_blank" rel="noopener">TG ↗</a><a class="pill" href="cv.pdf" target="_blank" rel="noopener">CV ↓</a></div>
-  </div>
-  <img class="about__title" src="assets/about-title.webp" alt="" aria-hidden="true">
   <div class="deck" id="deck" aria-label="Карточки обо мне — смахивайте">
-    <article class="dc dc--me"><img src="assets/contacts-photo.webp" alt="Валя с котами" draggable="false"><span class="dc__me">это я, Валя</span></article>
-    <article class="dc"><span class="dc__l">ВКонтакте · май 2024 — окт 2026</span><b class="dc__h">2,5 года во&nbsp;ВКонтакте</b><p>Команда опыта автора в&nbsp;сообществах: статистика, создание сообщества, онбординг</p></article>
-    <article class="dc dc--paper"><span class="dc__l">что делала</span><ul><li>Вела задачи от&nbsp;гипотезы до&nbsp;A/B&#8209;теста</li><li>Собрала библиотеку компонентов, её&nbsp;переиспользуют другие команды</li><li>Интервью, юзабилити-тесты, ~400&nbsp;респондентов</li></ul></article>
-    <article class="dc"><span class="dc__l">сильная сторона</span><b class="dc__h">Системное мышление</b><p>Мои решения потом берут другие команды</p></article>
-    <article class="dc dc--paper"><span class="dc__l">курсы</span><p>Визуализация данных · Большая практика · Типографика и&nbsp;вёрстка · Немодерируемые исследования</p></article>
-    <article class="dc"><span class="dc__l">образование</span><p>Uprock School · 2024<br>Contented · 2022–2023<br>НИ&nbsp;ТПУ · 2017–2022</p></article>
+    <article class="dc dc--me"><img src="assets/contacts-photo.webp" alt="Валя с котами" draggable="false"><div class="dc__me"><h2 id="about-h">Обо мне</h2><p>это я, Валя</p></div></article>
+    <article class="dc"><span class="dc__l">VK · май&nbsp;2024 — окт&nbsp;2026</span><b class="dc__h">Опыт автора</b><p>Проектировала инструменты для&nbsp;авторов сообществ</p></article>
+    <article class="dc dc--paper"><span class="dc__l">с чем работала</span><ul><li>Сценарии на&nbsp;стыке продуктов</li><li>Работа в&nbsp;рамках редизайна</li><li>Проверка решений в&nbsp;исследованиях</li><li>Защита решений перед стейкхолдерами</li></ul></article>
+    <article class="dc"><span class="dc__l">сильная сторона</span><b class="dc__h">Системное мышление</b><p>Мои решения и&nbsp;компоненты переиспользуют в&nbsp;других командах</p></article>
+    <article class="dc dc--paper"><span class="dc__l">AI в&nbsp;работе</span><p>Собираю прототипы в&nbsp;коде, разбираю сценарии и&nbsp;делегирую наведение порядка в&nbsp;Figma</p></article>
+    <article class="dc"><span class="dc__l">WEB · iOS · Android</span><p>Участвую в&nbsp;задаче от&nbsp;гипотезы до&nbsp;разбора результатов A/B‑теста</p></article>
     <article class="dc dc--paper"><span class="dc__l">после работы</span><p>Леплю из&nbsp;глины, танцую контемп и&nbsp;снимаю на&nbsp;плёнку</p></article>
     <article class="dc dc--end" aria-live="polite"><canvas class="confetti" aria-hidden="true"></canvas><b class="dc__h">Это всё&nbsp;✦</b><p>Ты&nbsp;долистал до&nbsp;конца</p><button class="dc__again" type="button">Смотреть сначала</button></article>
   </div>
@@ -188,32 +244,13 @@
   }
 </script>
 
-<script>
-  if (document.documentElement.dataset.aboutPreview === 'compact') {
-    const about = document.getElementById('about');
-    about.querySelector('.win__bot').remove();
-    const heading = document.getElementById('about-h');
-    heading.className = 'hero__offer';
-    about.querySelector('.about__title').replaceWith(heading);
-
-    const photo = about.querySelector('.dc--me');
-    const end = about.querySelector('.dc--end');
-    end.classList.add('dc--me');
-    end.querySelector('.dc__h').replaceWith(...photo.children);
-    end.querySelector('p').remove();
-    photo.remove();
-  }
-</script>
 <script src="js/sky.js?v=11230410"></script>
-<script src="assets/intro/animation.js"></script>
-<script src="js/eyes.js?v=intro-release-21"></script>
-<script src="js/cases.js?v=statistics-content-dec03"></script>
+<script src="js/cases.js?v=dec04-release"></script>
 <script src="js/contact-flight.js?v=7"></script>
 <script>
   ContactFlight(document.querySelector('.contacts-preview'), document.querySelector('.contacts-preview .cx__fx'), { compact: true });
 </script>
-<script src="js/mobile.js?v=intro-release-21"></script>
+<script src="js/mobile.js?v=intro-portrait"></script>
 <script src="js/ui-sounds.js?v=intro-release-21"></script>
-<script type="module" src="assets/intro/thread.js"></script>
 </body>
 </html>

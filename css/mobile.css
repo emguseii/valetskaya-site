@@ -2,7 +2,7 @@
    Правило контраста: лаймовый текст — только на тёмных поверхностях (ink, case, surface-dark). */
 *{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-html.mobile-page{overflow-x:clip;overscroll-behavior-y:none}
+html.mobile-page{overflow-x:clip;overscroll-behavior-y:none;touch-action:manipulation}
 body{background:#215291;color:var(--white);font:16px/1.4 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -81,7 +81,7 @@ ul{list-style:none}
 /* Стопка в духе Apple: одна поверхность, большой радиус, ровные поля, задние карточки — тихие слои сверху */
 .deck{position:relative;isolation:isolate;aspect-ratio:368/331;margin:73px 10px 0}
 .dc{position:absolute;inset:0;border-radius:24px;padding:var(--s-24);background:rgba(255,255,255,.96);color:var(--ink);display:flex;flex-direction:column;gap:var(--s-12);
-  touch-action:pan-y;user-select:none;overflow:hidden;
+  touch-action:pan-y;touch-action:pan-y pinch-zoom;user-select:none;overflow:hidden;
   transform:translate(var(--x,0),calc(var(--i,0) * 12px)) rotate(var(--rot,0deg)) scale(calc(1 - var(--i,0) * .05));transform-origin:50% 100%;
   box-shadow:0 1px 2px rgba(0,20,60,.08),0 18px 40px -18px rgba(0,20,60,.45);transition:transform .5s var(--ease),opacity .4s,translate .55s var(--ease)}
 .dc.deep{opacity:0}
@@ -185,3 +185,6 @@ ul{list-style:none}
 
 .cases :is(.case > .chips > .chip,.file small,.file > .chip), .about .dc__l{font:var(--type-card-meta)}
 .cases .case > .chips > .chip{text-transform:uppercase}
+
+.foot__meta a,.web-contacts-preview .foot__meta a{text-decoration:none}
+.foot__meta a:is(:hover,:focus-visible){color:var(--lime)}

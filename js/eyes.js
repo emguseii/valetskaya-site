@@ -63,7 +63,6 @@ window.Eyes = function (img, mode, opt = {}) {
         if (armed && !lock) { queue(); idleRearm(); }
       };
       listen(window, 'mousemove', track, { passive: true });
-      if (opt.trackMouse) listen(window, 'mouseover', track, { passive: true });
       listen(window, 'scroll', () => ptr && queue(), { passive: true });
       listen(window, 'resize', () => ptr && queue());
       // 6. Курсор ушёл со страницы — смотрим прямо
@@ -80,14 +79,29 @@ window.Eyes = function (img, mode, opt = {}) {
   const blink = () => { clearTimeout(blinkT); if (reduce || document.hidden) return;
     blinkT = setTimeout(() => { if (!asleep && !holdingCenter) { lidOn(true); holdT = setTimeout(() => { if (!asleep) lidOn(false); blink(); }, 120); } else blink(); },
       opt.blinkEvery || 2800 + Math.random() * 3600); };
+  if (opt.trackMouse && ptr) queue();
   blink();
   listen(document, 'visibilitychange', () => { if (document.hidden) { clearTimeout(blinkT); clearTimeout(holdT); clearTimeout(idleT); if (!asleep) lidOn(false); } else blink(); });
 
   return {
     holdCenter() { holdingCenter = true; lock = true; set(CENTER); },
     lookAt(el) { armed = true; lock = true; const r = el.getBoundingClientRect(); set(dir(r.left + r.width / 2, r.top + r.height / 2)); idleRearm(); },
-    free() { holdingCenter = false; lock = false; if (mode === 'cursor') { if (armed && ptr) { queue(); if (opt.trackMouse) idleRearm(); } else set(CENTER); } else dispatchEvent(new Event('scroll')); },
-    sleep(v) { asleep = v; lidOn(v); },
+    free({ waitForMouseMove = false } = {}) {
+      holdingCenter = false;
+      lock = false;
+      if (mode === 'cursor') {
+        if (waitForMouseMove) ptr = null;
+        if (armed && ptr) {
+          queue();
+          if (opt.trackMouse) idleRearm();
+        } else set(CENTER);
+      } else dispatchEvent(new Event('scroll'));
+    },
+    sleep(v) {
+      if (!v && opt.trackMouse && ptr && armed && !lock) set(dir(ptr.x, ptr.y));
+      asleep = v;
+      lidOn(v);
+    },
     destroy() { on.forEach(([t, ev, fn, o]) => t.removeEventListener(ev, fn, o)); cancelAnimationFrame(raf);
       [idleT, blinkT, holdT].forEach(clearTimeout); lid.remove(); }
   };

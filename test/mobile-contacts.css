@@ -56,7 +56,7 @@
 }
 
 .web-contacts-preview .foot__meta a {
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 2px;
 }
 
@@ -143,3 +143,5 @@
     font-size: 14px;
   }
 }
+
+.web-contacts-preview .foot__meta a:is(:hover, :focus-visible) { color:var(--lime); }

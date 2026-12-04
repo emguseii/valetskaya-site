@@ -7,10 +7,12 @@
   const toast = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2400); };
 
   const figmaIntro = $('.intro-figma-mobile');
-  const eyes = Eyes($('#eyes'), 'scroll');
+  const introEyes = $('#eyes');
+  const eyes = introEyes ? Eyes(introEyes, 'scroll') : null;
   if (figmaIntro) {
-    window.playFigmaIntro(figmaIntro, eyes);
-    Eyes($('#about-eyes'), 'scroll');
+    if (eyes) window.playFigmaIntro(figmaIntro, eyes);
+    const aboutEyes = $('#about-eyes');
+    if (aboutEyes) Eyes(aboutEyes, 'scroll');
   }
 
   const previewContacts = $('.contacts-preview');
@@ -48,12 +50,12 @@
   endCard.querySelector('.dc__again').addEventListener('click', restart);
   cards.filter(c => c !== endCard).forEach(c => {
     let sx, sy, dx = 0, horiz = null;
-    c.addEventListener('pointerdown', e => { if (c !== live()[0]) return; touched = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null; c.setPointerCapture(e.pointerId); c.classList.add('drag'); });
+    c.addEventListener('pointerdown', e => { if (!e.isPrimary || c !== live()[0]) return; touched = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null; c.setPointerCapture(e.pointerId); c.classList.add('drag'); });
     c.addEventListener('pointermove', e => { if (!c.hasPointerCapture(e.pointerId)) return; dx = e.clientX - sx;
       if (horiz === null && Math.abs(dx) + Math.abs(e.clientY - sy) > 6) horiz = Math.abs(dx) > Math.abs(e.clientY - sy);
       if (horiz) { c.style.setProperty('--x', dx + 'px'); c.style.setProperty('--rot', dx / 20 + 'deg'); } });
     const up = e => { if (!c.hasPointerCapture(e.pointerId)) return; c.releasePointerCapture(e.pointerId); c.classList.remove('drag');
-      if (Math.abs(dx) > 80 || Math.abs(dx) < 5) { const d = dx < 0 ? -1 : 1; c.style.setProperty('--x', d * 130 + 'vw'); c.style.setProperty('--rot', d * 18 + 'deg'); c.classList.add('out'); layout(); if (e.type === 'pointerup' && e.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); }
+      if (e.type === 'pointerup' && (Math.abs(dx) > 80 || Math.abs(dx) < 5)) { const d = dx < 0 ? -1 : 1; c.style.setProperty('--x', d * 130 + 'vw'); c.style.setProperty('--rot', d * 18 + 'deg'); c.classList.add('out'); layout(); if (e.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); }
       else { c.style.setProperty('--x', '0px'); c.style.setProperty('--rot', '0deg'); } };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   });

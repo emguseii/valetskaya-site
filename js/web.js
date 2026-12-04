@@ -42,7 +42,7 @@ document.documentElement.classList.add('js');
   }
   const figmaIntro = stage.closest('.intro-figma');
   const NEWEYES = HERO !== 'now';
-  const eyes = Eyes($('#eyes'), 'cursor', NEWEYES ? { armOnHover: !figmaIntro, trackMouse: Boolean(figmaIntro), initialPointer: figmaIntro ? window.readIntroPointer?.() : null, idle: 3000, blinkEvery: 3000 } : {});
+  const eyes = Eyes($('#eyes'), 'cursor', NEWEYES ? { armOnHover: !figmaIntro, trackMouse: Boolean(figmaIntro), idle: figmaIntro ? 0 : 3000, blinkEvery: 3000 } : {});
   if (NEWEYES && !reduce) eyes.sleep(true);
   const paths = $$('.lines path'), lineFor = id => paths.find(p => p.dataset.to === id);
 
@@ -299,7 +299,7 @@ document.documentElement.classList.add('js');
     setTimeout(() => items.forEach(el => { el.classList.remove('settle'); el.style.transitionDelay = ''; }), 900); reveal(); tidy.hidden = true; };
   let z = 30;
   const reveal = () => {}; // v8: «ОБО МНЕ» видно всегда, под карточками
-  items.forEach((el, i) => {
+  if (!root.classList.contains('static-about')) items.forEach((el, i) => {
     let sx, sy, ox, oy;
     el.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); el.setPointerCapture(e.pointerId);
       sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop; el.style.zIndex = ++z; el.classList.add('grab'); });

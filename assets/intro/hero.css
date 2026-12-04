@@ -46,3 +46,5 @@
 
 .intro-figma-mobile .win { position:relative; z-index:2; }
 
+
+.intro-spacing-preview .intro-labels { color:var(--lime); text-shadow:none; }
