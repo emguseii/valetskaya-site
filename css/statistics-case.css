@@ -253,9 +253,9 @@
   background: var(--stat-panel);
 }
 .stat-prototype-device {
+  display: block;
   width: min(100%, var(--stat-prototype-width));
   position: relative;
-  container-type: inline-size;
   aspect-ratio: 375 / 812;
   overflow: hidden;
   border-radius: 8% / 3.7%;
@@ -269,8 +269,7 @@
   height: 812px;
   border: 0;
   transform-origin: top left;
-  /* Divide the wrapper width by the fixed viewport width without changing iframe layout. */
-  transform: scale(calc(tan(atan2(100cqw, 375px))));
+  transform: scale(var(--prototype-scale, .72));
 }
 .stat-prototype-links {
   display: flex;

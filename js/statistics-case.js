@@ -2,6 +2,20 @@
 const statisticsAsset = 'assets/cases/statistics/figma/';
 const statisticsPrototype = 'https://valetskaya.ru/statistics/';
 
+customElements.define('stat-prototype-device', class extends HTMLElement {
+  connectedCallback() {
+    this.resizeObserver = new ResizeObserver(([entry]) => {
+      const { width } = entry.contentRect;
+      if (width > 0) this.style.setProperty('--prototype-scale', width / 375);
+    });
+    this.resizeObserver.observe(this);
+  }
+
+  disconnectedCallback() {
+    this.resizeObserver.disconnect();
+  }
+});
+
 function statisticsImage(file, alt = '') {
   return `<img src="${statisticsAsset}${file}" alt="${alt}" loading="lazy">`;
 }
@@ -65,9 +79,9 @@ const statisticsCase = {
       ${statisticsImage('arrow-after.png')}
     </div>
     <p class="stat-copy-break">Администраторы также пропускали вкладки за&nbsp;краем экрана. Я&nbsp;<mark>добавила автопрокрутку ряда при&nbsp;смене вкладки</mark>, чтобы была видна часть следующего раздела. Попробуй нажать «Клипы» или&nbsp;«Видео» в&nbsp;прототипе</p>
-    ${statisticsWindow('Прототип', `<div class="stat-prototype-device">
+    ${statisticsWindow('Прототип', `<stat-prototype-device class="stat-prototype-device">
         <iframe src="statistics/?v=section-graphs-dec05" title="Интерактивный прототип статистики" loading="lazy"></iframe>
-      </div>
+      </stat-prototype-device>
       <div class="stat-prototype-links">
         ${statisticsImage('qr-lime.png', 'QR-код прототипа')}
         <div>
