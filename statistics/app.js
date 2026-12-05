@@ -367,6 +367,24 @@
     elements.content.querySelectorAll('.chart-area:has([data-tooltip-anchor])').forEach(positionChartTooltip);
     const genderChart = elements.content.querySelector('[data-gender-chart]');
     if (genderChart) positionGenderTooltip(genderChart);
+    const counterTip = elements.content.querySelector('.counter-tip:not([hidden])');
+    if (counterTip) positionCounterTip(counterTip);
+  }
+
+  function positionCounterTip(tip) {
+    const counter = tip.parentElement;
+    const trigger = counter.querySelector('.icon-button').getBoundingClientRect();
+    const viewport = elements.scroll.getBoundingClientRect();
+    const container = counter.getBoundingClientRect();
+    const bounds = tip.getBoundingClientRect();
+    const gap = 6;
+    const below = viewport.bottom - trigger.bottom;
+    const above = trigger.top - viewport.top;
+    const placeAbove = below < bounds.height + gap && above > below;
+    const top = placeAbove ? trigger.top - gap - bounds.height : trigger.bottom + gap;
+    tip.toggleAttribute('data-above', placeAbove);
+    tip.style.setProperty('--tip-top', top - container.top + 'px');
+    tip.style.setProperty('--tip-anchor', (trigger.left + trigger.width / 2 - bounds.left) + 'px');
   }
 
   function genderTooltip() {
@@ -834,10 +852,7 @@
     } else if (kind === 'notification-total') {
       const tip = trigger.closest('.graph-counter').querySelector('.counter-tip');
       tip.hidden = !tip.hidden;
-      if (!tip.hidden) {
-        tip.removeAttribute('data-above');
-        tip.toggleAttribute('data-above', tip.getBoundingClientRect().bottom > elements.scroll.getBoundingClientRect().bottom);
-      }
+      if (!tip.hidden) positionCounterTip(tip);
       trigger.setAttribute('aria-expanded', String(!tip.hidden));
     } else if (kind === 'legend') {
       const chart = elements.content.querySelector('[data-graph="' + key + '"]');

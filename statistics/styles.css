@@ -104,8 +104,19 @@ h2 { margin: 0; letter-spacing: -.024em; font-weight: 650; font-size: 19px; line
   border-radius: 9px;
   box-shadow: 0 0 2px rgb(0 0 0 / .08), 0 4px 16px rgb(0 0 0 / .08);
 }
-.counter-tip { position: absolute; z-index: 2; top: 100%; left: 8px; max-width: min(250px, calc(100% - 16px)); padding: 9px 12px; font-size: 13px; }
-.counter-tip[data-above] { top: auto; bottom: calc(100% + 4px); }
+.counter-tip { position: absolute; z-index: 2; top: var(--tip-top, 100%); left: 8px; max-width: min(250px, calc(100% - 16px)); padding: 9px 12px; font-size: 13px; }
+.counter-tip::before {
+  content: "";
+  position: absolute;
+  left: var(--tip-anchor);
+  bottom: calc(100% - 1px);
+  width: 14px;
+  height: 7px;
+  background: inherit;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: translateX(-50%);
+}
+.counter-tip[data-above]::before { top: calc(100% - 1px); bottom: auto; transform: translateX(-50%) scaleY(-1); }
 .plain-button { min-height: 44px; padding: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 550; border-radius: 6px; }
 .chart { width: 100%; height: auto; overflow: visible; display: block; touch-action: pan-y; }
 .chart-area { position: relative; }
