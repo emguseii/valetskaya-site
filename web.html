@@ -27,6 +27,13 @@
   }
 </script>
 <style>
+@media (hover: hover) and (pointer: fine) {
+  html { cursor:url("assets/cursor-lime.svg") 3 3, auto; }
+  html :is(a[href], button:enabled, [role="button"], summary):not([aria-disabled="true"]):not([data-locked]) {
+    cursor:url("assets/cursor-lime-pointer.svg") 12 2, pointer;
+  }
+}
+
 html[style*="--case-shell-preview-radius"] .case-modal__shell { border-radius:var(--case-shell-preview-radius); }
 html.web-case-toc #modal.case-modal--paper .cm__nav::before { border-radius:12px; }
 html[data-v="2"] .foot__up { translate:0 7px; }
