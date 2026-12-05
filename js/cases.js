@@ -296,7 +296,10 @@ const caseOrder = [
 ];
 
 window.openCaseModal = function (modal, body, id) {
-  const c = CASES[id]; if (!c) return false;
+  const theme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
+  const figmaStatistics = id === 'case-stat' && theme === 'window' && typeof statisticsCase !== 'undefined';
+  const c = figmaStatistics ? statisticsCase : CASES[id];
+  if (!c) return false;
   const listedCases = [...document.querySelectorAll('[data-case-sequence] > a[href^="#case-"]')]
     .map(link => caseOrder.find(([key]) => key === link.hash.slice(1)))
     .filter(Boolean);
@@ -322,9 +325,8 @@ window.openCaseModal = function (modal, body, id) {
     const content = typePreview ? text + thumbnail + name : `${thumbnail}<div>${text}${name}</div>`;
     return `<a href="#${key}">${content}</a>`;
   };
-  const theme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
   const sky = id === 'case-stat' && theme === 'sky';
-  const windows = theme === 'window';
+  const windows = theme === 'window' && !figmaStatistics;
   const creamStudy = windows || (id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy'].includes(theme));
   const reader = creamStudy || sky || (id === 'case-stat' && theme === 'reader');
   const paper = reader || (id === 'case-stat' && theme === 'paper');
@@ -352,7 +354,7 @@ window.openCaseModal = function (modal, body, id) {
   const period = page.classList.contains('case-meta-plain')
     ? casePeriods[id].replace(/(^|[–-])([а-яё])/gi, (_, separator, letter) => separator + letter.toLocaleUpperCase('ru'))
     : casePeriods[id];
-  const meta = [period, ...platformMeta];
+  const meta = [figmaStatistics ? 'Июль–Декабрь&nbsp;2024' : period, ...platformMeta];
   const lead = c.lead ? `<p class="cm__lead">${c.lead}</p>` : '';
   const placeholder = windows && id !== 'case-stat';
   const coverSource = placeholder ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
@@ -367,21 +369,22 @@ window.openCaseModal = function (modal, body, id) {
       title, content + (illustrationTitles[title] ? caseIllustration(illustrationTitles[title]) : ''),
     ]);
   }
-  body.classList.toggle('cm--statistics', id === 'case-stat');
+  body.classList.toggle('cm--statistics', id === 'case-stat' && !figmaStatistics);
+  modal.classList.toggle('case-modal--figma-statistics', figmaStatistics);
   modal.classList.toggle('case-modal--paper', paper);
   modal.classList.toggle('case-modal--reader', reader);
   modal.classList.toggle('case-modal--sky', sky);
   if (creamStudy) modal.dataset.creamStudy = theme === 'window' ? 'navy' : theme;
   else delete modal.dataset.creamStudy;
   modal.classList.toggle('case-modal--windows', windows);
-  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
+  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper || figmaStatistics ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper ? cover + lead : lead + cover}</section>
     ${secs.map((s, i) => `<section class="cm__sec${s[0] === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     <nav class="cm__next${textOnlyNavigation ? ' cm__next--text' : ''}" aria-label="Другие кейсы">
-      ${caseLink(previous, 'Предыдущий кейс', 'previous')}
-      ${caseLink(next, 'Следующий кейс', 'forward')}
+      ${caseLink(figmaStatistics ? caseOrder.at(-1) : previous, 'Предыдущий кейс', 'previous')}
+      ${caseLink(figmaStatistics ? caseOrder[1] : next, 'Следующий кейс', 'forward')}
     </nav>`;
   if (id === 'case-stat' && (paper || theme === 'light')) {
     const contextLink = body.querySelector('.cm__nav a[data-i="2"]');

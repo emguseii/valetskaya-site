@@ -1,3 +1,10 @@
+document.addEventListener('keydown', event => {
+  if (event.key === 'Tab') document.documentElement.dataset.keyboardFocus = '';
+}, true);
+document.addEventListener('pointerdown', () => {
+  delete document.documentElement.dataset.keyboardFocus;
+}, true);
+
 (() => {
   const { tables, audience, audienceCityDetails, audienceCommunities, labels, chartHints, parseMetric, compareRows } = Statistics;
   const sectionTabs = {
@@ -11,7 +18,16 @@
   };
   const calendar = StatisticsCalendar;
   const overview = {
-    community: [['105,3К','+36%','Охват'],['457,4К','+10%','Просмотры'],['1,3К','+7%','Подписчики'],['67','−23%','Подписки на уведомления'],['5,4К','+7%','Лайки'],['43','−23%','Комментарии'],['832','+2%','Поделились'],['10','+2%','Переходы по кнопке действия']],
+    community: [
+      ['105,3К', '+36%', 'Охват'],
+      ['457,4К', '+10%', 'Просмотры'],
+      ['1,3К', '+7%', 'Подписчики'],
+      ['67', '−23%', 'Подписки на уведомления', 'Подписки на пуши'],
+      ['5,4К', '+7%', 'Лайки'],
+      ['43', '−23%', 'Комментарии'],
+      ['832', '+2%', 'Поделились'],
+      ['10', '+2%', 'Переходы по кнопке действия', 'Клики по кнопке']
+    ],
     ...Statistics.overview
   };
   const graphTitles = {
@@ -70,6 +86,7 @@
     listeners: 'headphones_outline_16', adds: 'add_16', tick: 'check_outline_16'
   };
   function icon(name, size = 20) {
+    if (name === 'filter-down') return '<img src="./icons/dropdown-12.svg" width="12" height="8" alt="">';
     const glyph = StatisticsGlyphs[metricIcons[name]];
     if (glyph) return glyph.replace('width="16" height="16"', `width="${size}" height="${size}"`);
     return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.reach}</svg>`;
@@ -199,10 +216,10 @@
 
   function summary(cards = []) {
     if (!cards.length) return '';
-    return `<div class="summary">${cards.map(([value, change, label], index) =>
+    return `<div class="summary">${cards.map(([value, change, label, shortLabel = label], index) =>
       `<button class="metric-card" data-action="metric:${index}">
         <span class="metric-value">${copy(value)}</span><span class="change ${String(change).startsWith('−') ? 'negative' : ''}">${copy(change)}</span>
-        <span class="metric-label">${copy(label)}</span>
+        <span class="metric-label">${copy(shortLabel)}</span>
       </button>`).join('')}</div>`;
   }
 
@@ -469,8 +486,8 @@
       const from = previous?.get(plot.dataset.series);
       return {
         target,
-        start: from?.length === target.length ? from : target.map(([x], i) => {
-          if (!from) return [x, baseline];
+        start: from?.length === target.length ? from : target.map(([x, y], i) => {
+          if (!from) return [x, baseline + (y - baseline) * .12];
           const sample = target.length === 1 ? (from.length - 1) / 2 : i * (from.length - 1) / (target.length - 1);
           const first = from[Math.floor(sample)][1];
           return [x, first + (from[Math.ceil(sample)][1] - first) * (sample % 1)];
@@ -500,14 +517,26 @@
       }
     }
 
+    const duration = 450;
     const startTime = performance.now();
-    draw(0);
-    requestAnimationFrame(function frame(now) {
-      if (!chart.isConnected) return;
-      const elapsed = Math.max(0, Math.min(1, (now - startTime) / 450));
+    let frameId;
+    // An embedded document can temporarily stop receiving animation frames.
+    const completion = setTimeout(() => {
+      cancelAnimationFrame(frameId);
+      if (chart.isConnected) draw(1);
+    }, duration);
+    if (previous) draw(0);
+    function frame(now) {
+      if (!chart.isConnected) {
+        clearTimeout(completion);
+        return;
+      }
+      const elapsed = Math.max(0, Math.min(1, (now - startTime) / duration));
       draw(elapsed * elapsed * (3 - 2 * elapsed));
-      if (elapsed < 1) requestAnimationFrame(frame);
-    });
+      if (elapsed < 1) frameId = requestAnimationFrame(frame);
+      else clearTimeout(completion);
+    }
+    frameId = requestAnimationFrame(frame);
   }
 
   function animateVisibleCharts(previous) {
@@ -571,8 +600,8 @@
     const marker = position === null ? '' : `<line data-tooltip-anchor x1="${vx(position, lines[0].length)}" x2="${vx(position, lines[0].length)}" y1="8" y2="157" stroke="#818c99" stroke-dasharray="3 4"/>`;
     const tip = position === null ? '' : richTooltip(dateLabels[position] + ' ' + period.end.slice(0, 4) + ' г.',
       series.map((line, i) => [line.label, graphAmount(lines[i][position], valueUnit), line.color, state.hidden.has(i)]));
-    const unit = button(state.unit, 'unit:' + index);
-    const audienceFilter = trend || notifications || section === 'widgets' ? '' : button(state.segment, 'segment:' + index);
+    const unit = button(state.unit, 'unit:' + index, 'filter-down');
+    const audienceFilter = trend || notifications || section === 'widgets' ? '' : button(state.segment, 'segment:' + index, 'filter-down');
     return `<section class="chart-card" id="chart-${index}"${trend ? ' data-trend' : ''}>
       ${chartHeading(index, title, options, state.heading)}
       <div class="chart-controls ${options ? 'chart-controls-tabs' : ''}">${!detail && section === 'community' && index === 5 ? audienceFilter + unit : unit + audienceFilter}</div>
@@ -884,7 +913,9 @@
       if (heading !== undefined && chooseGraphHeading(index, heading)) render();
       const graph = $('chart-' + index);
       if (!graph) return;
-      graph.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      const { scroll } = elements;
+      const top = scroll.scrollTop + graph.getBoundingClientRect().top - scroll.getBoundingClientRect().top - scroll.clientTop;
+      scroll.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     } else if (kind === 'about-graph') {
       const title = $('chart-' + key).querySelector('h2').textContent;
       const group = tab === 'support' ? 'support' : section;

@@ -6,15 +6,24 @@
   <link rel="icon" type="image/webp" href="./pin.webp">
   <meta name="theme-color" content="#ffffff">
   <title>Статистика сообщества</title>
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=filter-chevron-dec05">
   <script defer src="./data.js"></script>
   <script defer src="./glyphs.js"></script>
   <script defer src="./calendar.js"></script>
-  <script defer src="./app.js?v=4"></script>
+  <script defer src="./app.js?v=filter-chevron-dec05"></script>
 </head>
 <body>
   <div class="app">
     <header class="header">
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-time">12:48</span>
+        <div class="status-icons">
+          <img class="status-cellular" src="./chrome/cellular.svg" alt="">
+          <img class="status-wifi" src="./chrome/wifi.svg" alt="">
+          <span class="status-battery"></span>
+          <img class="status-battery-cap" src="./chrome/battery-cap.svg" alt="">
+        </div>
+      </div>
       <div class="navigation">
         <button id="back" class="icon-button" aria-label="Назад" hidden></button>
         <div class="heading">
@@ -29,6 +38,16 @@
       <div id="subsections" class="rail sub-rail" role="tablist" aria-label="Вкладки раздела"></div>
       <main id="content" class="content" role="tabpanel"></main>
     </div>
+    <footer class="phone-tab-bar" aria-hidden="true">
+      <div class="phone-tab-icons">
+        <img src="./chrome/home.svg" width="28" height="28" alt="">
+        <img src="./chrome/search.svg" width="28" height="28" alt="">
+        <img src="./chrome/messages.svg" width="28" height="28" alt="">
+        <img src="./chrome/communities.svg" width="28" height="28" alt="">
+        <img src="./chrome/menu.svg" width="28" height="28" alt="">
+      </div>
+      <div class="phone-home-indicator"></div>
+    </footer>
   </div>
   <dialog id="modal" aria-labelledby="modal-title">
     <form class="sheet" method="dialog">

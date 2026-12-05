@@ -514,7 +514,7 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
 }
 
 /* Keep case content panels and media frames square across themes. */
-#modal :is(.cm__dl > div, .cm__gallery, .cm__figure, .cm__figure img,
+#modal:not(.case-modal--figma-statistics) :is(.cm__dl > div, .cm__gallery, .cm__figure, .cm__figure img,
   .cm__img, .cm__period-screen, .cm__case-illustration img, .cm__next a, .cm__next img) {
   border-radius: 0 !important;
 }
