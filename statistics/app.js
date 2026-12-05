@@ -191,7 +191,6 @@ document.addEventListener('pointerdown', () => {
     updateNavigation();
     render();
     elements.scroll.scrollTop = viewScroll.get(viewportKey()) || 0;
-    animateVisibleCharts();
     const active = rail.querySelector('[aria-selected="true"]');
     revealTab(active, { direction: previous ? Math.sign(active.offsetLeft - previous.offsetLeft) : 0 });
     if (sectionChanged) revealTab($('tab-' + tab), { animate: false });

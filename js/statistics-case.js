@@ -66,19 +66,20 @@ const statisticsCase = {
     </div>
     <p class="stat-copy-break">Администраторы также пропускали вкладки за&nbsp;краем экрана. Я&nbsp;<mark>добавила автопрокрутку ряда при&nbsp;смене вкладки</mark>, чтобы была видна часть следующего раздела. Попробуй нажать «Клипы» или&nbsp;«Видео» в&nbsp;прототипе</p>
     ${statisticsWindow('Прототип', `<div class="stat-prototype-device">
-        <iframe src="statistics/?v=case-dec05" title="Интерактивный прототип статистики" loading="lazy"></iframe>
+        <iframe src="statistics/?v=section-graphs-dec05" title="Интерактивный прототип статистики" loading="lazy"></iframe>
       </div>
       <div class="stat-prototype-links">
-        <a class="stat-prototype-open" href="statistics/?v=case-dec05" target="_blank" rel="noopener">Открыть в&nbsp;новой вкладке ↗</a>
-        <a class="stat-qr" href="${statisticsPrototype}" target="_blank" rel="noopener">
-          ${statisticsImage('qr.png')}<span>Открыть на&nbsp;телефоне</span>
-        </a>
+        ${statisticsImage('qr-lime.png', 'QR-код прототипа')}
+        <div>
+          <a class="stat-prototype-open" href="${statisticsPrototype}" target="_blank" rel="noopener">Открыть прототип отдельно ↗</a>
+          <span>Или отсканируйте QR-код, чтобы посмотреть с&nbsp;телефона</span>
+        </div>
       </div>`, 'prototype')}`],
     ['Что получилось', caseCards([
-      ['Релиз', 'На&nbsp;WEB статистика вышла в&nbsp;декабре 2024&nbsp;года, в&nbsp;приложении&nbsp;— через&nbsp;два месяца. Спустя год адаптированную статистику выпустили для&nbsp;профилей'],
+      ['Релиз', 'На&nbsp;WEB статистика вышла в&nbsp;декабре 2024&nbsp;года, в&nbsp;приложении&nbsp;— через два&nbsp;месяца. Спустя год адаптированную статистику выпустили для&nbsp;профилей'],
       ['Масштабирование', 'Компоненты библиотеки использовали в&nbsp;кабинете автора VK&nbsp;Видео и&nbsp;на&nbsp;страницах монетизации'],
       ['Пресс-релиз', '<a href="https://vk.com/press/authors-data-new" target="_blank" rel="noopener">Анонс VK ↗</a>'],
     ])],
-    ['Что сделала&nbsp;бы иначе', '<p>Проверяла&nbsp;бы ключевые сценарии сразу на&nbsp;WEB и&nbsp;в&nbsp;приложении, чтобы раньше увидеть, где нужны разные решения. До&nbsp;релиза договорилась&nbsp;бы с&nbsp;продактом, какие метрики отслеживаем и&nbsp;когда возвращаемся к&nbsp;разделу с&nbsp;данными и&nbsp;отзывами авторов</p>'],
+    ['Что сделала&nbsp;бы иначе', '<p>Проверяла&nbsp;бы ключевые сценарии сразу на&nbsp;WEB и&nbsp;в&nbsp;приложении, чтобы раньше увидеть, где нужны разные решения. До&nbsp;релиза договорилась&nbsp;бы с&nbsp;продактом, какие метрики отслеживать и&nbsp;когда начать вторую итерацию после сбора данных и&nbsp;обратной связи</p>'],
   ],
 };
