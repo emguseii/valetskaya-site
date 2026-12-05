@@ -95,7 +95,7 @@ h2 { margin: 0; letter-spacing: -.024em; font-weight: 650; font-size: 19px; line
 .graph-heading-tabs .tab[aria-selected="true"] { color: #000; }
 .chart-controls { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
 .chart-controls-tabs { justify-content: flex-start; gap: 12px; }
-.graph-counter { position: relative; padding: 1px 8px 8px; }
+.graph-counter { position: relative; padding: 1px 0 8px; }
 .graph-counter-label { display: flex; align-items: center; gap: 3px; color: var(--tab-muted); font-size: 13px; }
 .graph-counter-label .icon-button { width: 24px; height: 24px; color: var(--tab-muted); }
 .counter-tip { position: absolute; z-index: 2; top: 100%; left: 8px; max-width: min(250px, calc(100% - 16px)); padding: 9px 12px; border-radius: 9px; color: white; background: #222; font-size: 13px; }
