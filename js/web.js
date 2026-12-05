@@ -253,7 +253,16 @@ document.documentElement.classList.add('js');
     document.body.appendChild(sw); }
   // плотность облаков на первом экране; на тесте её задаёт html[data-sky-top] (24.11, примерка «меньше облаков»)
   const skyTop = root.dataset.skyTop !== undefined ? +root.dataset.skyTop : .6;
-  Sky([{ sel: '#top', d: skyTop, pal: DAY }, { sel: '#cases', d: .6, pal: DAY }, { sel: '#about', d: .3, pal: DUSK }, { sel: '#contacts', d: .5, low: 1, pal: DAY }, { sel: '.foot', d: .3, pal: DAY }]);
+  const softenCaseSky = new URLSearchParams(location.search).get('case-sky') !== 'base';
+  const caseSky = softenCaseSky ? {
+    ...DAY,
+    sky: DAY.sky.map((color, i) => '#' + [1, 3, 5].map(start => {
+      const day = parseInt(color.slice(start, start + 2), 16);
+      const dusk = parseInt(DUSK.sky[i].slice(start, start + 2), 16);
+      return Math.round(day + (dusk - day) * .35).toString(16).padStart(2, '0');
+    }).join(''))
+  } : DAY;
+  Sky([{ sel: '#top', d: skyTop, pal: DAY }, { sel: '#cases', d: .6, pal: caseSky }, { sel: '#about', d: .3, pal: DUSK }, { sel: '#contacts', d: .5, low: 1, pal: DAY }, { sel: '.foot', d: .3, pal: DAY }]);
 
   // Кейс карусели: в одном положении начинает крутиться — её видео, если лежит в assets
   const car = $('.case--car');

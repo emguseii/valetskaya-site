@@ -8,7 +8,7 @@
     location.replace('mobile.html' + location.search + location.hash);
   }
 </script>
-<title>Валентина Валецкая · Web</title>
+<title>Валентина Валецкая&nbsp;· Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
@@ -18,17 +18,36 @@
   {
     const radius = new URLSearchParams(location.search).get('modal-radius') ?? '8';
     document.documentElement.classList.add('web-case-toc');
+    if (new URLSearchParams(location.search).get('case-meta') === 'plain') {
+      document.documentElement.classList.add('case-meta-plain');
+    }
     if (radius === '0' || radius === '8') {
       document.documentElement.style.setProperty('--case-shell-preview-radius', radius + 'px');
     }
   }
 </script>
-<style>html[style*="--case-shell-preview-radius"] .case-modal__shell { border-radius:var(--case-shell-preview-radius); }
+<style>
+html[style*="--case-shell-preview-radius"] .case-modal__shell { border-radius:var(--case-shell-preview-radius); }
 html.web-case-toc #modal.case-modal--paper .cm__nav::before { border-radius:12px; }
+html[data-v="2"] .foot__up { translate:0 7px; }
+html.case-meta-plain #modal#modal .cm__meta { flex-wrap:wrap; gap:6px 10px; }
+html.case-meta-plain #modal#modal .cm__meta .chip {
+  display:block;
+  min-height:0;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  font:var(--type-card-meta);
+  color:rgb(255 255 255 / 78%);
+}
+html.case-meta-plain #modal#modal .cm__meta .chip + .chip::before { content:"·" / ""; margin-inline-end:10px; }
+
+
 </style>
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.28'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); const caseTransition = new URLSearchParams(location.search).get('case-transition'); if (caseTransition === 'short') d.classList.add('case-transition-preview'); else if (caseTransition !== 'folder') d.classList.add('case-folderless-preview'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=dec04-release">
+<link rel="stylesheet" href="css/v2.css?v=footer-onest-muted">
 <script>
   const heroPreview = new URLSearchParams(location.search);
   const heroVariant = heroPreview.get('hero');
@@ -54,11 +73,31 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 </head>
 <body class="v7">
 <div class="sky" aria-hidden="true"></div>
+<style>
+.sky__intro-shade { position:absolute; inset:0; z-index:3; pointer-events:none; background:#061334; opacity:.14; }
+</style>
+<script>
+  {
+    const shadeOpacity = new URLSearchParams(location.search).get('intro-sky') === 'light' ? .14 : .22;
+    const shade = document.createElement('div');
+    shade.className = 'sky__intro-shade';
+    document.querySelector('.sky').append(shade);
+    const updateIntroShade = () => {
+      const progress = Math.min(1, Math.max(0, scrollY / (innerHeight * 1.6)));
+      const eased = progress * progress * (3 - 2 * progress);
+      shade.style.opacity = String(shadeOpacity * (1 - .5 * eased));
+    };
+    addEventListener('scroll', updateIntroShade, { passive:true });
+    addEventListener('resize', updateIntroShade);
+    addEventListener('pageshow', updateIntroShade);
+    updateIntroShade();
+  }
+</script>
 
 <!-- 0 · Меню-бар -->
 <header class="bar">
   <a class="bar__hi" href="#top">Hi, I&nbsp;am..</a>
-  <nav class="bar__nav" aria-label="Разделы"><a href="#cases">Кейсы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+  <nav class="bar__nav" aria-label="Разделы"><a href="#cases">Кейсы</a><a href="#about">Обо&nbsp;мне</a><a href="#contacts">Контакты</a></nav>
   <button class="sound-toggle" type="button" aria-label="Звуки интерфейса" aria-pressed="true" hidden>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 9h4l5-4v14l-5-4H4z"/>
@@ -70,7 +109,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 </header>
 
 <main>
-<h1 class="vh">Валентина Валецкая — продуктовый дизайнер</h1>
+<h1 class="vh">Валентина Валецкая&nbsp;— продуктовый дизайнер</h1>
 
 <!-- 1 · ГЕРОЙ — её фрейм 24:4008, ховер — 24:4088 -->
 <section class="hero intro-figma" id="top">
@@ -98,12 +137,12 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
   <li><a href="#case-stat">Статистика сообществ</a></li>
   <li><span>Продуктовый дизайнер</span></li>
   <li><a href="#case-path">Онбординг авторов</a></li>
-  <li>2,5 года ВКонтакте</li>
+  <li>2,5&nbsp;года ВКонтакте</li>
   <li><a href="#case-mediawall">Медиастена профиля</a></li>
   <li>Команда опыта автора</li>
 </ul>
-<p class="intro-offer">Проектирую для&nbsp;авторов<br>и&nbsp;их подписчиков</p>
-<a class="intro-folder" href="#cases"><img src="assets/intro/folder.svg?v=3" alt="" width="225" height="201"><span>К кейсам</span></a>
+<p class="intro-offer">Проектирую для&nbsp;авторов<br>и&nbsp;их&nbsp;подписчиков</p>
+<a class="intro-folder" href="#cases"><img src="assets/intro/folder.svg?v=3" alt="" width="225" height="201"><span>К&nbsp;кейсам</span></a>
     <!-- Папки: стекло, внутри — кусочки кейса. При наведении папка раскрывается в большую -->
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
       <defs>
@@ -128,7 +167,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
         <img class="ic__in" src="assets/in-path.webp" alt="" style="left:6px;top:4px;width:116px"><i class="ic__front"></i></span>
       <b class="folder__t">Онбординг автора</b><span class="folder__m">Первые шаги</span>
       <span class="big" aria-hidden="true"><svg class="big__shape" viewBox="0 0 328 266.1"><path d="M24.75 0H117.58C129.96 0 136.15 6.34 142.34 15.84L151.62 28.51C154.72 31.68 160.91 34.85 167.09 34.85H303.25C315.62 34.85 328 47.52 328 60.19V240.75C328 253.42 315.62 266.09 303.25 266.09H24.75C12.38 266.09 0 253.42 0 240.75V25.34C0 12.67 12.38 0 24.75 0Z"/></svg>
-        <b class="big__h"><em>Путь нового автора</em> в сообществе</b><span class="big__pv"><img class="big__img" src="assets/case2-cover.webp" alt="" style="--l:16px;--t:88px;--w:296px"></span><img class="big__img big__img--plain" src="assets/case2-cover.webp" alt=""></span>
+        <b class="big__h"><em>Путь нового автора</em> в&nbsp;сообществе</b><span class="big__pv"><img class="big__img" src="assets/case2-cover.webp" alt="" style="--l:16px;--t:88px;--w:296px"></span><img class="big__img big__img--plain" src="assets/case2-cover.webp" alt=""></span>
     </a>
     <a class="node folder" id="f3" href="#case-car" style="left:1166px;top:229px">
       <span class="ic"><svg class="ic__back" viewBox="0 0 120 95.1"><path d="M9.06 0H43.02C47.55 0 49.81 2.26 52.08 5.66L55.47 10.19C56.6 11.32 58.87 12.45 61.13 12.45H110.94C115.47 12.45 120 16.98 120 21.51V86.04C120 90.57 115.47 95.09 110.94 95.09H9.06C4.53 95.09 0 90.57 0 86.04V9.06C0 4.53 4.53 0 9.06 0Z"/></svg>
@@ -140,9 +179,9 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 
     <!-- Бирки — её тексты, чуть под углом -->
     <div class="node tag" id="t1" tabindex="0" style="left:85px;top:268px;--r:-3.9deg"><div class="tag__c">
-      <i class="tag__hole"></i><span class="tag__l">опыт</span><b class="tag__t tag__t--lc">2,5 года ВКонтакте</b><span class="tag__d">В&nbsp;команде опыта автора сообщества</span></div><svg class="tag__loop" aria-hidden="true"><path class="tag__back" d="M115 -14C117.6 -9.5 119.4 -4.6 119.8 0.5"/><path d="M115 -14C112.6 -8.6 111.6 -3.4 112.6 2.4 113.4 7 114.6 9.6 115 12"/><circle class="tag__j" cx="115" cy="-14" r=".5"/></svg></div>
+      <i class="tag__hole"></i><span class="tag__l">опыт</span><b class="tag__t tag__t--lc">2,5&nbsp;года ВКонтакте</b><span class="tag__d">В&nbsp;команде опыта автора сообщества</span></div><svg class="tag__loop" aria-hidden="true"><path class="tag__back" d="M115 -14C117.6 -9.5 119.4 -4.6 119.8 0.5"/><path d="M115 -14C112.6 -8.6 111.6 -3.4 112.6 2.4 113.4 7 114.6 9.6 115 12"/><circle class="tag__j" cx="115" cy="-14" r=".5"/></svg></div>
     <div class="node tag" id="t2" tabindex="0" style="left:526px;top:674px;--r:-6.5deg"><div class="tag__c">
-      <i class="tag__hole"></i><span class="tag__l">как работаю</span><b class="tag__t">Ищу баланс</b><span class="tag__d">Между пользователем, бизнесом и&nbsp;разработкой</span></div><svg class="tag__loop" aria-hidden="true"><path class="tag__back" d="M115 -14C117.6 -9.5 119.4 -4.6 119.8 0.5"/><path d="M115 -14C112.6 -8.6 111.6 -3.4 112.6 2.4 113.4 7 114.6 9.6 115 12"/><circle class="tag__j" cx="115" cy="-14" r=".5"/></svg></div>
+      <i class="tag__hole"></i><span class="tag__l">как работаю</span><b class="tag__t">Ищу баланс</b><span class="tag__d">Между&nbsp;пользователем, бизнесом и&nbsp;разработкой</span></div><svg class="tag__loop" aria-hidden="true"><path class="tag__back" d="M115 -14C117.6 -9.5 119.4 -4.6 119.8 0.5"/><path d="M115 -14C112.6 -8.6 111.6 -3.4 112.6 2.4 113.4 7 114.6 9.6 115 12"/><circle class="tag__j" cx="115" cy="-14" r=".5"/></svg></div>
     <div class="node tag" id="t3" tabindex="0" style="left:1118px;top:502px;--r:4deg"><div class="tag__c">
       <i class="tag__hole"></i><span class="tag__l">сильная сторона</span><b class="tag__t">Системное<br>мышление</b><span class="tag__d">Мои решения потом берут другие команды</span></div><svg class="tag__loop" aria-hidden="true"><path class="tag__back" d="M115 -14C117.6 -9.5 119.4 -4.6 119.8 0.5"/><path d="M115 -14C112.6 -8.6 111.6 -3.4 112.6 2.4 113.4 7 114.6 9.6 115 12"/><circle class="tag__j" cx="115" cy="-14" r=".5"/></svg></div>
   </div>
@@ -152,12 +191,12 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <section class="cases" id="cases" aria-label="Кейсы">
   <div class="cases__grid">
     <a class="case" href="#case-stat">
-      <h2 class="case__h"><em>Статистика ВКонтакте</em> для веба и приложения</h2>
+      <h2 class="case__h"><em>Статистика ВКонтакте</em> для&nbsp;веба и&nbsp;приложения</h2>
       <img class="case__img" src="assets/case1-card.webp" alt="Экраны новой статистики сообществ" loading="lazy">
       <ul class="chips"><li class="chip" data-case-period="case-stat"></li><li class="chip">Mobile</li></ul>
           </a>
     <a class="case" href="#case-path">
-      <h2 class="case__h"><em>Путь нового автора</em> от создания сообщества до первых постов</h2>
+      <h2 class="case__h"><em>Путь нового автора</em> от&nbsp;создания сообщества до&nbsp;первых постов</h2>
       <img class="case__img case__img--2" src="assets/case2-card.webp" alt="Карточки онбординга нового автора" loading="lazy">
       <ul class="chips"><li class="chip" data-case-period="case-path"></li><li class="chip">Mobile</li></ul>
           </a>
@@ -170,23 +209,23 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 
   <!-- Другие работы — без заголовка, файлами -->
   <div class="files">
-    <button class="file" type="button" data-locked><span class="file__pv"><img src="assets/subs-card.webp" alt=""><span class="chip">В процессе</span></span>
-      <b class="file__t">Подписчики.case</b><span class="file__m">Модерация сообщества</span><span class="plate"><b>Кейс в процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
-    <button class="file" type="button" data-locked><span class="file__pv file__pv--ad"><b>AD</b><span class="chip">В процессе</span></span>
-      <b class="file__t">Рекламный баннер.case</b><span class="file__m">запуск за&nbsp;3&nbsp;недели</span><span class="plate"><b>Кейс в процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
-    <a class="file" href="#case-mediawall"><span class="file__pv"><img src="assets/case-placeholder.svg" alt=""></span><b class="file__t">Медиастена в профиле</b><span class="file__m"><time data-case-year="case-mediawall"></time> · Мобильное приложение</span></a>
+    <button class="file" type="button" data-locked><span class="file__pv"><img src="assets/subs-card.webp" alt=""><span class="chip">В&nbsp;процессе</span></span>
+      <b class="file__t">Подписчики.case</b><span class="file__m">Модерация сообщества</span><span class="plate"><b>Кейс в&nbsp;процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
+    <button class="file" type="button" data-locked><span class="file__pv file__pv--ad"><b>AD</b><span class="chip">В&nbsp;процессе</span></span>
+      <b class="file__t">Рекламный баннер.case</b><span class="file__m">запуск за&nbsp;3&nbsp;недели</span><span class="plate"><b>Кейс в&nbsp;процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
+    <a class="file" href="#case-mediawall"><span class="file__pv"><img src="assets/case-placeholder.svg" alt=""></span><b class="file__t">Медиастена в&nbsp;профиле</b><span class="file__m"><time data-case-year="case-mediawall"></time> · Мобильное приложение</span></a>
   </div>
 </section>
 
 <!-- 3 · ОБО МНЕ — растащи. Заголовок — её вектор Obligat -->
 <section class="about" id="about" aria-labelledby="about-h">
-  <h2 class="vh" id="about-h">Обо мне</h2>
+  <h2 class="vh" id="about-h">Обо&nbsp;мне</h2>
   <div class="pile" id="pile">
-    <img class="pile__title" src="assets/about-title.webp" alt="" aria-hidden="true"><b class="pile__word" aria-hidden="true">Обо мне</b>
-    <article class="card card--white" style="left:120px;top:140px;width:300px"><span class="card__l">ВКонтакте · май&nbsp;2024 — окт&nbsp;2026</span><b class="card__h">2,5&nbsp;года во&nbsp;ВКонтакте</b><p>Команда опыта автора в&nbsp;сообществах</p></article>
+    <img class="pile__title" src="assets/about-title.webp" alt="" aria-hidden="true"><b class="pile__word" aria-hidden="true">Обо&nbsp;мне</b>
+    <article class="card card--white" style="left:120px;top:140px;width:300px"><span class="card__l">ВКонтакте&nbsp;· май&nbsp;2024&nbsp;— окт&nbsp;2026</span><b class="card__h">2,5&nbsp;года во&nbsp;ВКонтакте</b><p>Команда опыта автора в&nbsp;сообществах</p></article>
     <article class="card card--lime" style="left:470px;top:110px;width:320px"><span class="card__l">что делала</span><ul><li>Вела задачи от&nbsp;гипотезы до&nbsp;A/B‑теста</li><li>Собрала библиотеку компонентов, её&nbsp;переиспользуют другие команды</li><li>Интервью, юзабилити-тесты, ~400&nbsp;респондентов</li></ul></article>
     <img class="toy" src="assets/web-obj-flower.webp" alt="Керамическая баночка-клоун, сделала сама" draggable="false" style="left:880px;top:120px;width:94px;--r:-7deg">
-    <article class="card card--sky" style="left:1110px;top:150px;width:260px"><span class="card__l">после работы</span><p>Леплю из&nbsp;глины, танцую контемп и&nbsp;снимаю на&nbsp;плёнку</p></article>
+    <article class="card card--sky" style="left:1110px;top:150px;width:260px"><span class="card__l">после&nbsp;работы</span><p>Леплю из&nbsp;глины, танцую контемп и&nbsp;снимаю на&nbsp;плёнку</p></article>
     <article class="card card--paper" style="left:560px;top:470px;width:320px"><b class="card__h">Отвечаю за&nbsp;результат</b><p>Когда продакт ушёл с&nbsp;проекта, я&nbsp;вместе с&nbsp;разработчиками довела задачу до&nbsp;релиза</p></article>
     <article class="card card--ink" style="left:1000px;top:420px;width:290px"><span class="card__l">сильная сторона</span><b class="card__h">Системное мышление</b><p>Мои решения переносят в&nbsp;другие продукты</p></article>
     <article class="card card--white" style="left:150px;top:560px;width:290px" aria-hidden="true"><span class="card__l"><br></span><p><br><br><br></p></article>
@@ -214,7 +253,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <!-- 5 · ФУТЕР — вместе с контактами один экран (Figma 172:2945) -->
 <footer class="foot">
   <!-- футер по Figma 243:8877 «Web / Footer» (24.11, 21:35): слева строка © в две строки, справа «наверх» -->
-  <p class="foot__meta">Шрифт <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat — Riesling Type</a><br>© 2026 Валентина Валецкая · Санкт-Петербург</p>
+  <p class="foot__meta">Шрифт <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat&nbsp;— Riesling Type</a><br>© 2026 Валентина Валецкая&nbsp;· Санкт-Петербург</p>
   <a class="foot__up" href="#top" aria-label="Наверх">↑</a>
 </footer>
 
@@ -283,9 +322,9 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 </script>
 <script src="assets/intro/animation.js?v=local-dec03-final"></script>
 <script src="js/eyes.js?v=first-mousemove"></script>
-<script src="js/cases.js?v=dec04-release"></script>
+<script src="js/cases.js?v=ru-typography-dec05"></script>
 <script src="js/contact-flight.js?v=1"></script>
-<script src="js/web.js?v=about-card-sizes"></script>
+<script src="js/web.js?v=sky-mid-approved"></script>
 <script src="js/v2.js?v=dec04-release"></script>
 <script src="js/ui-sounds.js?v=intro-release-21"></script>
 </body>
