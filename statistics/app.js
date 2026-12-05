@@ -514,7 +514,7 @@
       <div class="graph-counter-label">Всего подписаны
         <button class="icon-button" data-action="notification-total" aria-label="О количестве подписанных на уведомления" aria-expanded="false">${icon('info', 16)}</button>
       </div>
-      <div class="counter-tip" role="status" hidden>Общее количество пользователей, которые сейчас получают уведомления об обновлениях в сообществе.</div>
+      <div class="counter-tip" role="status" hidden>Общее количество пользователей, которые сейчас получают уведомления об обновлениях в сообществе</div>
     </div>`;
   }
 
