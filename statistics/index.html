@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/webp" href="./pin.webp">
+  <meta name="theme-color" content="#ffffff">
+  <title>Статистика сообщества</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./glyphs.js"></script>
+  <script defer src="./calendar.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="navigation">
+        <button id="back" class="icon-button" aria-label="Назад" hidden></button>
+        <div class="heading">
+          <h1 id="page-title">Статистика</h1>
+          <button id="period" class="period"></button>
+        </div>
+        <button id="info" class="icon-button" aria-label="О статистике"></button>
+      </div>
+      <div id="sections" class="rail main-rail" role="tablist" aria-label="Разделы статистики"></div>
+    </header>
+    <div id="content-scroll" class="content-scroll">
+      <div id="subsections" class="rail sub-rail" role="tablist" aria-label="Вкладки раздела"></div>
+      <main id="content" class="content" role="tabpanel"></main>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <form class="sheet" method="dialog">
+      <header class="sheet-header">
+        <button class="calendar-cancel" type="button" data-cancel hidden>Отмена</button>
+        <div class="sheet-heading">
+          <h2 id="modal-title"></h2>
+          <p id="modal-subtitle" hidden></p>
+        </div>
+        <button id="close" class="icon-button close" type="button" aria-label="Закрыть"></button>
+        <button class="calendar-done" type="submit" hidden>Готово</button>
+      </header>
+      <div id="modal-content" class="sheet-content"></div>
+      <div id="modal-actions" class="sheet-actions"></div>
+    </form>
+  </dialog>
+</body>
+</html>
