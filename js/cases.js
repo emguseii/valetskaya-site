@@ -205,20 +205,20 @@ const paperPeriodComparison = `<div class="cm__compare cm__compare--period">
   </figure>`).join('')}
 </div>`;
 
-function enableScreenZoom(body) {
+function enableScreenZoom(body, photos) {
   const dialog = document.createElement('dialog');
   dialog.className = 'cm-zoom';
   dialog.setAttribute('aria-label', 'Увеличенный экран');
   dialog.innerHTML = `
     <p class="cm-zoom__caption" aria-live="polite"></p>
-    <button type="button" aria-label="Закрыть изображение">×</button>
+    <button type="button" aria-label="Закрыть изображение"></button>
     <div class="cm-zoom__viewport" tabindex="0" aria-label="Область изображения"><div class="cm-zoom__image"></div></div>
     <div class="cm-zoom__toolbar">
-      <button type="button" data-step="-1" aria-label="Предыдущий экран">←</button>
+      <button type="button" data-step="-1" aria-label="Предыдущий экран"></button>
       <button type="button" data-scale="-1" aria-label="Отдалить">−</button>
       <output aria-live="polite">100%</output>
       <button type="button" data-scale="1" aria-label="Приблизить">+</button>
-      <button type="button" data-step="1" aria-label="Следующий экран">→</button>
+      <button type="button" data-step="1" aria-label="Следующий экран"></button>
     </div>`;
   body.append(dialog);
   dialog.querySelector('button').onclick = () => dialog.close();
@@ -238,16 +238,43 @@ function enableScreenZoom(body) {
   let figures, gallery, index, scale;
   const showFigure = () => {
     const figure = figures[index];
-    const source = figure.querySelector('.cm__period-screen') || figure.querySelector('img');
+    const source = figure.matches('img') ? figure : figure.querySelector('.cm__period-screen, img');
     const content = source.cloneNode(true);
+    for (const attribute of ['data-zoom-preview', 'role', 'tabindex', 'aria-label']) content.removeAttribute(attribute);
+    if (content.matches('img')) content.loading = 'eager';
     frame.classList.toggle('cm__period--before', source.parentElement.classList.contains('cm__period--before'));
     frame.replaceChildren(content);
-    dialog.querySelector('.cm-zoom__caption').textContent = figure.querySelector('figcaption').textContent;
+    dialog.querySelector('.cm-zoom__caption').textContent = figure.querySelector('figcaption')?.textContent || source.alt;
     centerImage();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       frame.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
     }
   };
+  const open = () => {
+    scale = 1;
+    updateScale();
+    for (const control of dialog.querySelectorAll('[data-step]')) control.hidden = figures.length < 2;
+    showFigure();
+    dialog.showModal();
+    centerImage();
+  };
+  for (const image of photos) {
+    image.dataset.zoomPreview = '';
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', 'Увеличить изображение: ' + image.alt);
+    image.addEventListener('click', () => {
+      gallery = null;
+      figures = [image];
+      index = 0;
+      open();
+    });
+    image.addEventListener('keydown', event => {
+      if (!['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      image.click();
+    });
+  }
   const step = direction => {
     index = (index + direction + figures.length) % figures.length;
     gallery?.querySelector(`[data-gallery-step="${direction}"]`)?.click();
@@ -287,14 +314,12 @@ function enableScreenZoom(body) {
       index = track && track.scrollWidth > track.clientWidth + 1
         ? figures.reduce((best, slide, i) => Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(figures[best].offsetLeft - track.scrollLeft) ? i : best, 0)
         : figures.indexOf(gallery?.querySelector('[data-position="current"]') || title.closest('figure'));
-      scale = 1;
-      updateScale();
-      for (const control of dialog.querySelectorAll('[data-step]')) control.hidden = figures.length < 2;
-      showFigure();
-      dialog.showModal();
-      centerImage();
+      open();
     };
     const preview = title.closest('.cm__gallery')?.querySelector('.cm__gallery-track') || title.closest('figure');
+    for (const image of preview.querySelectorAll('img:not(.cm__period-arrow)')) {
+      image.dataset.zoomPreview = '';
+    }
     preview.addEventListener('click', event => {
       if (event.target.closest('img:not(.cm__period-arrow)')) button.click();
     });
@@ -444,7 +469,12 @@ window.openCaseModal = function (modal, body, id) {
   }
   modal.caseLayout?.abort();
   modal.caseLayout = new AbortController();
-  if (windows && body.querySelector('.cm__gallery, .cm__compare')) enableScreenZoom(body);
+  const photos = document.documentElement.hasAttribute('data-case-photo-zoom')
+    ? body.querySelectorAll('.cm__sec .stat-window:not(.stat-window--prototype) .stat-window__body img[alt]:not([alt=""])')
+    : [];
+  if (photos.length || (windows && body.querySelector('.cm__gallery, .cm__compare'))) {
+    enableScreenZoom(body, photos);
+  }
   modal.hidden = false;
   body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');

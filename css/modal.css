@@ -518,3 +518,33 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
   .cm__img, .cm__period-screen, .cm__case-illustration img, .cm__next a, .cm__next img) {
   border-radius: 0 !important;
 }
+
+[data-case-photo-zoom] .cm-zoom[open] {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+  gap: 12px;
+  width: min(1120px, 94vw);
+  height: 92dvh;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--cm-radius, 12px);
+  background: #eeebdf;
+  color: #101c47;
+}
+[data-case-photo-zoom] .cm-zoom::backdrop { background: #101c47bb; }
+[data-case-photo-zoom] .cm-zoom__caption { align-self: center; margin: 0; }
+[data-case-photo-zoom] .cm-zoom > button { width: 40px; height: 40px; }
+[data-case-photo-zoom] .cm-zoom__viewport { grid-column: 1 / -1; overflow: auto; container-type: size; }
+[data-case-photo-zoom] .cm-zoom__image { display: grid; place-items: center; min-height: 100%; width: max(100%, calc(100% * var(--zoom, 1))); }
+[data-case-photo-zoom] .cm-zoom__image img { display: block; width: 100%; height: calc(100cqh * var(--zoom, 1)); object-fit: contain; }
+[data-case-photo-zoom] .cm-zoom__toolbar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+[data-case-photo-zoom] .cm-zoom__toolbar button { min-width: 36px; min-height: 36px; border-radius: 50%; background: #24365b12; }
+[data-case-photo-zoom] .cm-zoom__toolbar button:disabled { opacity: .4; }
+[data-case-photo-zoom] .cm-zoom__toolbar button[hidden] { display: none; }
+[data-case-photo-zoom] img[data-zoom-preview]:focus-visible { outline: 3px solid #101c47; outline-offset: -3px; }

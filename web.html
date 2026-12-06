@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" class="smooth-float calm-about">
+<html lang="ru" data-case-photo-zoom class="smooth-float calm-about">
 <head>
 <meta charset="utf-8"><link rel="icon" type="image/webp" href="assets/favicon.webp?v=eyes-2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
 <link rel="stylesheet" href="css/web.css?v=footer-link">
-<link rel="stylesheet" href="css/modal.css?v=statistics-release-dec05">
+<link rel="stylesheet" href="css/modal.css?v=photo-zoom-dec06">
 <link rel="stylesheet" href="css/statistics-case.css?v=mediawall-release-dec06">
 <script>
   {
@@ -29,9 +29,12 @@
 </script>
 <style>
 @media (hover: hover) and (pointer: fine) {
-  html { cursor:url("assets/cursor-lime.svg") 3 3, auto; }
-  html :is(a[href], button:enabled, [role="button"], summary):not([aria-disabled="true"]):not([data-locked]) {
-    cursor:url("assets/cursor-lime-pointer.svg") 12 2, pointer;
+  html { cursor:url("assets/cursor-lime.svg?v=cursor-dec06") 3 3, auto; }
+  html :is(a[href], button:enabled, [role="button"], summary, .case-ob):not([aria-disabled="true"]) {
+    cursor:url("assets/cursor-lime-pointer.svg?v=cursor-dec06") 10 3, pointer;
+  }
+  #modal img[data-zoom-preview] {
+    cursor:url("assets/cursor-lime-zoom.svg?v=photo-zoom-dec06") 12 12, zoom-in;
   }
 }
 
@@ -55,7 +58,7 @@ html.case-meta-plain #modal#modal .cm__meta .chip + .chip::before { content:"·"
 </style>
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.28'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); const caseTransition = new URLSearchParams(location.search).get('case-transition'); if (caseTransition === 'short') d.classList.add('case-transition-preview'); else if (caseTransition !== 'folder') d.classList.add('case-folderless-preview'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=footer-onest-muted">
+<link rel="stylesheet" href="css/v2.css?v=mini-card-cursor-dec06">
 <script>
   const heroPreview = new URLSearchParams(location.search);
   const heroVariant = heroPreview.get('hero');
@@ -330,7 +333,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 </script>
 <script src="assets/intro/animation.js?v=local-dec03-final"></script>
 <script src="js/eyes.js?v=first-mousemove"></script>
-<script src="js/cases.js?v=mediawall-release-dec06"></script>
+<script src="js/cases.js?v=photo-zoom-dec06-v2"></script>
 <script src="js/statistics-case.js?v=statistics-final-dec06"></script>
 <script src="js/contact-flight.js?v=1"></script>
 <script src="js/web.js?v=sky-mid-approved"></script>

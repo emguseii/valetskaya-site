@@ -500,5 +500,5 @@ html[data-v="2"] #pile.about-copy-preview .card__l { display:block; text-align:l
 html[data-v="2"] .nc--mediawall { --mini-case-gap-extra:calc(var(--s-48) + 450px); }
 html[data-v="2"] .nc--mediawall .nc__big--4 { left:50%; top:1824px; width:500px; }
 html[data-v="2"] .nc--mediawall .nc__big--4 .nc__cv { width:500px; height:333px; }
-html[data-v="2"] .nc--mediawall .nc2s { cursor:default; }
+html[data-v="2"] .nc--mediawall .nc2s { cursor:inherit; }
 html[data-v="2"] .nc--mediawall .nc2s:hover :is(.nc2s__cv, .nc2s__cv img) { transform:none; }
