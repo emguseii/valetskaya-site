@@ -404,3 +404,20 @@
 .case-modal--figma-statistics .case-modal__x::before { mask-image: url("../assets/cases/statistics/figma/control-close.svg"); }
 .case-modal--figma-statistics .cm__next-previous .cm__next-arrow::before { rotate: -90deg; }
 .case-modal--figma-statistics .cm__next-forward .cm__next-arrow::before { rotate: 90deg; }
+
+.mediawall-screen { margin-top: var(--stat-media); }
+:is(.mediawall-screens, .mediawall-screen) .stat-window--phone .stat-window__body > img {
+  aspect-ratio: auto;
+}
+
+.stat-window--mediawall-cover { margin-top: clamp(20px, 5vw, 64px); }
+.stat-window--mediawall-cover figcaption { min-height: 34px; }
+#modal.case-modal--mediawall .cm__sec--results .cm__dl > div:last-child { border-bottom: 0; }
+
+@media (max-width: 900px) {
+  #modal.case-modal--mediawall .cm__next.cm__next--text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #modal.case-modal--mediawall .cm__next.cm__next--text a { justify-content: flex-start; }
+  #modal.case-modal--mediawall .cm__next--text .cm__next-forward { order: 0; }
+}

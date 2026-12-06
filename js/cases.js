@@ -45,7 +45,7 @@ const casePeriods = Object.freeze({
   'case-notifications': 'ноябрь–декабрь 2025',
   'case-subs': 'сентябрь–октябрь 2025',
   'case-ad': 'апрель 2026',
-  'case-mediawall': 'август–сентябрь 2026',
+  'case-mediawall': 'Август–Сентябрь 2026',
 });
 const caseYear = id => casePeriods[id].slice(-4);
 document.querySelectorAll('[data-case-period], [data-case-year]').forEach(element => {
@@ -53,21 +53,35 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
   element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
 });
 
-const mediaWallPlaceholder = caption => `<figure class="cm__figure"><img src="assets/case-placeholder.svg" alt="" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
+const mediaWallScreen = (file, caption, alt) => `<figure class="cm__case-illustration"><img src="assets/cases/mediawall/${file}.png" alt="${alt}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
 
 window.CASES = {
   'case-mediawall': {
-    h: 'Медиастена в&nbsp;профиле ВКонтакте',
-    meta: ['Продуктовый дизайн', 'Мобильное приложение'],
-    img: 'assets/case-placeholder.svg',
-    lead: 'Доработала медиастену для&nbsp;редизайна ВКонтакте. Проработала предпросмотр, настройку обложек, сортировку и&nbsp;закрепление публикаций',
+    h: 'Медиастена в&nbsp;профиле',
+    meta: ['Mobile'],
+    img: 'assets/cases/mediawall/cover.png',
     sections: [
-      ['Задача', '<p>Посетители заходят в&nbsp;чужой профиль, чтобы понять, чем живёт автор. В&nbsp;хронологической ленте приходилось листать записи по&nbsp;одной. Медиастена работает как витрина профиля: можно увидеть сразу несколько публикаций и&nbsp;выбрать, что открыть</p>' + mediaWallPlaceholder('Прежняя лента профиля')],
-      ['От&nbsp;идеи к&nbsp;редизайну', '<p>Раннюю версию сетки и&nbsp;переход между&nbsp;сеткой и&nbsp;публикацией спроектировал Никита Павленко. Я&nbsp;подхватила проект на&nbsp;этапе редизайна мобильного приложения и&nbsp;детализировала поведение карточек</p>' + mediaWallPlaceholder('Ранняя медиастена в&nbsp;прежнем интерфейсе')],
-      ['Предпросмотр и&nbsp;обложки', '<p>По&nbsp;долгому нажатию появляется превью публикации и&nbsp;меню действий. Для&nbsp;автора я&nbsp;спроектировала настройку обложки: можно выбрать область изображения и&nbsp;посмотреть, как она будет выглядеть в&nbsp;сетке</p>' + mediaWallPlaceholder('Долгое нажатие, кадрирование и&nbsp;вид обложки в&nbsp;сетке')],
-      ['Сортировка и&nbsp;закрепление', '<p>Посетитель может отсортировать публикации по&nbsp;новизне, числу лайков или&nbsp;комментариев. Автор может закрепить до&nbsp;трёх карточек. При&nbsp;попытке добавить четвёртую интерфейс предупреждает, что одна из&nbsp;закреплённых публикаций открепится</p>' + mediaWallPlaceholder('Меню сортировки') + mediaWallPlaceholder('Закрепление при&nbsp;заполненном верхнем ряду')],
-      ['Состояния карточек', '<p>Детализировала, как сетка показывает разные форматы и&nbsp;состояния публикаций, в&nbsp;том числе текстовые посты, ссылки, скрытый и&nbsp;недоступный контент</p>' + mediaWallPlaceholder('Форматы и&nbsp;состояния карточек')],
-      ['Результат', '<p>VK представил обновлённый мобильный профиль 1&nbsp;декабря&nbsp;2026&nbsp;года. Медиастена вошла в&nbsp;обновление. <a href="https://vk.company.ru/ru/press/releases/12539/" target="_blank" rel="noopener">Пресс-релиз VK</a></p>' + mediaWallPlaceholder('Медиастена в&nbsp;обновлённом профиле')],
+      ['Коротко', caseCards([
+        ['Задача', 'Помочь посетителю быстро понять, что&nbsp;публикует автор, и&nbsp;выбрать запись'],
+        ['Моя роль', 'Доработала сетку для&nbsp;нового профиля и&nbsp;предложила быстрые действия в&nbsp;предпросмотре'],
+        ['Результат', 'Медиастена вошла в&nbsp;обновление приложения ВКонтакте от&nbsp;1&nbsp;декабря&nbsp;2026&nbsp;года'],
+      ]) + '<div class="stat-row stat-row--summary mediawall-screens">' +
+        mediaWallScreen('feed', 'Лента публикаций', 'Одна публикация занимает почти весь экран') +
+        mediaWallScreen('grid', 'Сетка публикаций', 'Несколько рядов публикаций одновременно видны на&nbsp;экране') +
+        '</div>'],
+      ['От&nbsp;ленты к&nbsp;сетке', '<p>В&nbsp;хронологической ленте посетитель видел записи по&nbsp;одной. В&nbsp;сетке рядом видны публикации разных форматов, поэтому проще выбрать, с&nbsp;какой начать</p><p>Первую версию сетки и&nbsp;переход к&nbsp;публикации спроектировал Никита&nbsp;Павленко. Я&nbsp;подхватила проект во&nbsp;время редизайна приложения и&nbsp;проработала обратный переход. После&nbsp;просмотра ленты сетка возвращает посетителя к&nbsp;записи, на&nbsp;которой он&nbsp;остановился</p>'],
+      ['Состояния карточек', '<p>Я&nbsp;проработала отображение текстовых записей и&nbsp;ссылок, а&nbsp;также скрытого и&nbsp;недоступного контента. Текстовая карточка показывает начало записи, а&nbsp;специальные значки объясняют, почему содержимое соседних карточек скрыто</p>' +
+        '<div class="mediawall-screen">' +
+        mediaWallScreen('types', 'Текст, ссылка и&nbsp;недоступный контент в&nbsp;сетке', 'Текстовая плитка, плитка со&nbsp;ссылкой и&nbsp;две карточки со&nbsp;значками скрытого и&nbsp;недоступного контента') +
+        '</div>'],
+      ['Быстрые действия в&nbsp;предпросмотре', '<p>Я&nbsp;предложила показывать предпросмотр по&nbsp;долгому нажатию на&nbsp;карточку. Из&nbsp;него можно поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>' +
+        '<div class="mediawall-screen">' +
+        mediaWallScreen('quick', 'Быстрые действия поверх&nbsp;сетки', 'Выбранная карточка и&nbsp;меню с&nbsp;действиями «Нравится» и&nbsp;«Комментировать»') +
+        '</div>'],
+      ['Что получилось', caseCards([
+        ['Релиз', 'Сетка появилась в&nbsp;личных профилях. На&nbsp;старте пользователи могли включить обновлённый интерфейс в&nbsp;настройках'],
+        ['Анонс', '<a href="https://vk.company.ru/ru/press/releases/12539/" target="_blank" rel="noopener">Анонс обновления ВКонтакте</a>'],
+      ])],
     ],
   },
   'case-stat': {
@@ -291,7 +305,7 @@ const caseOrder = [
   ['case-stat', 'Статистика ВКонтакте'],
   ['case-notifications', 'Уведомления от&nbsp;сообществ ВКонтакте', 'Уведомления от&nbsp;сообщества'],
   ['case-path', 'Путь автора'],
-  ['case-mediawall', 'Медиастена в&nbsp;профиле ВКонтакте'],
+  ['case-mediawall', 'Медиастена в&nbsp;профиле'],
   ['case-car', 'Карусель «Авторы для&nbsp;вас»', 'Карусель «Авторы для&nbsp;вас» в&nbsp;ленте'],
 ];
 
@@ -326,7 +340,9 @@ window.openCaseModal = function (modal, body, id) {
     return `<a href="#${key}">${content}</a>`;
   };
   const sky = id === 'case-stat' && theme === 'sky';
-  const windows = theme === 'window' && !figmaStatistics;
+  const mediaWallLayout = id === 'case-mediawall' && theme === 'window' && typeof statisticsWindow === 'function';
+  const statisticsLayout = figmaStatistics || mediaWallLayout;
+  const windows = theme === 'window' && !statisticsLayout;
   const creamStudy = windows || (id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy'].includes(theme));
   const reader = creamStudy || sky || (id === 'case-stat' && theme === 'reader');
   const paper = reader || (id === 'case-stat' && theme === 'paper');
@@ -358,7 +374,9 @@ window.openCaseModal = function (modal, body, id) {
   const lead = c.lead ? `<p class="cm__lead">${c.lead}</p>` : '';
   const placeholder = windows && id !== 'case-stat';
   const coverSource = placeholder ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
-  const cover = figmaStatistics ? c.cover : coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
+  const cover = figmaStatistics ? c.cover :
+    mediaWallLayout ? statisticsWindow('', `<img src="${c.img}" alt="Профиль ВКонтакте и сетка публикаций">`, 'mediawall-cover') :
+    coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
   const illustrationTitles = {
     'case-path': { 'Создание сообщества': 'Форма создания сообщества', 'Первые шаги автора': 'Первый шаг онбординга' },
     'case-car': { 'Что проверяли': 'Варианты карусели' },
@@ -370,14 +388,15 @@ window.openCaseModal = function (modal, body, id) {
     ]);
   }
   body.classList.toggle('cm--statistics', id === 'case-stat' && !figmaStatistics);
-  modal.classList.toggle('case-modal--figma-statistics', figmaStatistics);
+  modal.classList.toggle('case-modal--figma-statistics', statisticsLayout);
+  modal.classList.toggle('case-modal--mediawall', mediaWallLayout);
   modal.classList.toggle('case-modal--paper', paper);
   modal.classList.toggle('case-modal--reader', reader);
   modal.classList.toggle('case-modal--sky', sky);
   if (creamStudy) modal.dataset.creamStudy = theme === 'window' ? 'navy' : theme;
   else delete modal.dataset.creamStudy;
   modal.classList.toggle('case-modal--windows', windows);
-  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper || figmaStatistics ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
+  body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper || statisticsLayout ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper ? cover + lead : lead + cover}</section>
@@ -386,6 +405,13 @@ window.openCaseModal = function (modal, body, id) {
       ${caseLink(figmaStatistics ? caseOrder.at(-1) : previous, 'Предыдущий кейс', 'previous')}
       ${caseLink(figmaStatistics ? caseOrder[1] : next, 'Следующий кейс', 'forward')}
     </nav>`;
+  if (mediaWallLayout) {
+    for (const figure of body.querySelectorAll('.cm__sec .cm__case-illustration')) {
+      const caption = figure.querySelector('figcaption');
+      const screen = figure.querySelector('img');
+      if (caption && screen) figure.outerHTML = statisticsWindow(caption.innerHTML, screen.outerHTML, 'phone');
+    }
+  }
   if (id === 'case-stat' && (paper || theme === 'light')) {
     const contextLink = body.querySelector('.cm__nav a[data-i="2"]');
     contextLink.setAttribute('aria-label', 'Контекст');
