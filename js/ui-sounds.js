@@ -17,12 +17,17 @@
       turn: [[987.77, 0, .15, .115], [659.25, .026, .17, .145]],
     };
 
-    const showPreference = () => toggle.setAttribute('aria-pressed', String(enabled));
+    const soundReady = () => enabled && context?.state === 'running';
+    const showPreference = () => {
+      const playing = soundReady();
+      toggle.setAttribute('aria-pressed', String(playing));
+      toggle.title = playing ? 'Выключить звуки' : 'Включить звуки';
+    };
     showPreference();
     toggle.hidden = false;
 
     const cue = type => {
-      if (!enabled || context?.state !== 'running' || document.hidden) return;
+      if (!soundReady() || document.hidden) return;
       const now = context.currentTime;
       if (type === 'hover' && now - lastCue < .15) return;
       if (!buffers.has(type)) {
@@ -57,35 +62,67 @@
       const control = controlFor(event.target);
       if (event.pointerType !== 'mouse' || !control?.closest('#contacts') || control.contains(event.relatedTarget)) return;
       clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => cue('hover'), 70);
+      hoverTimer = setTimeout(() => playIfReady('hover'), 70);
     }, { passive: true });
     document.addEventListener('pointerout', event => {
       const control = controlFor(event.target);
       if (control?.closest('#contacts') && !control.contains(event.relatedTarget)) clearTimeout(hoverTimer);
     }, { passive: true });
+    const getContext = () => {
+      if (!context) {
+        context = new Audio();
+        context.addEventListener('statechange', showPreference);
+        showPreference();
+      }
+      return context;
+    };
+
+    const playIfReady = type => {
+      if (!enabled) return;
+      try {
+        getContext();
+        cue(type);
+      } catch {}
+    };
+
     const play = type => {
       clearTimeout(hoverTimer);
       if (!enabled) return;
       try {
-        context ||= new Audio();
-        if (context.state === 'running') cue(type);
-        else context.resume().then(() => cue(type)).catch(() => {});
+        const audio = getContext();
+        if (audio.state === 'running') {
+          if (type) cue(type);
+        } else {
+          audio.resume().then(() => {
+            showPreference();
+            if (type) cue(type);
+          }).catch(() => {});
+        }
       } catch {}
     };
 
-    document.addEventListener('portfolio:intro-pair', () => {
-      if (!enabled) return;
-      try {
-        context ||= new Audio();
-        cue('intro');
-      } catch {}
-    });
+    const unlock = event => {
+      if (!event.isTrusted || !enabled || soundReady() || controlFor(event.target) === toggle) return;
+      if (navigator.userActivation?.isActive === false) return;
+      play();
+    };
+    document.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse') unlock(event);
+    }, { capture: true, passive: true });
+    document.addEventListener('pointerup', event => {
+      if (event.pointerType !== 'mouse') unlock(event);
+    }, { capture: true, passive: true });
+    document.addEventListener('keydown', event => {
+      if (!event.repeat && event.key !== 'Escape') unlock(event);
+    }, true);
+
+    document.addEventListener('portfolio:intro-pair', () => playIfReady('intro'));
     document.addEventListener('portfolio:turn', () => play('turn'));
     document.addEventListener('click', event => {
       const control = controlFor(event.target);
       if (!control || !event.isTrusted || control.matches('.case-modal__x, [data-gallery-step]')) return;
       if (control === toggle) {
-        enabled = !enabled;
+        enabled = !soundReady();
         showPreference();
         try { localStorage.setItem(preference, enabled ? 'on' : 'off'); } catch {}
       }
