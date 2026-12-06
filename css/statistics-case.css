@@ -56,7 +56,7 @@
 }
 .case-modal--figma-statistics .case-modal__body .cm__h3 {
   margin: 0;
-  font: 500 26px/34px var(--text);
+  font: 400 26px/30px var(--display);
   letter-spacing: -.012em;
   text-transform: none;
   color: inherit;
@@ -84,13 +84,14 @@
   margin: 0 auto 0 0;
 }
 .case-modal--figma-statistics .cm__sec p {
-  max-inline-size: 62ch;
+  max-inline-size: 72ch;
   margin: var(--s-12) 0 0;
   font: 400 17px/24px var(--text);
   letter-spacing: normal;
   font-kerning: normal;
   text-wrap: pretty;
 }
+.case-modal--figma-statistics .cm__sec > .cm__h3 + p { margin-top: var(--s-8); }
 .case-modal--figma-statistics .cm__sec .stat-copy-break { margin: var(--stat-copy-break) 0; }
 .case-modal--figma-statistics mark { background: none; color: var(--lime); }
 .case-modal--figma-statistics .case-modal__body .cm__dl {
@@ -164,7 +165,7 @@
 .stat-window__body { position: relative; overflow: hidden; }
 .stat-window__body > img { display: block; width: 100%; }
 .stat-window--summary-before .stat-window__body,
-.stat-window--summary-after .stat-window__body { aspect-ratio: 444 / 601; background: #f6f6fa; }
+.stat-window--summary-after .stat-window__body { aspect-ratio: 444 / 552; background: #f6f6fa; }
 .stat-window--summary-before .stat-window__body { padding: 1.8% 10.81% 0; }
 .stat-window__crop { position: relative; overflow: hidden; height: 100%; border-radius: 10px 10px 0 0; }
 .stat-window__crop img,
@@ -172,8 +173,8 @@
   position: absolute;
   max-width: none;
 }
-.stat-window--summary-before .stat-window__crop img { width: 166.16%; height: 196.79%; left: -33.08%; top: -10.93%; }
-.stat-window--summary-after .stat-window__body > img { width: 112.6%; height: 131%; left: -6.77%; top: -3.73%; }
+.stat-window--summary-before .stat-window__crop img { width: 166.16%; height: 205%; left: -33.08%; top: -11.38%; }
+.stat-window--summary-after .stat-window__body > img { width: 112.6%; height: 136.45%; left: -6.77%; top: -3.89%; }
 .stat-window--archive .stat-window__body { height: auto; aspect-ratio: var(--archive-ratio, 194.5 / 359); background: white; }
 .stat-window--archive .stat-window__body > img { height: 108.7%; }
 .stat-window--archive:nth-child(2) { --archive-ratio: 487 / 359; }
@@ -206,7 +207,7 @@
   margin: 0 auto;
   text-align: center;
   color: #f4f6ff;
-  font: 400 17px/24px var(--text);
+  font: 400 16px/18px var(--text);
   letter-spacing: 0;
 }
 .stat-test-image { position: relative; aspect-ratio: 900 / 513; overflow: hidden; }
@@ -228,15 +229,14 @@
   font: 600 13px/18px var(--text);
 }
 @media (max-width: 700px) {
-  .case-modal--figma-statistics .cm__sec .stat-test-question { font-size: 16px; line-height: 22px; }
+  .case-modal--figma-statistics .cm__sec .stat-test-question { font-size: 16px; line-height: 18px; }
   .stat-test-labels { font-size: 11px; line-height: 15px; }
 }
-.stat-row--ux .stat-window__body { padding-top: 12px; }
 .stat-row--ux > img { position:absolute; width: 59px; pointer-events: none; }
 .stat-row--ux > img:nth-of-type(1) { left: -14px; bottom: calc(4px + 10%); }
 .stat-row--ux > img:nth-of-type(2) {
   right: -14px;
-  top: calc(24px + 7.7%);
+  top: calc(35px + 7.7%);
   transform: rotate(180deg);
 }
 .stat-window--prototype {
@@ -295,17 +295,21 @@
 .case-modal--figma-statistics .cm__next .cm__next-copy > strong { font: 400 16px/22px var(--text); }
 .case-modal--figma-statistics .cm__next.cm__next--text a {
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 84px;
   gap: var(--s-8);
   padding: var(--s-8) var(--s-4);
   border-radius: var(--stat-radius);
   background: none;
   color: inherit;
 }
-.case-modal--figma-statistics .cm__next .cm__next-previous { flex-direction: row-reverse; justify-content: flex-end; }
-.case-modal--figma-statistics .cm__next .cm__next-forward { justify-content: flex-end; text-align: right; }
+.case-modal--figma-statistics .cm__next .cm__next-previous { align-items: flex-start; }
+.case-modal--figma-statistics .cm__next.cm__next--text .cm__next-forward { align-items: flex-end; text-align: right; }
 .case-modal--figma-statistics .cm__next.cm__next--text a:hover { background: #ffffff12; }
 .case-modal--figma-statistics .cm__next .cm__next-arrow {
+  order: -1;
   flex: none;
   width: 20px;
   height: 22px;
@@ -315,20 +319,18 @@
 }
 @media (max-width: 900px) {
   .case-modal--figma-statistics .cm__next.cm__next--text { gap: var(--s-8); }
-  .case-modal--figma-statistics .cm__next .cm__next-forward {
-    flex-direction: row-reverse;
-    text-align: left;
-  }
 }
 .case-modal--figma-statistics .case-modal__body .cm__nav {
-  right: max(calc((100vw - 1200px) / 2 + 95px), 34px);
+  right: calc(max((100vw - 1200px) / 2, var(--modal-gap)) + 38px);
   top: 50%;
   gap: 0;
 }
 .case-modal--figma-statistics .cm__nav a { height: 28px; }
 .case-modal--figma-statistics .case-modal__body .cm__nav a::before {
   top: 50%;
-  translate: 0 -50%;
+  left: 50%;
+  right: auto;
+  translate: -50% -50%;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -373,3 +375,32 @@
   .stat-prototype-links :is(img, span) { display: none; }
   .stat-prototype-open { display: inline-grid; align-content: center; min-height: 44px; }
 }
+
+.stat-window--cover {
+  position: relative;
+  margin-top: clamp(20px, 4vw, 48px);
+  aspect-ratio: 900 / 453;
+}
+.stat-window--cover > img {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-modal--figma-statistics :is(.case-modal__x, .cm__next .cm__next-arrow) {
+  display: grid;
+  place-items: center;
+  font-size: 0;
+}
+.case-modal--figma-statistics :is(.case-modal__x, .cm__next-arrow)::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("../assets/cases/statistics/figma/control-arrow.svg") center / contain no-repeat;
+}
+.case-modal--figma-statistics .case-modal__x::before { mask-image: url("../assets/cases/statistics/figma/control-close.svg"); }
+.case-modal--figma-statistics .cm__next-previous .cm__next-arrow::before { rotate: -90deg; }
+.case-modal--figma-statistics .cm__next-forward .cm__next-arrow::before { rotate: 90deg; }

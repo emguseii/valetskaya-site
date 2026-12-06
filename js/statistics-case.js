@@ -34,11 +34,11 @@ function statisticsScreen(title, file, variant) {
 const statisticsCase = {
   h: 'Статистика ВКонтакте',
   meta: ['WEB', 'Mobile'],
-  img: statisticsAsset + 'cover.png',
+  cover: `<figure class="stat-window stat-window--cover">${statisticsImage('cover-figma.png', 'Статистика сообществ на WEB и в приложении')}</figure>`,
   sections: [
     ['Коротко', caseCards([
       ['Задача', 'Объединить восемь отдельных кабинетов статистики сообществ'],
-      ['Моя роль', 'Спроектировала десять подразделов для&nbsp;WEB и&nbsp;с&nbsp;нуля собрала мобильную версию'],
+      ['Моя роль', 'Спроектировала десять разделов для&nbsp;WEB и&nbsp;мобильную версию'],
       ['Результат', 'Единая статистика вышла на&nbsp;WEB и&nbsp;в&nbsp;приложении ВКонтакте'],
     ]) + `<div class="stat-row stat-row--summary">
       ${statisticsWindow('Было', `<div class="stat-window__crop">${statisticsImage('summary-before.png', 'Статистика до редизайна')}</div>`, 'summary-before')}
@@ -60,7 +60,7 @@ const statisticsCase = {
       ${statisticsScreen('Вкладка «Контент»', 'content.png', 'content')}
       ${statisticsScreen('Подробная статистика', 'details.png', 'details')}
     </div>`],
-    ['Статистика в&nbsp;приложении', `<p>На&nbsp;небольшом экране автору нужно переключаться между форматами, менять период и&nbsp;работать с&nbsp;графиками. Для&nbsp;мобильной версии я&nbsp;спроектировала эти сценарии с&nbsp;нуля</p>
+    ['Статистика в&nbsp;приложении', `<p>На&nbsp;небольшом экране автору нужно переключаться между форматами, менять период и&nbsp;работать с&nbsp;графиками. Для&nbsp;мобильной версии я&nbsp;спроектировала эти&nbsp;сценарии с&nbsp;нуля</p>
     <div class="stat-row stat-row--app">
       ${statisticsScreen('Было', 'app-before.png', 'phone')}
       ${statisticsWindow('Стало', `<div class="stat-window__phone">${statisticsImage('app-after-base.png')}${statisticsImage('app-after.png', 'Статистика в приложении после редизайна')}</div>`, 'phone')}
@@ -71,19 +71,19 @@ const statisticsCase = {
     <p>В&nbsp;немодерируемых тестах мобильной версии мы&nbsp;проверили, как авторы меняют период и&nbsp;переключаются между форматами</p>
     ${statisticsWindow('Тест первого клика', `<p class="stat-test-question">Вы&nbsp;хотите посмотреть, какие охваты были в&nbsp;начале октября.<br>Куда&nbsp;бы вы&nbsp;нажали, чтобы это&nbsp;сделать?</p><div class="stat-test-image">${statisticsImage('first-click-figma.png', 'Карта первых кликов')}</div>
       <ul class="stat-test-labels"><li>Необрезанный таб</li><li>Новички с&nbsp;НТ</li><li>Старый с&nbsp;ОТ</li></ul>`, 'first-click')}
-    <p class="stat-copy-break">Участники <mark>путали выбор периода с&nbsp;переключателем «По&nbsp;дням»</mark> над&nbsp;графиком. После теста я&nbsp;перенесла календарь в&nbsp;верхнюю часть экрана, чтобы календарь был виден до&nbsp;прокрутки</p>
+    <p class="stat-copy-break">Календарь был закреплён внизу экрана, но&nbsp;участники <mark>путали его с&nbsp;переключателем «По&nbsp;дням»</mark> над&nbsp;графиком. После теста я&nbsp;перенесла календарь под&nbsp;заголовок «Статистика», чтобы показать, что выбранный период относится ко&nbsp;всему разделу</p>
     <div class="stat-row stat-row--ux">
       ${statisticsScreen('До&nbsp;теста', 'ux-before.png', 'phone')}
       ${statisticsScreen('После теста', 'ux-after.png', 'phone')}
       ${statisticsImage('arrow-before.png')}
       ${statisticsImage('arrow-after.png')}
     </div>
-    <p class="stat-copy-break">Администраторы также пропускали вкладки за&nbsp;краем экрана. Я&nbsp;<mark>добавила автопрокрутку ряда при&nbsp;смене вкладки</mark>, чтобы была видна часть следующего раздела. Попробуй нажать «Клипы» или&nbsp;«Видео» в&nbsp;прототипе</p>
+    <p class="stat-copy-break">Администраторы также пропускали вкладки за&nbsp;краем экрана. Я&nbsp;<mark>добавила прокрутку ряда при&nbsp;выборе вкладки</mark>, чтобы была видна часть следующего раздела. Попробуй нажать «Клипы» или&nbsp;«Видео» в&nbsp;прототипе</p>
     ${statisticsWindow('Прототип', `<stat-prototype-device class="stat-prototype-device">
         <iframe src="statistics/?v=section-graphs-dec05" title="Интерактивный прототип статистики" loading="lazy"></iframe>
       </stat-prototype-device>
       <div class="stat-prototype-links">
-        ${statisticsImage('qr-lime.png', 'QR-код прототипа')}
+        ${statisticsImage('qr-lime-clear.png', 'QR-код прототипа')}
         <div>
           <a class="stat-prototype-open" href="${statisticsPrototype}" target="_blank" rel="noopener">Открыть прототип отдельно ↗</a>
           <span>Или отсканируйте QR-код, чтобы посмотреть с&nbsp;телефона</span>

@@ -358,7 +358,7 @@ window.openCaseModal = function (modal, body, id) {
   const lead = c.lead ? `<p class="cm__lead">${c.lead}</p>` : '';
   const placeholder = windows && id !== 'case-stat';
   const coverSource = placeholder ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
-  const cover = coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
+  const cover = figmaStatistics ? c.cover : coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
   const illustrationTitles = {
     'case-path': { 'Создание сообщества': 'Форма создания сообщества', 'Первые шаги автора': 'Первый шаг онбординга' },
     'case-car': { 'Что проверяли': 'Варианты карусели' },
