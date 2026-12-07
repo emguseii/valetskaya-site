@@ -53,18 +53,14 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
   element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
 });
 
-const mediaWallNdaBlocks = [
-  { kind: 'heading', text: 'Кадрирование превью' },
-  { kind: 'paragraph', text: 'Предложила кадрирование превью, чтобы автор мог выбрать фрагмент изображения для карточки и сразу увидеть его в сетке' },
-  { kind: 'image', text: 'Настройка кадрирования превью для карточки медиастены', url: 'assets/cases/mediawall/nda/crop.jpg?v=20261207-crop' },
-  { kind: 'heading', text: 'Три закреплённые публикации' },
-  { kind: 'paragraph', text: 'Чтобы автор мог выделить важные публикации в профиле, предусмотрела закрепление до трёх записей в верхнем ряду. Перед заменой уже закреплённой публикации интерфейс предупреждает об изменении' },
-  { kind: 'image', text: 'Три закреплённые публикации', url: 'assets/cases/mediawall/nda/pins.jpg?v=20261207-assets' },
-  { kind: 'heading', text: 'Сортировка' },
-  { kind: 'paragraph', text: 'Чтобы посетитель мог быстрее находить публикации, проработала сортировку по дате, лайкам и комментариям' },
-  { kind: 'image', text: 'Сортировка публикаций', url: 'assets/cases/mediawall/nda/sort.jpg?v=20261207-assets' },
-];
-const mediaWallScreen = (file, caption, alt, variant) => statisticsWindow(
+function caseMediaWindow(title, content, variant, buttons = true) {
+  return `<figure class="stat-window stat-window--${variant}">
+    <figcaption>${buttons ? `<img src="assets/cases/statistics/figma/window-buttons.svg" alt="" width="32" height="8">` : ''}${title}</figcaption>
+    <div class="stat-window__body">${content}</div>
+  </figure>`;
+}
+
+const mediaWallScreen = (file, caption, alt, variant) => caseMediaWindow(
   caption,
   `<img src="assets/cases/mediawall/figma-${file}.${file === 'actions' ? 'png' : 'jpg'}?v=20261207-assets" alt="${alt}" loading="lazy">`,
   variant,
@@ -92,7 +88,7 @@ window.CASES = {
       ['Быстрые действия в&nbsp;предпросмотре', `<p>Долгое нажатие открывает публикацию поверх сетки. В&nbsp;предпросмотре можно поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>
         <div class="stat-row mediawall-preview-row">
           ${mediaWallScreen('actions', 'Действия по Long tap', 'Меню быстрых действий по долгому нажатию публикации', 'mediawall-sheet')}
-          ${statisticsWindow('Демонстрация', `<img src="assets/cases/mediawall/preview-demo.jpg" alt="Пример профиля с открытым предпросмотром публикации" loading="lazy">`, 'mediawall-demo')}
+          ${caseMediaWindow('Демонстрация', `<img src="assets/cases/mediawall/preview-demo.jpg" alt="Пример профиля с открытым предпросмотром публикации" loading="lazy">`, 'mediawall-demo')}
         </div>
         <p>При&nbsp;возврате из&nbsp;ленты сетка сохраняет место просмотра — посетитель продолжает листать профиль без&nbsp;повторного поиска</p>`],
       ['Что получилось', caseCards([
@@ -101,20 +97,12 @@ window.CASES = {
       ])],
       ['План A/B‑теста', `<p>Планировали проверить гипотезу: медиастена помогает быстрее оценить автора и&nbsp;повышает конверсию в&nbsp;подписку. В&nbsp;тест включали профили, где среди нескольких последних записей преобладали публикации с&nbsp;медиа; контрольная группа видела прежнюю ленту, тестовая&nbsp;— медиастену</p>
         <p>Основные метрики&nbsp;— подписки и&nbsp;добавления в&nbsp;друзья; дополнительные&nbsp;— время в&nbsp;профиле и&nbsp;взаимодействия с&nbsp;публикациями. Если гипотеза подтвердится, медиастену планировали доработать&nbsp;— эти сценарии представлены ниже</p>`],
-      ['Доработки под&nbsp;NDA', `<div class="mediawall-nda" data-mediawall-nda>
+      ['', `<div class="mediawall-nda">
         <div class="mediawall-nda__gate">
           <div class="mediawall-nda__prompt">
             <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="56" height="56">
             <h4>Доработки под&nbsp;NDA</h4>
-            <p>Эти макеты планировали после эксперимента.<br>И&nbsp;напишите мне в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a> или&nbsp;введите пароль, чтобы увидеть детали</p>
-            <form class="mediawall-nda__form">
-              <div class="mediawall-nda__field">
-                <input type="password" name="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" title="Четыре цифры" aria-label="Пароль к закрытой части кейса" aria-describedby="mediawall-nda-status" placeholder="Ввести пароль" required>
-                <button class="mediawall-nda__visibility" type="button" aria-label="Показать пароль" aria-pressed="false"><img src="assets/cases/mediawall/nda-eye.svg" alt="" width="16" height="16"></button>
-              </div>
-              <button class="mediawall-nda__submit" type="submit" hidden>Открыть</button>
-              <p class="mediawall-nda__status" id="mediawall-nda-status" aria-live="polite"></p>
-            </form>
+            <p>Эти макеты планировали после эксперимента.<br>Напишите мне в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы обсудить детали</p>
           </div>
         </div>
       </div>`],
@@ -370,80 +358,6 @@ const caseOrder = [
   ['case-car', 'Карусель «Авторы для&nbsp;вас»', 'Карусель «Авторы для&nbsp;вас» в&nbsp;ленте'],
 ];
 
-function enableMediawallAccess(section, signal, addPhotos) {
-  const panel = section.querySelector('[data-mediawall-nda]');
-  const heading = section.querySelector('h3');
-  heading.hidden = true;
-  const form = panel.querySelector('form');
-  const input = form.elements.password;
-  const status = form.querySelector('[aria-live]');
-  const submit = form.querySelector('[type="submit"]');
-  const reveal = form.querySelector('[aria-pressed]');
-
-  function showContent(blocks, moveFocus) {
-    if (signal.aborted || !panel.isConnected) return;
-    const content = document.createDocumentFragment();
-    const images = [];
-
-    for (const block of blocks) {
-      if (block.kind === 'image') {
-        const template = document.createElement('template');
-        template.innerHTML = statisticsWindow('', '', 'mediawall-sheet');
-        const figure = template.content.firstElementChild;
-        figure.querySelector('figcaption').append(block.text);
-        const image = document.createElement('img');
-        image.src = block.url;
-        image.alt = block.text;
-        image.loading = 'lazy';
-        figure.querySelector('.stat-window__body').append(image);
-        images.push(image);
-        content.append(figure);
-        continue;
-      }
-
-      const element = document.createElement(
-        block.kind === 'heading' ? 'h4' : block.kind === 'subheading' ? 'h5' : 'p',
-      );
-      element.textContent = block.text;
-      content.append(element);
-    }
-
-    panel.classList.add('mediawall-nda--open');
-    panel.replaceChildren(content);
-    heading.hidden = true;
-    addPhotos?.(images);
-    if (moveFocus) {
-      const firstHeading = panel.querySelector('h4');
-      if (firstHeading) {
-        firstHeading.tabIndex = -1;
-        firstHeading.focus();
-      }
-    }
-  }
-
-  reveal.addEventListener('click', () => {
-    const visible = input.type === 'password';
-    input.type = visible ? 'text' : 'password';
-    reveal.setAttribute('aria-pressed', String(visible));
-    reveal.setAttribute('aria-label', visible ? 'Скрыть пароль' : 'Показать пароль');
-  });
-  input.addEventListener('input', () => {
-    submit.hidden = !input.value;
-    status.textContent = '';
-    input.removeAttribute('aria-invalid');
-  });
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (input.value === '0803') {
-      showContent(mediaWallNdaBlocks, true);
-      return;
-    }
-    status.textContent = 'Пароль не подходит';
-    input.setAttribute('aria-invalid', 'true');
-    input.focus();
-    input.select();
-  });
-}
 
 
 window.openCaseModal = function (modal, body, id) {
@@ -477,7 +391,7 @@ window.openCaseModal = function (modal, body, id) {
     return `<a href="#${key}">${content}</a>`;
   };
   const sky = id === 'case-stat' && theme === 'sky';
-  const mediaWallLayout = id === 'case-mediawall' && theme === 'window' && typeof statisticsWindow === 'function';
+  const mediaWallLayout = id === 'case-mediawall' && theme === 'window';
   const statisticsLayout = figmaStatistics || mediaWallLayout;
   const windows = theme === 'window' && !statisticsLayout;
   const creamStudy = windows || (id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy'].includes(theme));
@@ -512,7 +426,7 @@ window.openCaseModal = function (modal, body, id) {
   const placeholder = windows && id !== 'case-stat';
   const coverSource = placeholder ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
   const cover = figmaStatistics ? c.cover :
-    mediaWallLayout ? statisticsWindow('', `<img src="${c.img}" alt="Профиль ВКонтакте и сетка публикаций">`, 'mediawall-cover') :
+    mediaWallLayout ? caseMediaWindow('', `<img src="${c.img}" alt="Профиль ВКонтакте и сетка публикаций">`, 'mediawall-cover') :
     coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
   const illustrationTitles = {
     'case-path': { 'Создание сообщества': 'Форма создания сообщества', 'Первые шаги автора': 'Первый шаг онбординга' },
@@ -537,7 +451,7 @@ window.openCaseModal = function (modal, body, id) {
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper ? cover + lead : lead + cover}</section>
-    ${secs.map((s, i) => `<section class="cm__sec${s[0] === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
+    ${secs.map((s, i) => `<section class="cm__sec${s[0] === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}">${s[0] ? `<h3 class="cm__h3">${s[0]}</h3>` : ''}${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     <nav class="cm__next${textOnlyNavigation ? ' cm__next--text' : ''}" aria-label="Другие кейсы">
       ${caseLink(figmaStatistics ? caseOrder.at(-1) : previous, 'Предыдущий кейс', 'previous')}
       ${caseLink(figmaStatistics ? caseOrder[1] : next, 'Следующий кейс', 'forward')}
@@ -546,7 +460,7 @@ window.openCaseModal = function (modal, body, id) {
     for (const figure of body.querySelectorAll('.cm__sec .cm__case-illustration')) {
       const caption = figure.querySelector('figcaption');
       const screen = figure.querySelector('img');
-      if (caption && screen) figure.outerHTML = statisticsWindow(caption.innerHTML, screen.outerHTML, 'phone');
+      if (caption && screen) figure.outerHTML = caseMediaWindow(caption.innerHTML, screen.outerHTML, 'phone');
     }
   }
   if (id === 'case-stat' && (paper || theme === 'light')) {
@@ -587,8 +501,6 @@ window.openCaseModal = function (modal, body, id) {
   if (photos.length || (windows && body.querySelector('.cm__gallery, .cm__compare'))) {
     enableScreenZoom(body, photos);
   }
-  const ndaPanel = body.querySelector('[data-mediawall-nda]');
-  if (ndaPanel) enableMediawallAccess(ndaPanel.closest('.cm__sec'), modal.caseLayout?.signal ?? new AbortController().signal);
   modal.hidden = false;
   body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');
