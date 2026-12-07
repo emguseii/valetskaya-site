@@ -211,8 +211,6 @@ h2 { margin: 0; letter-spacing: -.015em; font-weight: 550; font-size: 17px; line
   overflow-wrap: anywhere;
 }
 .detail-lead p { margin: 3px 0 0; }
-.detail-entry { animation: detail-in 230ms cubic-bezier(.2,.8,.2,1) both; }
-@keyframes detail-in { from { transform: translateX(24px); opacity: .65; } }
 .audience-block { padding: 8px 0 12px; }
 .community-interests h2 { max-width: 28ch; margin-bottom: 8px; }
 .interest-rows { list-style: none; padding: 0; margin: 0; }
