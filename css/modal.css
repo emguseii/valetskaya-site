@@ -557,7 +557,7 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
   width: 20px;
   height: 20px;
   background: currentColor;
-  mask: url("../assets/case-icon-close.svg") center / contain no-repeat;
+  mask: url("../assets/case-icon-close.svg?v=rounded-dec07") center / contain no-repeat;
 }
 .case-modal__shell > .case-modal__x { top: 28px; right: 28px; }
 #modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__x {

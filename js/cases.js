@@ -85,7 +85,7 @@ window.CASES = {
         </div>`],
       ['Карточки публикаций', `<p>Собрала карточки для&nbsp;разных форматов и&nbsp;состояний: доступных, скрытых, закреплённых и&nbsp;ошибочных</p>
         ${mediaWallScreen('formats-final', 'Карточки и&nbsp;состояния публикаций', 'Карточки постов для&nbsp;близких друзей, закреплённых публикаций, контента 18+, блокировки, загрузки, ошибки и&nbsp;удалённого контента', 'mediawall-sheet')}`],
-      ['Быстрые действия в&nbsp;предпросмотре', `<p>Долгое нажатие открывает публикацию поверх сетки. В&nbsp;предпросмотре можно поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>
+      ['Быстрые действия в&nbsp;предпросмотре', `<p>Долгое нажатие открывает публикацию поверх сетки. Я&nbsp;предложила вынести в&nbsp;предпросмотр взаимодействия с&nbsp;контентом: поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>
         <div class="stat-row mediawall-preview-row mediawall-preview-row--matched">
           ${mediaWallScreen('actions-final', 'Действия по&nbsp;Long tap', 'Меню быстрых действий по&nbsp;долгому нажатию публикации', 'mediawall-sheet')}
           ${caseMediaWindow('Демонстрация', `<video controls playsinline preload="none" poster="assets/cases/mediawall/preview-demo.jpg" aria-label="Демонстрация медиастены в приложении">
@@ -104,7 +104,7 @@ window.CASES = {
           <div class="mediawall-nda__prompt">
             <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="56" height="56">
             <h4>Доработки под&nbsp;NDA</h4>
-            <p>Материалы о&nbsp;запланированных доработках медиастены закрыты по&nbsp;NDA. Напишите мне&nbsp;в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы&nbsp;обсудить детали</p>
+            <p>Материалы о&nbsp;запланированных доработках медиастены под&nbsp;NDA. Напишите мне&nbsp;в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы&nbsp;обсудить детали</p>
           </div>
         </div>
       </div>`],
@@ -428,7 +428,7 @@ window.openCaseModal = function (modal, body, id) {
   const placeholder = windows && id !== 'case-stat';
   const coverSource = placeholder ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
   const cover = figmaStatistics ? c.cover :
-    mediaWallLayout ? caseMediaWindow('', `<img src="${c.img}" alt="Профиль ВКонтакте и сетка публикаций">`, 'mediawall-cover') :
+    mediaWallLayout ? caseMediaWindow('', `<img src="${c.img}" width="2800" height="1636" alt="Профиль ВКонтакте и сетка публикаций">`, 'mediawall-cover') :
     coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
   const illustrationTitles = {
     'case-path': { 'Создание сообщества': 'Форма создания сообщества', 'Первые шаги автора': 'Первый шаг онбординга' },

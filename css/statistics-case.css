@@ -427,6 +427,7 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 .mediawall-preview-row .stat-window--mediawall-sheet { margin-top: 0; }
+.cm__sec .mediawall-preview-row--matched + p { margin-top: var(--stat-media); }
 /* Both media share a height. The columns follow the two source proportions. */
 .mediawall-preview-row--matched {
   --preview-image-ratio: calc(2400 / 2377);
@@ -493,8 +494,11 @@
   background: var(--stat-panel);
   text-align: center;
 }
-.mediawall-nda__prompt { width: min(100%, 640px); }
-.mediawall-nda__lock { display: block; margin: 0 auto var(--s-20); }
+.mediawall-nda__prompt {
+  --nda-content-gap: var(--s-16, 16px);
+  width: min(100%, 640px);
+}
+.mediawall-nda__lock { display: block; margin: 0 auto var(--nda-content-gap); }
 .mediawall-nda__prompt h4 {
   max-width: 520px;
   margin: 0;
@@ -504,7 +508,7 @@
 }
 .mediawall-nda .mediawall-nda__prompt p {
   max-inline-size: min(100%, 62ch, 600px);
-  margin: 10px auto 0;
+  margin: var(--s-4, 4px) auto 0;
   font: var(--type-stat-body, 400 17px/24px var(--text));
   text-wrap: pretty;
 }
