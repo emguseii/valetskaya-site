@@ -138,7 +138,7 @@
   const mediawallPreview = new URLSearchParams(location.search).get('web-cases') !== 'base';
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
   const notifications = slot => big(slot, '#case-notifications', '3x2', 'carousel.webp', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', casePeriods['case-notifications'] + ' · WEB, iOS и&nbsp;Android');
-  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover.png', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Мобильное приложение');
+  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-figma-dec07.png', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Мобильное приложение');
   const small = (img, meta, h) => `<div class="nc__sm"><span class="nc__scv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"><b class="nc__g">${meta}</b></span><b class="nc__sh">${h}</b></div>`;
   cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
     ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', '<em>Статистика ВКонтакте</em><br>для веба и приложения', casePeriods['case-stat'] + ' · WEB · Mobile')}
@@ -149,7 +149,7 @@
     <div class="nc__small">
       ${small('subs', 'SPA · ' + caseYear('case-subs') + ' · в процессе', 'UX/UI<br>Улучшения<br>раздела<br>подписчиков')}
       ${small('ad', 'DS · ' + caseYear('case-ad'), 'маркетинговый<br>компонент<br>для быстрого<br>запуска кампаний')}
-      <a class="nc__sm" href="#case-mediawall"><span class="nc__scv"><img src="assets/cases/mediawall/cover.png" alt="" loading="lazy"><b class="nc__g">${caseYear('case-mediawall')}</b></span><b class="nc__sh">Медиастена<br>профиля</b></a>
+      <a class="nc__sm" href="#case-mediawall"><span class="nc__scv"><img src="assets/cases/mediawall/cover-figma-dec07.png" alt="" loading="lazy"><b class="nc__g">${caseYear('case-mediawall')}</b></span><b class="nc__sh">Медиастена<br>профиля</b></a>
     </div></div>`);
 })();
 
@@ -179,7 +179,7 @@
   const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
   const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
     (nc.classList.contains('nc--mediawall') ? '' :
-    '<a class="nc2s nc2s--mw" href="#case-mediawall"><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '</b><b class="nc2s__t">Медиастена<br>профиля</b></span><span class="nc2s__cv"><img src="assets/cases/mediawall/cover.png" alt="" loading="lazy"></span></a>') +
+    '<a class="nc2s nc2s--mw" href="#case-mediawall"><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '</b><b class="nc2s__t">Медиастена<br>профиля</b></span><span class="nc2s__cv"><img src="assets/cases/mediawall/cover-figma-dec07.png" alt="" loading="lazy"></span></a>') +
     '<a class="nc2s nc2s--car" href="#case-car"><span class="nc2s__cv"><img src="assets/cases/carousel-v4.webp" alt="" loading="lazy"></span><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-car').replace(/^(..)/, '$1<br>') + '<br>AB</b><b class="nc2s__t">Карусель<br>«Авторы для вас»<br>в&nbsp;ленте</b></span></a>' +
     sm('ad', 'ad-v4', caseYear('case-ad').replace(/^(..)/, '$1<br>') + '<br><br><br>DS', 'компо-<br>нент<br>для<br>марке-<br>тинга', true) +
     sm('subs', 'subs-v4', caseYear('case-subs').replace(/^(..)/, '$1<br>') + '<br><br><br>WIP', 'дизайн<br>лифтинг<br>раздела<br>подпис-<br>чиков'));

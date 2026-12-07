@@ -21,8 +21,6 @@
   top:var(--close-inset);
   right:var(--close-inset);
   z-index:5;
-  background:#fff;
-  color:#102d85;
 }
 .case-modal__x:focus:not(:focus-visible){outline:none}
 .cm__progress{position:absolute;inset:0 0 auto;height:6px;z-index:6;pointer-events:none}
@@ -302,7 +300,7 @@
 }
 #modal#modal.case-modal--grouped { --control-ink: #263044; --control-fill: #24365b12; }
 #modal#modal[data-cream-study="navy"] { --control-ink: white; --control-fill: #ffffff0f; }
-#modal#modal.case-modal--grouped :is(.case-modal__x,.cm__gallery-controls button,.cm-zoom > button) {
+#modal#modal.case-modal--grouped .cm__gallery-controls button {
   background: var(--control-fill);
   color: var(--control-ink);
   font: 700 28px/1 var(--text);
@@ -318,26 +316,15 @@
   transform: rotate(90deg);
 }
 #modal#modal.case-modal--grouped .cm__gallery-controls [data-gallery-step="-1"] span { transform: rotate(-90deg); }
-#modal#modal.case-modal--grouped :is(.case-modal__x,.cm-zoom > button,.cm__gallery-controls button) {
+#modal#modal.case-modal--grouped .cm__gallery-controls button {
   display: grid;
   place-items: center;
   padding: 0;
   font-size: 0;
 }
-#modal#modal.case-modal--grouped .cm-zoom > button,
 #modal#modal.case-modal--grouped .cm__gallery-controls button { position: relative; }
-#modal#modal.case-modal--grouped :is(.case-modal__x,.cm-zoom > button)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 14.39px;
-  height: 14.23px;
-  background: currentColor;
-  mask: url("../assets/case-icon-close.svg") center / contain no-repeat;
-}
 @media (hover: hover) {
-  #modal#modal.case-modal--grouped :is(.case-modal__x,.cm__gallery-controls button,.cm-zoom > button):hover::after {
+  #modal#modal.case-modal--grouped .cm__gallery-controls button:hover::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -350,8 +337,8 @@
     background-image: url("../assets/case-hover-arrow.png");
   }
 }
-#modal#modal.case-modal--grouped :is(.case-modal__x,.cm__gallery-controls button,.cm-zoom > button):active { background-color: color-mix(in srgb,var(--control-ink) 20%,transparent); }
-#modal#modal.case-modal--grouped :is(.case-modal__x,.cm__gallery-controls button,.cm-zoom > button,.cm__zoom-dot):focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+#modal#modal.case-modal--grouped .cm__gallery-controls button:active { background-color: color-mix(in srgb,var(--control-ink) 20%,transparent); }
+#modal#modal.case-modal--grouped :is(.cm__gallery-controls button,.cm__zoom-dot):focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
 
 .cm__next {
   display: grid;
@@ -533,7 +520,6 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
 }
 [data-case-photo-zoom] .cm-zoom::backdrop { background: #101c47bb; }
 [data-case-photo-zoom] .cm-zoom__caption { align-self: center; margin: 0; }
-[data-case-photo-zoom] .cm-zoom > button { width: 40px; height: 40px; }
 [data-case-photo-zoom] .cm-zoom__viewport { grid-column: 1 / -1; overflow: auto; container-type: size; }
 [data-case-photo-zoom] .cm-zoom__image { display: grid; place-items: center; min-height: 100%; width: max(100%, calc(100% * var(--zoom, 1))); }
 [data-case-photo-zoom] .cm-zoom__image img { display: block; width: 100%; height: calc(100cqh * var(--zoom, 1)); object-fit: contain; }
@@ -548,3 +534,46 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
 [data-case-photo-zoom] .cm-zoom__toolbar button:disabled { opacity: .4; }
 [data-case-photo-zoom] .cm-zoom__toolbar button[hidden] { display: none; }
 [data-case-photo-zoom] img[data-zoom-preview]:focus-visible { outline: 3px solid #101c47; outline-offset: -3px; }
+
+/* One close control for case dialogs and their image viewers. */
+.case-modal__shell > .case-modal__x,
+.cm-zoom > button {
+  --close-fill: #163b90;
+  --close-hover: #19469f;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #f4f6ff;
+  background: var(--close-fill);
+  font-size: 0;
+}
+.case-modal__shell > .case-modal__x::before,
+.cm-zoom > button::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("../assets/case-icon-close.svg") center / contain no-repeat;
+}
+.case-modal__shell > .case-modal__x { top: 28px; right: 28px; }
+#modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__x {
+  --close-fill: rgb(255 255 255 / 6%);
+  --close-hover: #ffffff24;
+}
+@media (hover: hover) {
+  .case-modal__shell > .case-modal__x:hover,
+  .cm-zoom > button:hover { background: var(--close-hover); }
+}
+:is(.case-modal__x, .cm-zoom > button):focus-visible {
+  outline: 3px solid var(--lime, #e4ff3a);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .case-modal__shell > .case-modal__x,
+  .cm-zoom > button { width: 44px; height: 44px; }
+  .case-modal__shell > .case-modal__x { top: 12px; right: 12px; }
+}

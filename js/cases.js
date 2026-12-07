@@ -62,7 +62,7 @@ function caseMediaWindow(title, content, variant, buttons = true) {
 
 const mediaWallScreen = (file, caption, alt, variant) => caseMediaWindow(
   caption,
-  `<img src="assets/cases/mediawall/figma-${file}.${file === 'actions' ? 'png' : 'jpg'}?v=20261207-assets" alt="${alt}" loading="lazy">`,
+  `<img src="assets/cases/mediawall/figma-${file}.${file.endsWith('-final') ? 'png' : 'jpg'}?v=20261207-assets" alt="${alt}" loading="lazy">`,
   variant,
 );
 
@@ -70,7 +70,7 @@ window.CASES = {
   'case-mediawall': {
     h: 'Медиастена в&nbsp;профиле',
     meta: ['Mobile'],
-    img: 'assets/cases/mediawall/cover.png',
+    img: 'assets/cases/mediawall/case-cover-final.png',
     sections: [
       ['Коротко', caseCards([
         ['Проблема', 'Ленту нужно листать запись за&nbsp;записью, чтобы оценить автора до&nbsp;подписки'],
@@ -80,15 +80,17 @@ window.CASES = {
       ['Контекст', `<p>Перед подпиской посетителю важно понять, чем делится автор. В&nbsp;хронологической ленте записи идут одна за&nbsp;другой, и&nbsp;темы с&nbsp;форматами приходится оценивать по&nbsp;отдельности</p>
         <p>Медиастена показывает публикации рядом: так посетитель может выбрать, что&nbsp;открыть, и&nbsp;быстрее сориентироваться в&nbsp;содержании профиля</p>
         <div class="stat-row mediawall-screens">
-          ${mediaWallScreen('before', 'Было', 'Профиль с&nbsp;хронологической лентой публикаций', 'phone')}
+          ${mediaWallScreen('before-final', 'Было', 'Профиль с&nbsp;хронологической лентой публикаций', 'phone')}
           ${mediaWallScreen('after', 'Стало', 'Тот&nbsp;же профиль с&nbsp;сеткой публикаций', 'phone')}
         </div>`],
       ['Карточки публикаций', `<p>Собрала карточки для&nbsp;разных форматов и&nbsp;состояний: доступных, скрытых, закреплённых и&nbsp;ошибочных</p>
-        ${mediaWallScreen('formats', 'Карточки и&nbsp;состояния публикаций', 'Карточки постов для&nbsp;близких друзей, закреплённых публикаций, контента 18+, блокировки, загрузки, ошибки и&nbsp;удалённого контента', 'mediawall-sheet')}`],
+        ${mediaWallScreen('formats-final', 'Карточки и&nbsp;состояния публикаций', 'Карточки постов для&nbsp;близких друзей, закреплённых публикаций, контента 18+, блокировки, загрузки, ошибки и&nbsp;удалённого контента', 'mediawall-sheet')}`],
       ['Быстрые действия в&nbsp;предпросмотре', `<p>Долгое нажатие открывает публикацию поверх сетки. В&nbsp;предпросмотре можно поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>
-        <div class="stat-row mediawall-preview-row">
-          ${mediaWallScreen('actions', 'Действия по Long tap', 'Меню быстрых действий по долгому нажатию публикации', 'mediawall-sheet')}
-          ${caseMediaWindow('Демонстрация', `<img src="assets/cases/mediawall/preview-demo.jpg" alt="Пример профиля с открытым предпросмотром публикации" loading="lazy">`, 'mediawall-demo')}
+        <div class="stat-row mediawall-preview-row mediawall-preview-row--matched">
+          ${mediaWallScreen('actions-final', 'Действия по&nbsp;Long tap', 'Меню быстрых действий по&nbsp;долгому нажатию публикации', 'mediawall-sheet')}
+          ${caseMediaWindow('Демонстрация', `<video controls playsinline preload="none" poster="assets/cases/mediawall/preview-demo.jpg" aria-label="Демонстрация медиастены в приложении">
+            <source src="assets/cases/mediawall/preview-demo-web.mp4" type="video/mp4">
+          </video>`, 'mediawall-video')}
         </div>
         <p>При&nbsp;возврате из&nbsp;ленты сетка сохраняет место просмотра — посетитель продолжает листать профиль без&nbsp;повторного поиска</p>`],
       ['Что получилось', caseCards([
@@ -102,7 +104,7 @@ window.CASES = {
           <div class="mediawall-nda__prompt">
             <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="56" height="56">
             <h4>Доработки под&nbsp;NDA</h4>
-            <p>Эти макеты планировали после эксперимента.<br>Напишите мне в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы обсудить детали</p>
+            <p>Материалы о&nbsp;запланированных доработках медиастены закрыты по&nbsp;NDA. Напишите мне&nbsp;в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы&nbsp;обсудить детали</p>
           </div>
         </div>
       </div>`],

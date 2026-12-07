@@ -20,16 +20,8 @@
   background: linear-gradient(175deg, #163b90, #19469f) local;
   color: #f4f6ff;
 }
-#modal.case-modal--figma-statistics .case-modal__x {
-  top: 28px;
-  right: 28px;
-  width: 48px;
-  height: 48px;
-  border-radius: 24px;
-  color: #f4f6ff;
-  background: rgb(255 255 255 / 6%);
-}
-#modal.case-modal--figma-statistics .case-modal__x:hover { background-color: #ffffff24; }
+
+
 .case-modal--figma-statistics .case-modal__body {
   width: min(800px, 100%);
   --cm-section-gap: var(--stat-section);
@@ -353,7 +345,7 @@
     --stat-copy-break: var(--s-24);
   }
   #modal.case-modal--figma-statistics .case-modal__in { padding: 70px 16px 48px; }
-  #modal.case-modal--figma-statistics .case-modal__x { top: 12px; right: 12px; width: 44px; height: 44px; }
+
   .case-modal--figma-statistics .case-modal__body .cm__h3 { font-size: 22px; line-height: 28px; }
   .case-modal--figma-statistics .cm__sec p { font-size: 16px; line-height: 22px; }
   .case-modal--figma-statistics .case-modal__body .cm__dl,
@@ -394,14 +386,13 @@
   place-items: center;
   font-size: 0;
 }
-.case-modal--figma-statistics :is(.case-modal__x, .cm__next-arrow)::before {
+.case-modal--figma-statistics .cm__next-arrow::before {
   content: "";
   width: 20px;
   height: 20px;
   background: currentColor;
   mask: url("../assets/cases/statistics/figma/control-arrow.svg") center / contain no-repeat;
 }
-.case-modal--figma-statistics .case-modal__x::before { mask-image: url("../assets/cases/statistics/figma/control-close.svg"); }
 .case-modal--figma-statistics .cm__next-previous .cm__next-arrow::before { rotate: -90deg; }
 .case-modal--figma-statistics .cm__next-forward .cm__next-arrow::before { rotate: 90deg; }
 
@@ -421,31 +412,57 @@
 }
 .stat-window--mediawall-sheet { margin-top: var(--stat-media); }
 .stat-window--mediawall-sheet .stat-window__body,
-.stat-window--mediawall-demo .stat-window__body,
+.stat-window--mediawall-video .stat-window__body,
 .stat-window--mediawall-cover .stat-window__body {
   background: var(--stat-panel);
 }
 .stat-window--mediawall-sheet .stat-window__body,
-.stat-window--mediawall-demo .stat-window__body {
+.stat-window--mediawall-video .stat-window__body {
   padding: clamp(20px, 4vw, 36px);
 }
-.stat-window--mediawall-demo .stat-window__body {
+.stat-window--mediawall-video .stat-window__body {
   padding: clamp(8px, 2.5vw, 20px);
 }
 .mediawall-preview-row {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 .mediawall-preview-row .stat-window--mediawall-sheet { margin-top: 0; }
-.stat-window--mediawall-demo .stat-window__body > img {
+/* Both media share a height. The columns follow the two source proportions. */
+.mediawall-preview-row--matched {
+  --preview-image-ratio: calc(2400 / 2377);
+  --preview-video-ratio: calc(239 / 520);
+  --preview-inset: 20px;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  grid-template-columns:
+    minmax(0, calc((100% - var(--stat-gap) - 4 * var(--preview-inset)) *
+      var(--preview-image-ratio) / (var(--preview-image-ratio) + var(--preview-video-ratio)) + 2 * var(--preview-inset)))
+    minmax(0, 1fr);
+}
+.mediawall-preview-row--matched .stat-window__body {
+  --preview-height: min(520px, calc((100cqi - var(--stat-gap) - 4 * var(--preview-inset)) /
+    (var(--preview-image-ratio) + var(--preview-video-ratio))));
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2vw, 20px) var(--preview-inset);
+}
+.mediawall-preview-row--matched .stat-window__body > :is(img, video) {
   display: block;
-  width: min(100%, 239px);
-  height: auto;
-  margin-inline: auto;
+  width: auto;
+  max-width: 100%;
+  height: var(--preview-height);
+  object-fit: contain;
+}
+.stat-window--mediawall-video video {
+  aspect-ratio: 239 / 520;
   border-radius: min(24px, 4vw);
 }
 
 @media (max-width: 700px) {
   .mediawall-preview-row { grid-template-columns: minmax(0, 1fr); }
+  .mediawall-preview-row--matched .stat-window__body {
+    --preview-height: min(520px, calc((100cqi - 2 * var(--preview-inset)) / var(--preview-image-ratio)));
+  }
 }
 #modal.case-modal--mediawall .cm__sec[data-i="1"] .cm__dl > div:nth-child(3) dd {
   letter-spacing: -.025em;
@@ -460,6 +477,11 @@
   #modal.case-modal--mediawall .cm__next.cm__next--text a { justify-content: flex-start; }
   #modal.case-modal--mediawall .cm__next--text .cm__next-forward { order: 0; }
 }
+
+#modal.case-modal--mediawall .cm__sec:has(> .mediawall-nda) {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+.cm__sec > .mediawall-nda > .mediawall-nda__gate { margin-top: 0; }
 
 .mediawall-nda__gate {
   display: grid;
@@ -481,7 +503,7 @@
   font: var(--type-stat-section, 400 26px/30px var(--display));
 }
 .mediawall-nda .mediawall-nda__prompt p {
-  max-width: 560px;
+  max-inline-size: min(100%, 62ch, 600px);
   margin: 10px auto 0;
   font: var(--type-stat-body, 400 17px/24px var(--text));
   text-wrap: pretty;
