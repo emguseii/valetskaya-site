@@ -427,7 +427,6 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 .mediawall-preview-row .stat-window--mediawall-sheet { margin-top: 0; }
-.cm__sec .mediawall-preview-row--matched + p { margin-top: var(--stat-media); }
 /* Both media share a height. The columns follow the two source proportions. */
 .mediawall-preview-row--matched {
   --preview-image-ratio: calc(2400 / 2377);

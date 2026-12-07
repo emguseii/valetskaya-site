@@ -577,3 +577,11 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
   .cm-zoom > button { width: 44px; height: 44px; }
   .case-modal__shell > .case-modal__x { top: 12px; right: 12px; }
 }
+
+/* Result labels and descriptions share the same first-line metrics. */
+#modal .case-modal__body .cm__sec--results .cm__dl > div {
+  align-items: baseline;
+}
+#modal .case-modal__body .cm__sec.cm__sec--results .cm__dl > div > :is(dt, dd) {
+  font: var(--type-stat-card-copy, 400 16px/24px var(--text));
+}
