@@ -53,7 +53,22 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
   element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
 });
 
-const mediaWallScreen = (file, caption, alt) => `<figure class="cm__case-illustration"><img src="assets/cases/mediawall/${file}.png" alt="${alt}" loading="lazy"><figcaption>${caption}</figcaption></figure>`;
+const mediaWallNdaBlocks = [
+  { kind: 'heading', text: 'Кадрирование превью' },
+  { kind: 'paragraph', text: 'Предложила кадрирование превью, чтобы автор мог выбрать фрагмент изображения для карточки и сразу увидеть его в сетке' },
+  { kind: 'image', text: 'Настройка кадрирования превью для карточки медиастены', url: 'assets/cases/mediawall/nda/crop.jpg?v=20261207-crop' },
+  { kind: 'heading', text: 'Три закреплённые публикации' },
+  { kind: 'paragraph', text: 'Чтобы автор мог выделить важные публикации в профиле, предусмотрела закрепление до трёх записей в верхнем ряду. Перед заменой уже закреплённой публикации интерфейс предупреждает об изменении' },
+  { kind: 'image', text: 'Три закреплённые публикации', url: 'assets/cases/mediawall/nda/pins.jpg?v=20261207-assets' },
+  { kind: 'heading', text: 'Сортировка' },
+  { kind: 'paragraph', text: 'Чтобы посетитель мог быстрее находить публикации, проработала сортировку по дате, лайкам и комментариям' },
+  { kind: 'image', text: 'Сортировка публикаций', url: 'assets/cases/mediawall/nda/sort.jpg?v=20261207-assets' },
+];
+const mediaWallScreen = (file, caption, alt, variant) => statisticsWindow(
+  caption,
+  `<img src="assets/cases/mediawall/figma-${file}.${file === 'actions' ? 'png' : 'jpg'}?v=20261207-assets" alt="${alt}" loading="lazy">`,
+  variant,
+);
 
 window.CASES = {
   'case-mediawall': {
@@ -62,26 +77,47 @@ window.CASES = {
     img: 'assets/cases/mediawall/cover.png',
     sections: [
       ['Коротко', caseCards([
-        ['Задача', 'Помочь посетителю быстро понять, что&nbsp;публикует автор, и&nbsp;выбрать запись'],
-        ['Моя роль', 'Доработала сетку для&nbsp;нового профиля и&nbsp;предложила быстрые действия в&nbsp;предпросмотре'],
-        ['Результат', 'Медиастена вошла в&nbsp;обновление приложения ВКонтакте от&nbsp;1&nbsp;декабря&nbsp;2026&nbsp;года'],
-      ]) + '<div class="stat-row stat-row--summary mediawall-screens">' +
-        mediaWallScreen('feed', 'Лента публикаций', 'Одна публикация занимает почти весь экран') +
-        mediaWallScreen('grid', 'Сетка публикаций', 'Несколько рядов публикаций одновременно видны на&nbsp;экране') +
-        '</div>'],
-      ['От&nbsp;ленты к&nbsp;сетке', '<p>В&nbsp;хронологической ленте посетитель видел записи по&nbsp;одной. В&nbsp;сетке рядом видны публикации разных форматов, поэтому проще выбрать, с&nbsp;какой начать</p><p>Первую версию сетки и&nbsp;переход к&nbsp;публикации спроектировал Никита&nbsp;Павленко. Я&nbsp;подхватила проект во&nbsp;время редизайна приложения и&nbsp;проработала обратный переход. После&nbsp;просмотра ленты сетка возвращает посетителя к&nbsp;записи, на&nbsp;которой он&nbsp;остановился</p>'],
-      ['Состояния карточек', '<p>Я&nbsp;проработала отображение текстовых записей и&nbsp;ссылок, а&nbsp;также скрытого и&nbsp;недоступного контента. Текстовая карточка показывает начало записи, а&nbsp;специальные значки объясняют, почему содержимое соседних карточек скрыто</p>' +
-        '<div class="mediawall-screen">' +
-        mediaWallScreen('types', 'Текст, ссылка и&nbsp;недоступный контент в&nbsp;сетке', 'Текстовая плитка, плитка со&nbsp;ссылкой и&nbsp;две карточки со&nbsp;значками скрытого и&nbsp;недоступного контента') +
-        '</div>'],
-      ['Быстрые действия в&nbsp;предпросмотре', '<p>Я&nbsp;предложила показывать предпросмотр по&nbsp;долгому нажатию на&nbsp;карточку. Из&nbsp;него можно поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>' +
-        '<div class="mediawall-screen">' +
-        mediaWallScreen('quick', 'Быстрые действия поверх&nbsp;сетки', 'Выбранная карточка и&nbsp;меню с&nbsp;действиями «Нравится» и&nbsp;«Комментировать»') +
-        '</div>'],
-      ['Что получилось', caseCards([
-        ['Релиз', 'Сетка появилась в&nbsp;личных профилях. На&nbsp;старте пользователи могли включить обновлённый интерфейс в&nbsp;настройках'],
-        ['Анонс', '<a href="https://vk.company.ru/ru/press/releases/12539/" target="_blank" rel="noopener">Анонс обновления ВКонтакте</a>'],
+        ['Проблема', 'Ленту нужно листать запись за&nbsp;записью, чтобы оценить автора до&nbsp;подписки'],
+        ['Мой вклад', 'Спроектировала сетку, карточки и&nbsp;сценарии взаимодействия для&nbsp;обновлённого профиля'],
+        ['Результат', 'Медиастена вышла в&nbsp;обновлении приложения 1&nbsp;декабря&nbsp;2026&nbsp;года'],
       ])],
+      ['Контекст', `<p>Перед подпиской посетителю важно понять, чем делится автор. В&nbsp;хронологической ленте записи идут одна за&nbsp;другой, и&nbsp;темы с&nbsp;форматами приходится оценивать по&nbsp;отдельности</p>
+        <p>Медиастена показывает публикации рядом: так посетитель может выбрать, что&nbsp;открыть, и&nbsp;быстрее сориентироваться в&nbsp;содержании профиля</p>
+        <div class="stat-row mediawall-screens">
+          ${mediaWallScreen('before', 'Было', 'Профиль с&nbsp;хронологической лентой публикаций', 'phone')}
+          ${mediaWallScreen('after', 'Стало', 'Тот&nbsp;же профиль с&nbsp;сеткой публикаций', 'phone')}
+        </div>`],
+      ['Карточки публикаций', `<p>Собрала карточки для&nbsp;разных форматов и&nbsp;состояний: доступных, скрытых, закреплённых и&nbsp;ошибочных</p>
+        ${mediaWallScreen('formats', 'Карточки и&nbsp;состояния публикаций', 'Карточки постов для&nbsp;близких друзей, закреплённых публикаций, контента 18+, блокировки, загрузки, ошибки и&nbsp;удалённого контента', 'mediawall-sheet')}`],
+      ['Быстрые действия в&nbsp;предпросмотре', `<p>Долгое нажатие открывает публикацию поверх сетки. В&nbsp;предпросмотре можно поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>
+        <div class="stat-row mediawall-preview-row">
+          ${mediaWallScreen('actions', 'Действия по Long tap', 'Меню быстрых действий по долгому нажатию публикации', 'mediawall-sheet')}
+          ${statisticsWindow('Демонстрация', `<img src="assets/cases/mediawall/preview-demo.jpg" alt="Пример профиля с открытым предпросмотром публикации" loading="lazy">`, 'mediawall-demo')}
+        </div>
+        <p>При&nbsp;возврате из&nbsp;ленты сетка сохраняет место просмотра — посетитель продолжает листать профиль без&nbsp;повторного поиска</p>`],
+      ['Что получилось', caseCards([
+        ['Запуск', 'Медиастена вошла в&nbsp;обновление приложения 1&nbsp;декабря&nbsp;2026&nbsp;года'],
+        ['Анонс', '<a href="https://vk.company.ru/ru/press/releases/12539/" target="_blank" rel="noopener">Анонс обновления&nbsp;↗</a>'],
+      ])],
+      ['План A/B‑теста', `<p>Планировали проверить гипотезу: медиастена помогает быстрее оценить автора и&nbsp;повышает конверсию в&nbsp;подписку. В&nbsp;тест включали профили, где среди нескольких последних записей преобладали публикации с&nbsp;медиа; контрольная группа видела прежнюю ленту, тестовая&nbsp;— медиастену</p>
+        <p>Основные метрики&nbsp;— подписки и&nbsp;добавления в&nbsp;друзья; дополнительные&nbsp;— время в&nbsp;профиле и&nbsp;взаимодействия с&nbsp;публикациями. Если гипотеза подтвердится, медиастену планировали доработать&nbsp;— эти сценарии представлены ниже</p>`],
+      ['Доработки под&nbsp;NDA', `<div class="mediawall-nda" data-mediawall-nda>
+        <div class="mediawall-nda__gate">
+          <div class="mediawall-nda__prompt">
+            <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="56" height="56">
+            <h4>Доработки под&nbsp;NDA</h4>
+            <p>Эти макеты планировали после эксперимента.<br>И&nbsp;напишите мне в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a> или&nbsp;введите пароль, чтобы увидеть детали</p>
+            <form class="mediawall-nda__form">
+              <div class="mediawall-nda__field">
+                <input type="password" name="password" inputmode="numeric" autocomplete="current-password" maxlength="4" pattern="[0-9]{4}" title="Четыре цифры" aria-label="Пароль к закрытой части кейса" aria-describedby="mediawall-nda-status" placeholder="Ввести пароль" required>
+                <button class="mediawall-nda__visibility" type="button" aria-label="Показать пароль" aria-pressed="false"><img src="assets/cases/mediawall/nda-eye.svg" alt="" width="16" height="16"></button>
+              </div>
+              <button class="mediawall-nda__submit" type="submit" hidden>Открыть</button>
+              <p class="mediawall-nda__status" id="mediawall-nda-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>`],
     ],
   },
   'case-stat': {
@@ -334,6 +370,82 @@ const caseOrder = [
   ['case-car', 'Карусель «Авторы для&nbsp;вас»', 'Карусель «Авторы для&nbsp;вас» в&nbsp;ленте'],
 ];
 
+function enableMediawallAccess(section, signal, addPhotos) {
+  const panel = section.querySelector('[data-mediawall-nda]');
+  const heading = section.querySelector('h3');
+  heading.hidden = true;
+  const form = panel.querySelector('form');
+  const input = form.elements.password;
+  const status = form.querySelector('[aria-live]');
+  const submit = form.querySelector('[type="submit"]');
+  const reveal = form.querySelector('[aria-pressed]');
+
+  function showContent(blocks, moveFocus) {
+    if (signal.aborted || !panel.isConnected) return;
+    const content = document.createDocumentFragment();
+    const images = [];
+
+    for (const block of blocks) {
+      if (block.kind === 'image') {
+        const template = document.createElement('template');
+        template.innerHTML = statisticsWindow('', '', 'mediawall-sheet');
+        const figure = template.content.firstElementChild;
+        figure.querySelector('figcaption').append(block.text);
+        const image = document.createElement('img');
+        image.src = block.url;
+        image.alt = block.text;
+        image.loading = 'lazy';
+        figure.querySelector('.stat-window__body').append(image);
+        images.push(image);
+        content.append(figure);
+        continue;
+      }
+
+      const element = document.createElement(
+        block.kind === 'heading' ? 'h4' : block.kind === 'subheading' ? 'h5' : 'p',
+      );
+      element.textContent = block.text;
+      content.append(element);
+    }
+
+    panel.classList.add('mediawall-nda--open');
+    panel.replaceChildren(content);
+    heading.hidden = true;
+    addPhotos?.(images);
+    if (moveFocus) {
+      const firstHeading = panel.querySelector('h4');
+      if (firstHeading) {
+        firstHeading.tabIndex = -1;
+        firstHeading.focus();
+      }
+    }
+  }
+
+  reveal.addEventListener('click', () => {
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    reveal.setAttribute('aria-pressed', String(visible));
+    reveal.setAttribute('aria-label', visible ? 'Скрыть пароль' : 'Показать пароль');
+  });
+  input.addEventListener('input', () => {
+    submit.hidden = !input.value;
+    status.textContent = '';
+    input.removeAttribute('aria-invalid');
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (input.value === '0803') {
+      showContent(mediaWallNdaBlocks, true);
+      return;
+    }
+    status.textContent = 'Пароль не подходит';
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+    input.select();
+  });
+}
+
+
 window.openCaseModal = function (modal, body, id) {
   const theme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
   const figmaStatistics = id === 'case-stat' && theme === 'window' && typeof statisticsCase !== 'undefined';
@@ -469,12 +581,14 @@ window.openCaseModal = function (modal, body, id) {
   }
   modal.caseLayout?.abort();
   modal.caseLayout = new AbortController();
-  const photos = document.documentElement.hasAttribute('data-case-photo-zoom')
+  const photos = mediaWallLayout || document.documentElement.hasAttribute('data-case-photo-zoom')
     ? body.querySelectorAll('.cm__sec .stat-window:not(.stat-window--prototype) .stat-window__body img[alt]:not([alt=""])')
     : [];
   if (photos.length || (windows && body.querySelector('.cm__gallery, .cm__compare'))) {
     enableScreenZoom(body, photos);
   }
+  const ndaPanel = body.querySelector('[data-mediawall-nda]');
+  if (ndaPanel) enableMediawallAccess(ndaPanel.closest('.cm__sec'), modal.caseLayout?.signal ?? new AbortController().signal);
   modal.hidden = false;
   body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');
