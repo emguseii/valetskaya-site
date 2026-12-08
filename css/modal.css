@@ -14,7 +14,25 @@
   --close-inset:48px;
   animation:rise .45s var(--ease);
 }
+@supports (corner-shape: superellipse(4)) {
+  .case-modal__shell { corner-shape: superellipse(4); }
+}
 .case-modal__in{scrollbar-width:none;outline:none}
+#modal .case-modal__shell > .case-modal__in.case-modal__in--case {
+  overscroll-behavior-y: none;
+}
+/* Keep the standard case backdrop and gradient independent of the scrolling surface. */
+#modal.case-modal:is(.case-modal--figma-statistics, .case-modal--editorial, [data-cream-study="navy"]) {
+  background: #e9ebe3;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#modal.case-modal[data-cream-study="navy"] .case-modal__shell {
+  background: #102d85 linear-gradient(145.593deg, #102d85 6.1733%, #1b56bb 93.827%);
+}
+#modal.case-modal[data-cream-study="navy"] .case-modal__shell > .case-modal__in--case {
+  background: transparent;
+}
 .case-modal__in::-webkit-scrollbar{display:none}
 .case-modal__shell .case-modal__x{
   position:absolute;
@@ -26,7 +44,7 @@
 .cm__progress{position:absolute;inset:0 0 auto;height:6px;z-index:6;pointer-events:none}
 @media (max-width:700px){
   .case-modal{--modal-gap:12px;padding-inline:0}
-  .case-modal__shell{border-radius:26px;--close-inset:18px;animation:up .4s var(--ease)}
+  .case-modal__shell{border-radius:32px;--close-inset:18px;animation:up .4s var(--ease)}
 }
 @media (prefers-reduced-motion:reduce){
   .case-modal__shell{animation:none}
@@ -78,6 +96,7 @@
 .case-modal__body{
   width:min(760px,100%);
   margin-inline:auto;
+  --case-copy-measure:64ch;
   --cm-section-gap:var(--s-80);
   --cm-card-gap:var(--s-16);
   --cm-card-pad:var(--s-24);
@@ -88,7 +107,7 @@
 .case-modal__body .cm__h{padding:0;color:#fff}
 .case-modal__body .cm__h em,.cm--statistics .cm__h{color:#e6ff39}
 .case-modal__body .cm__meta .chip{color:#fff;background:transparent}
-.case-modal__body .cm__sec p{max-width:none}
+.case-modal__body .cm__sec p{max-width:var(--case-copy-measure)}
 .case-modal__body .cm__img{
   display:block;
   width:100%;
@@ -105,6 +124,8 @@
   border-radius:0;
 }
 #modal.case-modal--windows .cm__meta + .cm__img{margin-top:var(--s-32)}
+.case-modal__body .cm__meta{margin-bottom:0}
+.case-modal__body .cm__meta + :is(.cm__img,.stat-window--cover,.stat-window--case-cover,.stat-window--mediawall-cover){margin-top:var(--stat-media, var(--s-32))}
 .case-modal__body .cm__nav{right:max(calc((100vw - 1440px) / 2 + 40px),24px)}
 .case-modal__body .cm__nav a::before{background:#ffffff80}
 .case-modal__body .cm__nav a.on::before{background:#fff}
@@ -306,16 +327,6 @@
   font: 700 28px/1 var(--text);
   border-radius: 50%;
 }
-#modal#modal.case-modal--grouped .cm__gallery-controls button span {
-  display: block;
-  width: 12.51px;
-  height: 13.05px;
-  font-size: 0;
-  background: currentColor;
-  mask: url("../assets/case-icon-arrow.svg") center / contain no-repeat;
-  transform: rotate(90deg);
-}
-#modal#modal.case-modal--grouped .cm__gallery-controls [data-gallery-step="-1"] span { transform: rotate(-90deg); }
 #modal#modal.case-modal--grouped .cm__gallery-controls button {
   display: grid;
   place-items: center;
@@ -324,21 +335,12 @@
 }
 #modal#modal.case-modal--grouped .cm__gallery-controls button { position: relative; }
 @media (hover: hover) {
-  #modal#modal.case-modal--grouped .cm__gallery-controls button:hover::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: url("../assets/case-hover-close.png") center / 100% 100%;
-    mask-image: radial-gradient(circle closest-side, transparent 60%, black 79%, black 96%, transparent 100%);
-    pointer-events: none;
-  }
-  #modal#modal.case-modal--grouped .cm__gallery-controls button:hover::after {
-    background-image: url("../assets/case-hover-arrow.png");
+  #modal#modal.case-modal--grouped .cm__gallery-controls button:hover {
+    background-color: color-mix(in srgb, var(--control-fill), var(--control-ink) 12%);
   }
 }
 #modal#modal.case-modal--grouped .cm__gallery-controls button:active { background-color: color-mix(in srgb,var(--control-ink) 20%,transparent); }
-#modal#modal.case-modal--grouped :is(.cm__gallery-controls button,.cm__zoom-dot):focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+#modal#modal.case-modal--grouped .cm__gallery-controls button:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
 
 .cm__next {
   display: grid;
@@ -493,8 +495,7 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
 
 html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal#modal.case-modal--windows :is(
   figcaption, .cm__gallery-caption, .cm__frame-title, .cm__compare-label, .cm__gallery-label
-),
-html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.case-modal--windows .cm-zoom__caption {
+) {
   font: 400 13px/18px var(--mono);
   color: var(--white);
   letter-spacing: 0;
@@ -506,38 +507,37 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
   border-radius: 0 !important;
 }
 
-[data-case-photo-zoom] .cm-zoom[open] {
+/* Shared navigation glyphs. The button labels stay available to assistive technology. */
+:is(.cm__next-arrow, .case-modal__x, [data-gallery-step], .foot__up) {
+  font-size: 0;
+}
+:is(.case-modal__x, [data-gallery-step], .foot__up) {
   display: grid;
-  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
-  gap: 12px;
-  width: min(1120px, 94vw);
-  height: 92dvh;
-  padding: 16px;
-  border: 0;
-  border-radius: var(--cm-radius, 12px);
-  background: #eeebdf;
-  color: #101c47;
+  place-items: center;
 }
-[data-case-photo-zoom] .cm-zoom::backdrop { background: #101c47bb; }
-[data-case-photo-zoom] .cm-zoom__caption { align-self: center; margin: 0; }
-[data-case-photo-zoom] .cm-zoom__viewport { grid-column: 1 / -1; overflow: auto; container-type: size; }
-[data-case-photo-zoom] .cm-zoom__image { display: grid; place-items: center; min-height: 100%; width: max(100%, calc(100% * var(--zoom, 1))); }
-[data-case-photo-zoom] .cm-zoom__image img { display: block; width: 100%; height: calc(100cqh * var(--zoom, 1)); object-fit: contain; }
-[data-case-photo-zoom] .cm-zoom__toolbar {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+:is([data-gallery-step] span, .foot__up svg) { display: none; }
+:where(.cm__next-arrow, .case-modal__x, [data-gallery-step], .foot__up)::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("../assets/case-icon-arrow.svg?v=unified-dec05") center / contain no-repeat;
 }
-[data-case-photo-zoom] .cm-zoom__toolbar button { min-width: 36px; min-height: 36px; border-radius: 50%; background: #24365b12; }
-[data-case-photo-zoom] .cm-zoom__toolbar button:disabled { opacity: .4; }
-[data-case-photo-zoom] .cm-zoom__toolbar button[hidden] { display: none; }
-[data-case-photo-zoom] img[data-zoom-preview]:focus-visible { outline: 3px solid #101c47; outline-offset: -3px; }
+.case-modal__x::before {
+  mask-image: url("../assets/case-icon-close.svg?v=rounded-dec07");
+}
+:is(.cm__next-forward .cm__next-arrow, [data-gallery-step="1"])::before { rotate: 90deg; }
+:is(.cm__next-previous .cm__next-arrow, [data-gallery-step="-1"])::before { rotate: -90deg; }
+.cm__next--text .cm__next-arrow { font-size: 0; }
+@media (hover: hover) {
+  html[data-v="2"] .foot__up:hover { background: #ffffff2e; box-shadow: none; }
+}
 
-/* One close control for case dialogs and their image viewers. */
-.case-modal__shell > .case-modal__x,
-.cm-zoom > button {
+.foot__up, html[data-v="2"] .foot__up { font-size: 0; }
+
+/* One shared close control for case dialogs. */
+.case-modal__shell > .case-modal__x {
   --close-fill: #163b90;
   --close-hover: #19469f;
   display: grid;
@@ -549,15 +549,6 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
   border-radius: 50%;
   color: #f4f6ff;
   background: var(--close-fill);
-  font-size: 0;
-}
-.case-modal__shell > .case-modal__x::before,
-.cm-zoom > button::before {
-  content: "";
-  width: 20px;
-  height: 20px;
-  background: currentColor;
-  mask: url("../assets/case-icon-close.svg?v=rounded-dec07") center / contain no-repeat;
 }
 .case-modal__shell > .case-modal__x { top: 28px; right: 28px; }
 #modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__x {
@@ -565,18 +556,17 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal.cas
   --close-hover: #ffffff24;
 }
 @media (hover: hover) {
-  .case-modal__shell > .case-modal__x:hover,
-  .cm-zoom > button:hover { background: var(--close-hover); }
+  .case-modal__shell > .case-modal__x:hover { background: var(--close-hover); }
 }
-:is(.case-modal__x, .cm-zoom > button):focus-visible {
+.case-modal__x:focus-visible {
   outline: 3px solid var(--lime, #e4ff3a);
   outline-offset: 2px;
 }
 @media (max-width: 700px) {
-  .case-modal__shell > .case-modal__x,
-  .cm-zoom > button { width: 44px; height: 44px; }
+  .case-modal__shell > .case-modal__x { width: 44px; height: 44px; }
   .case-modal__shell > .case-modal__x { top: 12px; right: 12px; }
 }
+
 
 /* Result labels and descriptions share the same first-line metrics. */
 #modal .case-modal__body .cm__sec--results .cm__dl > div {

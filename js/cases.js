@@ -7,9 +7,9 @@ const statGallery = (label, slides) => `<div class="cm__gallery" aria-label="${l
     ${slides.map(([file, caption]) => statFigure(file, caption, caption)).join('')}
   </div>
   <div class="cm__gallery-controls">
-    <button type="button" data-gallery-step="-1" aria-label="Предыдущий экран">←</button>
+    <button type="button" data-gallery-step="-1" aria-label="Предыдущий экран"></button>
     <span class="cm__gallery-caption" aria-live="polite"></span>
-    <button type="button" data-gallery-step="1" aria-label="Следующий экран">→</button>
+    <button type="button" data-gallery-step="1" aria-label="Следующий экран"></button>
   </div>
 </div>`;
 
@@ -36,15 +36,22 @@ const statPeriodComparison = `<div class="cm__compare">
 </div>`;
 
 const caseCards = entries => `<dl class="cm__dl">${entries.map(([label, text]) => `<dt>${label}</dt><dd>${text}</dd>`).join('')}</dl>`;
+function caseMediaWindow(title, content, variant, buttons = true) {
+  return `<figure class="stat-window stat-window--${variant}">
+    <figcaption>${buttons ? `<img src="assets/cases/statistics/figma/window-buttons.svg" alt="" width="32" height="8">` : ''}${title}</figcaption>
+    <div class="stat-window__body">${content}</div>
+  </figure>`;
+}
+
 const caseIllustration = title => `<figure class="cm__case-illustration"><img src="assets/case-placeholder.svg" alt="" loading="lazy"><figcaption>${title}</figcaption></figure>`;
 
 const casePeriods = Object.freeze({
-  'case-stat': 'июль–декабрь 2024',
-  'case-path': 'апрель–июль 2025',
-  'case-car': 'февраль 2025',
-  'case-notifications': 'ноябрь–декабрь 2025',
-  'case-subs': 'сентябрь–октябрь 2025',
-  'case-ad': 'апрель 2026',
+  'case-stat': 'Июль–Декабрь 2024',
+  'case-path': 'Апрель–Июль 2025',
+  'case-car': 'Февраль 2025',
+  'case-notifications': 'Ноябрь–Декабрь 2025',
+  'case-subs': 'Сентябрь–Октябрь 2025',
+  'case-ad': 'Апрель 2026',
   'case-mediawall': 'Август–Сентябрь 2026',
 });
 const caseYear = id => casePeriods[id].slice(-4);
@@ -53,18 +60,20 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
   element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
 });
 
-function caseMediaWindow(title, content, variant, buttons = true) {
-  return `<figure class="stat-window stat-window--${variant}">
-    <figcaption>${buttons ? `<img src="assets/cases/statistics/figma/window-buttons.svg" alt="" width="32" height="8">` : ''}${title}</figcaption>
-    <div class="stat-window__body">${content}</div>
-  </figure>`;
-}
-
 const mediaWallScreen = (file, caption, alt, variant) => caseMediaWindow(
   caption,
-  `<img src="assets/cases/mediawall/figma-${file}.${file.endsWith('-final') ? 'png' : 'jpg'}?v=20261207-assets" alt="${alt}" loading="lazy">`,
+  `<img src="assets/cases/mediawall/figma-${file}.png?v=20261207-assets" alt="${alt}" loading="lazy">`,
   variant,
 );
+
+function onboardingScreens(screens) {
+  const windows = screens.map(([file, caption]) => caseMediaWindow(
+    caption,
+    `<img src="assets/cases/onboarding/${file}.png" alt="${caption}" loading="lazy">`,
+    'phone',
+  ));
+  return `<div class="stat-row onboarding-screens">${windows.join('')}</div>`;
+}
 
 window.CASES = {
   'case-mediawall': {
@@ -90,7 +99,7 @@ window.CASES = {
         <div class="stat-row mediawall-preview-row mediawall-preview-row--matched">
           ${mediaWallScreen('actions-final', 'Действия по&nbsp;Long tap', 'Меню быстрых действий по&nbsp;долгому нажатию публикации', 'mediawall-sheet')}
           ${caseMediaWindow('Демонстрация', `<video controls playsinline preload="none" poster="assets/cases/mediawall/preview-demo.jpg" aria-label="Демонстрация медиастены в приложении">
-            <source src="assets/cases/mediawall/preview-demo-web.mp4" type="video/mp4">
+            <source src="assets/cases/mediawall/preview-demo-final.mp4" type="video/mp4">
           </video>`, 'mediawall-video')}
         </div>`],
       ['Что получилось', caseCards([
@@ -98,7 +107,7 @@ window.CASES = {
         ['Пресс-релиз', '<a href="https://vk.company.ru/ru/press/releases/12539/" target="_blank" rel="noopener">Анонс обновления&nbsp;↗</a>'],
       ])],
       ['План A/B‑теста', `<p>Планировали проверить гипотезу: медиастена помогает быстрее оценить автора и&nbsp;повышает конверсию в&nbsp;подписку. В&nbsp;тест включали профили, где среди нескольких последних записей преобладали публикации с&nbsp;медиа; контрольная группа видела прежнюю ленту, тестовая&nbsp;— медиастену</p>
-        <p>Основные метрики&nbsp;— подписки и&nbsp;добавления в&nbsp;друзья; дополнительные&nbsp;— время в&nbsp;профиле и&nbsp;взаимодействия с&nbsp;публикациями. Если гипотеза подтвердится, медиастену планировали доработать</p>`],
+        <p>Основные метрики&nbsp;— подписки и&nbsp;добавления в&nbsp;друзья; дополнительные&nbsp;— время в&nbsp;профиле и&nbsp;взаимодействия с&nbsp;публикациями. Если гипотеза подтвердится, медиастену планировали доработать&nbsp;— эти сценарии представлены ниже</p>`],
       ['Доработки под&nbsp;NDA', `<div class="mediawall-nda">
         <div class="mediawall-nda__gate">
           <div class="mediawall-nda__prompt">
@@ -112,7 +121,7 @@ window.CASES = {
   },
   'case-stat': {
     h: 'Статистика ВКонтакте',
-    meta: ['Веб', 'Мобильное приложение', 'Продуктовый дизайн'],
+    meta: ['WEB', 'Mobile'],
     lead: 'Спроектировала единый раздел статистики сообществ для&nbsp;веба и&nbsp;приложения',
     img: 'assets/cases/statistics/blue-cover.webp',
     next: { id: 'case-path', title: 'Путь нового автора' },
@@ -140,25 +149,58 @@ window.CASES = {
     sections: [
       ['Коротко', caseCards([
         ['Задача', 'Подготовить сообщество для&nbsp;попадания в&nbsp;рекомендации'],
-        ['Мой вклад', 'Упростила создание сообщества и&nbsp;спроектировала два сценария онбординга для&nbsp;iOS, Android и&nbsp;WEB'],
+        ['Мой вклад', 'Сократила создание сообщества до&nbsp;одного экрана и&nbsp;спроектировала два сценария онбординга для&nbsp;iOS, Android и&nbsp;WEB'],
         ['Результат', 'В&nbsp;21‑дневном A/B‑тесте пошаговых подсказок полностью оформленных сообществ стало примерно на&nbsp;16&nbsp;% больше на&nbsp;Android'],
       ])],
-      ['Точка входа в&nbsp;создание сообщества', '<p>Задачей было повысить конверсию в&nbsp;создание сообщества и&nbsp;сделать кнопку «+» понятнее. В&nbsp;исследовании больше половины участников не&nbsp;понимали, что&nbsp;«+» создаёт сообщество. Некоторые нажимали на&nbsp;него, чтобы&nbsp;понять, что&nbsp;произойдёт</p><p>Я&nbsp;провела немодерируемое исследование трёх вариантов кнопки. Подпись «Создать&nbsp;сообщество» оказалась самой заметной и&nbsp;понятной. Но&nbsp;мы&nbsp;остановились на&nbsp;кнопке «Создать»: разница в&nbsp;результатах была небольшой, а&nbsp;вариант с&nbsp;подписью «Создать&nbsp;сообщество» обходился дороже в&nbsp;разработке</p><p>Для&nbsp;iOS и&nbsp;Android мы&nbsp;учли логику и&nbsp;контекст: если&nbsp;раздел «Сообщества» есть в&nbsp;таб-баре, показываем «+». Если&nbsp;раздела нет, показываем текстовую кнопку «Создать». Мы&nbsp;исходили из&nbsp;того, что&nbsp;те,&nbsp;кто&nbsp;часто заходит в&nbsp;«Сообщества», понимают значение «+»</p>' + caseIllustration('Исследование вариантов входа в&nbsp;создание сообщества')],
-      ['Создание сообщества', '<p>Чтобы&nbsp;создать сообщество, автор сначала выбирал его&nbsp;цель, затем на&nbsp;отдельных шагах указывал название и&nbsp;приватность и&nbsp;искал тематику в&nbsp;длинном списке. Я&nbsp;перенесла название и&nbsp;выбор тематики в&nbsp;одну форму создания сообщества и&nbsp;добавила поиск по&nbsp;темам.</p><p>Вместо&nbsp;отдельного экрана выбора цели я&nbsp;добавила в&nbsp;форму переключатель «Бизнес‑инструменты». Он&nbsp;включал преднастройки для&nbsp;бизнес‑сообществ</p>'],
-      ['Оформление сообщества', '<p>Я&nbsp;проверяла, смогут&nbsp;ли подсказки в&nbsp;самом сообществе заменить дополнительные экраны оформления. Для&nbsp;этого добавила контекстный онбординг и&nbsp;дополнительно обновила страницу загрузки обложки.</p><p>В&nbsp;тесте без&nbsp;экранов оформления авторы реже заполняли описание и&nbsp;контакты и&nbsp;приглашали друзей. Подсказки не&nbsp;компенсировали это снижение, поэтому&nbsp;мы&nbsp;сохранили экраны оформления и&nbsp;добавили к&nbsp;ним подсказки.</p>' + caseIllustration('Подсказки в&nbsp;сообществе и&nbsp;экраны оформления')],
-      ['Первые шаги автора', '<p>Аналитика показывала, что&nbsp;отток был особенно высоким в&nbsp;первые 120&nbsp;дней ведения сообщества. Отсутствие роста подписчиков сильнее демотивировало авторов, чем&nbsp;отписки. При&nbsp;этом в&nbsp;рекомендации попадали только оформленные и&nbsp;активные сообщества: с&nbsp;аватаркой, обложкой, описанием и&nbsp;регулярными публикациями.</p><p>Я&nbsp;предложила показывать путь к&nbsp;этим условиям по&nbsp;шагам: оформить сообщество, опубликовать первые посты, набрать подписчиков, затем публиковать регулярно. Следующий шаг открывался после&nbsp;выполнения предыдущего, чтобы&nbsp;автор сосредоточился на&nbsp;задаче, важной на&nbsp;текущем этапе развития сообщества</p>'],
+      ['Точка входа в&nbsp;создание сообщества', `
+        <p>Задачей было точнее измерить конверсию в&nbsp;создание сообщества и&nbsp;сделать кнопку «+» понятнее. В&nbsp;исследовании больше половины участников не&nbsp;понимали, что «+» создаёт сообщество. Некоторые нажимали на&nbsp;него из&nbsp;любопытства, и&nbsp;такие нажатия искажали оценку конверсии</p>
+        <div class="stat-row mediawall-preview-row onboarding-test-panels" role="group" aria-label="Тест на понимание точки входа">
+          ${caseMediaWindow('Тест 10&nbsp;секунд', '<img src="assets/cases/onboarding/entry-ten-second-body.png" alt="Три варианта кнопки создания сообщества" loading="lazy">', 'research')}
+          ${caseMediaWindow('Представьте, что&nbsp;произойдёт…', '<img src="assets/cases/onboarding/entry-expectation-body.png" alt="Экран сообщества из задания на понимание кнопки" loading="lazy">', 'research')}
+        </div>
+        <p>Я&nbsp;провела немодерируемое исследование трёх вариантов кнопки. Подпись «Создать&nbsp;сообщество» оказалась самой заметной и&nbsp;понятной. Но&nbsp;мы&nbsp;остановились на&nbsp;кнопке «Создать»: разница в&nbsp;результатах была небольшой, а&nbsp;вариант с&nbsp;подписью «Создать&nbsp;сообщество» обходился дороже в&nbsp;разработке</p>
+        ${caseMediaWindow('На&nbsp;кнопку «Создать&nbsp;сообщество» пришлось 2&nbsp;% первых кликов', `
+          <div class="onboarding-first-click">
+            <div>
+              <p><strong>Вопрос</strong><br>Перед вами экран раздела «Сообщества». Представьте, что&nbsp;вы&nbsp;хотите открыть раздел ваших подписок на&nbsp;сообщества. Куда&nbsp;бы&nbsp;вы&nbsp;нажали?</p>
+              <p><strong>Выборка</strong><br>226&nbsp;респондентов</p>
+            </div>
+            <img src="assets/cases/onboarding/entry-first-click.png" alt="Распределение первых кликов на экране раздела «Сообщества»" width="329" height="460" loading="lazy">
+          </div>`, 'case-illustration')}
+        <p>Для&nbsp;iOS и&nbsp;Android мы&nbsp;учли расположение раздела «Сообщества». Если&nbsp;он&nbsp;есть в&nbsp;таб-баре, показываем «+». Если&nbsp;раздела нет, показываем текстовую кнопку «Создать». Мы&nbsp;исходили из&nbsp;того, что&nbsp;те, кто&nbsp;часто заходит в&nbsp;«Сообщества», понимают значение «+»</p>`
+        + onboardingScreens([
+          ['entry-tab', '«+» в&nbsp;разделе на&nbsp;нижней панели'],
+          ['entry-create', '«Создать», когда раздела нет на&nbsp;панели'],
+        ])],
+      ['Создание сообщества', '<p>Чтобы&nbsp;создать сообщество, автор сначала выбирал его&nbsp;цель, затем на&nbsp;отдельных шагах указывал название и&nbsp;приватность и&nbsp;искал тематику в&nbsp;длинном списке. Я&nbsp;перенесла название и&nbsp;выбор тематики в&nbsp;одну форму создания сообщества и&nbsp;добавила поиск по&nbsp;темам.</p><p>Вместо&nbsp;отдельного экрана выбора цели я&nbsp;добавила в&nbsp;форму переключатель «Бизнес‑инструменты». Он&nbsp;включал преднастройки для&nbsp;бизнес‑сообществ</p>' + onboardingScreens([
+        ['creation-form', 'Форма создания с&nbsp;бизнес-инструментами'],
+        ['topic-search', 'Поиск по&nbsp;тематикам'],
+      ])],
+      ['Оформление сообщества', '<p>Я&nbsp;проверяла, смогут&nbsp;ли подсказки в&nbsp;самом сообществе заменить дополнительные экраны оформления. Для&nbsp;этого добавила контекстный онбординг и&nbsp;дополнительно обновила страницу загрузки обложки</p>' + onboardingScreens([
+        ['context-hints', 'Подсказки на&nbsp;странице сообщества'],
+        ['cover-upload', 'Загрузка обложки'],
+      ]) + '<p>В&nbsp;тесте без&nbsp;экранов оформления авторы реже заполняли описание и&nbsp;контакты и&nbsp;приглашали друзей. Подсказки не&nbsp;компенсировали это снижение, поэтому&nbsp;мы&nbsp;сохранили экраны оформления и&nbsp;добавили к&nbsp;ним подсказки.</p>' + onboardingScreens([
+        ['setup-avatar', 'Установка аватара'],
+        ['setup-description', 'Добавление описания'],
+      ])],
+      ['Первые шаги автора', '<p>Аналитика показывала, что&nbsp;отток был особенно высоким в&nbsp;первые 120&nbsp;дней ведения сообщества. Отсутствие роста подписчиков сильнее демотивировало авторов, чем&nbsp;отписки. При&nbsp;этом в&nbsp;рекомендации попадали только оформленные и&nbsp;активные сообщества: с&nbsp;аватаркой, обложкой, описанием и&nbsp;регулярными публикациями.</p><p>Я&nbsp;предложила показывать путь к&nbsp;этим условиям по&nbsp;шагам: оформить сообщество, опубликовать первые посты, набрать подписчиков, затем публиковать регулярно. Следующий шаг открывался после&nbsp;выполнения предыдущего, чтобы&nbsp;автор сосредоточился на&nbsp;задаче, важной на&nbsp;текущем этапе развития сообщества</p>' + onboardingScreens([
+        ['step-setup', 'Оформить сообщество'],
+        ['step-posts', 'Опубликовать пять постов'],
+        ['step-followers', 'Набрать десять подписчиков'],
+        ['step-regular', 'Публиковать регулярно'],
+      ])],
       ['Что получилось', caseCards([
         ['Упростила создание', 'Заменила несколько обязательных экранов одной формой создания сообщества'],
         ['Увеличила число оформленных сообществ', 'На&nbsp;Android в&nbsp;21‑дневном A/B‑тесте пошагового онбординга их&nbsp;стало примерно на&nbsp;16&nbsp;% больше'],
         ['Авторы чаще публиковали', 'В&nbsp;21‑дневном A/B‑тесте доля авторов, опубликовавших не&nbsp;меньше пяти постов, выросла примерно на&nbsp;10&nbsp;% на&nbsp;iOS и&nbsp;Android'],
         ['Масштабирование', 'Онбординг адаптировали для&nbsp;бизнес‑сообществ'],
       ])],
-      ['Что сделала&nbsp;бы иначе', '<p>Я&nbsp;бы сначала проверила подсказки в&nbsp;самом сообществе, сохранив экраны оформления. Затем отдельно протестировала&nbsp;бы сценарий без&nbsp;этих экранов. Так было&nbsp;бы проще понять, как каждое изменение влияет на&nbsp;заполнение сообщества.</p><p>Также я&nbsp;бы проверила, сохраняется&nbsp;ли эффект от&nbsp;пошагового онбординга в&nbsp;долгосрочной перспективе</p>']
+      ['Что сделала&nbsp;бы иначе', '<p>Оценить результаты A/B‑теста было сложно: мы&nbsp;запустили несколько изменений одновременно. Я&nbsp;бы сначала проверила подсказки в&nbsp;самом сообществе, сохранив экраны оформления. Затем отдельно протестировала&nbsp;бы сценарий без&nbsp;этих экранов. Так было&nbsp;бы проще понять, как каждое изменение влияет на&nbsp;заполнение сообщества.</p><p>Также я&nbsp;бы проверила, сохраняется&nbsp;ли эффект от&nbsp;пошагового онбординга в&nbsp;долгосрочной перспективе</p>']
     ]
   },
   'case-car': {
     h: 'Как мы&nbsp;тестировали карусель <em>«Авторы для&nbsp;вас»</em>',
-    meta: ['iOS', 'Android'],
+    meta: ['Mobile'],
     lead: 'При&nbsp;обновлении ленты команда проверяла, как дизайн карусели влияет на&nbsp;подписки и&nbsp;переходы в&nbsp;сообщества. Результаты на&nbsp;iOS и&nbsp;Android различались.',
     img: 'assets/carousel-cover.webp',
     sections: [
@@ -177,17 +219,18 @@ window.CASES = {
   },
   'case-notifications': {
     "h": "Уведомления от&nbsp;сообществ ВКонтакте",
-    "meta": [
-      "Продуктовый дизайн",
-      "Веб, iOS и&nbsp;Android"
-    ],
-    "lead": "Я&nbsp;спроектировала подписку на&nbsp;уведомления по&nbsp;форматам контента. Для&nbsp;VK Спорт мы&nbsp;взяли это решение за&nbsp;основу, а&nbsp;я&nbsp;адаптировала интерфейс под&nbsp;выбор видов спорта",
+    "meta": ["WEB", "Mobile"],
+    "lead": "В&nbsp;VK Спорт болельщик мог подписаться на&nbsp;новые посты сообщества. Если он&nbsp;следил только за&nbsp;футболом, ему&nbsp;всё равно приходили уведомления и&nbsp;о&nbsp;других видах спорта",
     "sections": [
       ['Коротко', caseCards([
         ['Задача', 'Дать людям возможность получать уведомления по&nbsp;интересующим темам и&nbsp;форматам'],
-        ['Моя роль', 'Спроектировала подписку по&nbsp;форматам контента и&nbsp;адаптировала интерфейс для&nbsp;VK Спорт'],
+        ['Моя роль', 'Спроектировала выбор видов спорта для&nbsp;болельщиков и&nbsp;настройку уведомлений по&nbsp;форматам для&nbsp;читателей сообществ'],
         ['Результат', 'Защитила дизайн обоих сценариев. Решение для&nbsp;VK Спорт одобрили'],
       ])],
+      [
+        "VK Спорт&nbsp;— выбор видов спорта",
+        "<p>В&nbsp;декабре 2024&nbsp;года команда VK Спорт предложила подписку по&nbsp;видам спорта. В&nbsp;моём варианте болельщик мог выбрать футбол, добавить другие виды спорта или&nbsp;оставить уведомления обо&nbsp;всех постах</p><p>Я&nbsp;проработала три момента, когда можно предложить эту настройку: после&nbsp;подписки на&nbsp;сообщество, реакции на&nbsp;публикацию или&nbsp;повторного посещения</p>"
+      ],
       [
         "Что стало понятно на встрече эмпатии",
         "<p>Я&nbsp;участвовала во&nbsp;встрече эмпатии, фиксировала наблюдения и&nbsp;собрала выводы по&nbsp;четырём участникам. Некоторым было важно получать уведомления только о&nbsp;новых видео или&nbsp;клипах автора. Часть участников искала настройку в&nbsp;меню «Ещё», а&nbsp;после&nbsp;сохранения нескольким не&nbsp;хватало подтверждения, что уведомления включились</p>"
@@ -199,10 +242,6 @@ window.CASES = {
       [
         "Мобильный прототип",
         "<p>Уведомления о&nbsp;новом контенте можно включить со&nbsp;страницы сообщества ещё до&nbsp;подписки на&nbsp;него. После&nbsp;нажатия на&nbsp;колокольчик появляется подтверждение «Уведомления о&nbsp;новом контенте включены»</p>"
-      ],
-      [
-        "VK Спорт&nbsp;— выбор видов спорта",
-        "<p>Подписка на&nbsp;уведомления о&nbsp;постах охватывала все публикации сообщества. Если человек следил только за&nbsp;футболом, ему&nbsp;приходили уведомления и&nbsp;о&nbsp;других видах спорта. За&nbsp;основу мы&nbsp;взяли окно подписки по&nbsp;форматам контента. Я&nbsp;адаптировала его&nbsp;для&nbsp;выбора видов спорта и&nbsp;сохранила возможность получать уведомления обо&nbsp;всех публикациях</p><p>Я&nbsp;проработала три момента, когда можно предложить эту настройку: после&nbsp;подписки на&nbsp;сообщество, реакции на&nbsp;публикацию или&nbsp;повторного посещения</p>"
       ],
       ['Что получилось', caseCards([
         ['Подписка по&nbsp;форматам', 'Сценарии и&nbsp;макеты прошли продуктовую и&nbsp;дизайн-защиту. Задача на&nbsp;паузе до&nbsp;решения по&nbsp;продуктовой части'],
@@ -231,136 +270,12 @@ const paperPeriodComparison = `<div class="cm__compare cm__compare--period">
   </figure>`).join('')}
 </div>`;
 
-function enableScreenZoom(body, photos) {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'cm-zoom';
-  dialog.setAttribute('aria-label', 'Увеличенный экран');
-  dialog.innerHTML = `
-    <p class="cm-zoom__caption" aria-live="polite"></p>
-    <button type="button" aria-label="Закрыть изображение"></button>
-    <div class="cm-zoom__viewport" tabindex="0" aria-label="Область изображения"><div class="cm-zoom__image"></div></div>
-    <div class="cm-zoom__toolbar">
-      <button type="button" data-step="-1" aria-label="Предыдущий экран"></button>
-      <button type="button" data-scale="-1" aria-label="Отдалить">−</button>
-      <output aria-live="polite">100%</output>
-      <button type="button" data-scale="1" aria-label="Приблизить">+</button>
-      <button type="button" data-step="1" aria-label="Следующий экран"></button>
-    </div>`;
-  body.append(dialog);
-  dialog.querySelector('button').onclick = () => dialog.close();
-  const viewport = dialog.querySelector('.cm-zoom__viewport');
-  const frame = dialog.querySelector('.cm-zoom__image');
-  const centerImage = () => viewport.scrollTo({
-    left: (viewport.scrollWidth - viewport.clientWidth) / 2,
-    top: (viewport.scrollHeight - viewport.clientHeight) / 2,
-    behavior: 'instant',
-  });
-  const updateScale = () => {
-    frame.style.setProperty('--zoom', scale);
-    dialog.querySelector('output').textContent = `${scale * 100}%`;
-    dialog.querySelector('[data-scale="-1"]').disabled = scale <= .75;
-    dialog.querySelector('[data-scale="1"]').disabled = scale >= 3;
-  };
-  let figures, gallery, index, scale;
-  const showFigure = () => {
-    const figure = figures[index];
-    const source = figure.matches('img') ? figure : figure.querySelector('.cm__period-screen, img');
-    const content = source.cloneNode(true);
-    for (const attribute of ['data-zoom-preview', 'role', 'tabindex', 'aria-label']) content.removeAttribute(attribute);
-    if (content.matches('img')) content.loading = 'eager';
-    frame.classList.toggle('cm__period--before', source.parentElement.classList.contains('cm__period--before'));
-    frame.replaceChildren(content);
-    dialog.querySelector('.cm-zoom__caption').textContent = figure.querySelector('figcaption')?.textContent || source.alt;
-    centerImage();
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      frame.animate([{ opacity: .55 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
-    }
-  };
-  const open = () => {
-    scale = 1;
-    updateScale();
-    for (const control of dialog.querySelectorAll('[data-step]')) control.hidden = figures.length < 2;
-    showFigure();
-    dialog.showModal();
-    centerImage();
-  };
-  for (const image of photos) {
-    image.dataset.zoomPreview = '';
-    image.tabIndex = 0;
-    image.setAttribute('role', 'button');
-    image.setAttribute('aria-label', 'Увеличить изображение: ' + image.alt);
-    image.addEventListener('click', () => {
-      gallery = null;
-      figures = [image];
-      index = 0;
-      open();
-    });
-    image.addEventListener('keydown', event => {
-      if (!['Enter', ' '].includes(event.key)) return;
-      event.preventDefault();
-      image.click();
-    });
-  }
-  const step = direction => {
-    index = (index + direction + figures.length) % figures.length;
-    gallery?.querySelector(`[data-gallery-step="${direction}"]`)?.click();
-    showFigure();
-  };
-  for (const button of dialog.querySelectorAll('[data-step]')) {
-    button.onclick = () => step(Number(button.dataset.step));
-  }
-  for (const button of dialog.querySelectorAll('[data-scale]')) {
-    button.onclick = () => {
-      scale += Number(button.dataset.scale) * .25;
-      updateScale();
-      centerImage();
-    };
-  }
-  dialog.onkeydown = event => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopPropagation();
-      dialog.close();
-    }
-    if (figures.length > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key) && event.target !== viewport) {
-      event.preventDefault();
-      step(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  };
-  for (const title of body.querySelectorAll('.cm__frame-title, .cm__compare:not(.cm__compare--period) figcaption, .cm__compare-label')) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'cm__zoom-dot';
-    button.setAttribute('aria-label', 'Увеличить изображение: ' + title.textContent);
-    title.append(button);
-    button.onclick = () => {
-      gallery = title.closest('.cm__gallery');
-      const track = gallery?.querySelector('.cm__gallery-track');
-      figures = track ? [...track.children] : [...title.closest('.cm__compare').querySelectorAll('figure')];
-      index = track && track.scrollWidth > track.clientWidth + 1
-        ? figures.reduce((best, slide, i) => Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(figures[best].offsetLeft - track.scrollLeft) ? i : best, 0)
-        : figures.indexOf(gallery?.querySelector('[data-position="current"]') || title.closest('figure'));
-      open();
-    };
-    const preview = title.closest('.cm__gallery')?.querySelector('.cm__gallery-track') || title.closest('figure');
-    for (const image of preview.querySelectorAll('img:not(.cm__period-arrow)')) {
-      image.dataset.zoomPreview = '';
-    }
-    preview.addEventListener('click', event => {
-      if (event.target.closest('img:not(.cm__period-arrow)')) button.click();
-    });
-  }
-}
-
 const caseOrder = [
   ['case-stat', 'Статистика ВКонтакте'],
-  ['case-notifications', 'Уведомления от&nbsp;сообществ ВКонтакте', 'Уведомления от&nbsp;сообщества'],
-  ['case-path', 'Путь автора'],
   ['case-mediawall', 'Медиастена в&nbsp;профиле'],
-  ['case-car', 'Карусель «Авторы для&nbsp;вас»', 'Карусель «Авторы для&nbsp;вас» в&nbsp;ленте'],
+  ['case-path', 'Путь автора'],
+  ['case-notifications', 'Уведомления от&nbsp;сообществ ВКонтакте', 'Уведомления от&nbsp;сообщества'],
 ];
-
-
 
 window.openCaseModal = function (modal, body, id) {
   const theme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
@@ -370,10 +285,7 @@ window.openCaseModal = function (modal, body, id) {
   const listedCases = [...document.querySelectorAll('[data-case-sequence] > a[href^="#case-"]')]
     .map(link => caseOrder.find(([key]) => key === link.hash.slice(1)))
     .filter(Boolean);
-  const featureOrder = document.body.classList.contains('v7') && new URLSearchParams(location.search).get('web-cases') !== 'base'
-    ? ['case-stat', 'case-mediawall', 'case-path', 'case-notifications'].map(key => caseOrder.find(([caseId]) => caseId === key))
-    : caseOrder;
-  const navigationOrder = listedCases.some(([key]) => key === id) ? listedCases : featureOrder;
+  const navigationOrder = listedCases.some(([key]) => key === id) ? listedCases : caseOrder;
   const index = navigationOrder.findIndex(([key]) => key === id);
   const previous = navigationOrder[(index + navigationOrder.length - 1) % navigationOrder.length];
   const next = navigationOrder[(index + 1) % navigationOrder.length];
@@ -384,7 +296,7 @@ window.openCaseModal = function (modal, body, id) {
     const text = `<span>${label}</span>`;
     const name = `<strong>${textOnlyNavigation ? webTitle : title}</strong>`;
     if (textOnlyNavigation) {
-      const arrow = `<span class="cm__next-arrow" aria-hidden="true">${direction === 'previous' ? '←' : '→'}</span>`;
+      const arrow = `<span class="cm__next-arrow" aria-hidden="true"></span>`;
       return `<a class="cm__next-${direction}" href="#${key}"><div class="cm__next-copy">${text}${name}</div>${arrow}</a>`;
     }
     const image = CASES[key].img ?? 'assets/case-placeholder.svg';
@@ -394,9 +306,11 @@ window.openCaseModal = function (modal, body, id) {
   };
   const sky = id === 'case-stat' && theme === 'sky';
   const mediaWallLayout = id === 'case-mediawall' && theme === 'window';
-  const statisticsLayout = figmaStatistics || mediaWallLayout;
+  const onboardingLayout = id === 'case-path' && theme === 'window';
+  const featureLayout = mediaWallLayout || onboardingLayout;
+  const statisticsLayout = figmaStatistics || featureLayout;
   const windows = theme === 'window' && !statisticsLayout;
-  const creamStudy = windows || (id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy'].includes(theme));
+  const creamStudy = (id === 'case-stat' && ['lines', 'white', 'bluewash', 'navy'].includes(theme));
   const reader = creamStudy || sky || (id === 'case-stat' && theme === 'reader');
   const paper = reader || (id === 'case-stat' && theme === 'paper');
   let secs = paper ? c.sections.map(([title, content]) => [
@@ -425,13 +339,14 @@ window.openCaseModal = function (modal, body, id) {
     : casePeriods[id];
   const meta = [figmaStatistics ? 'Июль–Декабрь&nbsp;2024' : period, ...platformMeta];
   const lead = c.lead ? `<p class="cm__lead">${c.lead}</p>` : '';
-  const placeholder = windows && id !== 'case-stat';
-  const coverSource = placeholder ? 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
-  const cover = figmaStatistics ? c.cover :
-    mediaWallLayout ? caseMediaWindow('', `<img src="${c.img}" width="2800" height="1636" alt="Профиль ВКонтакте и сетка публикаций">`, 'mediawall-cover') :
+  const placeholder = (windows || onboardingLayout) && id !== 'case-stat';
+  const coverSource = placeholder ? c.img || 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
+  const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="2800" height="1636"' : '';
+  const coverImage = coverSource ? `<img src="${coverSource}"${mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Профиль ВКонтакте и сетка публикаций' : ''}">` : '';
+  const cover = figmaStatistics ? c.cover : featureLayout ? caseMediaWindow('', coverImage, 'mediawall-cover') :
+    windows && coverImage ? caseMediaWindow('', coverImage, 'case-cover') :
     coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
   const illustrationTitles = {
-    'case-path': { 'Создание сообщества': 'Форма создания сообщества', 'Первые шаги автора': 'Первый шаг онбординга' },
     'case-car': { 'Что проверяли': 'Варианты карусели' },
     'case-notifications': { 'VK Спорт&nbsp;— выбор видов спорта': 'Выбор видов спорта', 'Мобильный прототип': 'Подтверждение включения уведомлений' },
   }[id];
@@ -442,7 +357,9 @@ window.openCaseModal = function (modal, body, id) {
   }
   body.classList.toggle('cm--statistics', id === 'case-stat' && !figmaStatistics);
   modal.classList.toggle('case-modal--figma-statistics', statisticsLayout);
+  modal.classList.toggle('case-modal--editorial', theme === 'window' && ['case-mediawall', 'case-path', 'case-notifications'].includes(id));
   modal.classList.toggle('case-modal--mediawall', mediaWallLayout);
+  modal.classList.toggle('case-modal--feature', featureLayout);
   modal.classList.toggle('case-modal--paper', paper);
   modal.classList.toggle('case-modal--reader', reader);
   modal.classList.toggle('case-modal--sky', sky);
@@ -452,17 +369,18 @@ window.openCaseModal = function (modal, body, id) {
   body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper || statisticsLayout ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
-      ${paper ? cover + lead : lead + cover}</section>
-    ${secs.map((s, i) => `<section class="cm__sec${s[0] === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}">${s[0] && !s[1].startsWith('<div class="mediawall-nda"') ? `<h3 class="cm__h3">${s[0]}</h3>` : ''}${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
+      ${paper || windows || statisticsLayout ? cover + lead : lead + cover}</section>
+    ${secs.map((s, i) => `<section class="cm__sec${s[0] === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     <nav class="cm__next${textOnlyNavigation ? ' cm__next--text' : ''}" aria-label="Другие кейсы">
-      ${caseLink(figmaStatistics ? caseOrder.at(-1) : previous, 'Предыдущий кейс', 'previous')}
-      ${caseLink(figmaStatistics ? caseOrder[1] : next, 'Следующий кейс', 'forward')}
+      ${caseLink(previous, 'Предыдущий кейс', 'previous')}
+      ${caseLink(next, 'Следующий кейс', 'forward')}
     </nav>`;
-  if (mediaWallLayout) {
-    for (const figure of body.querySelectorAll('.cm__sec .cm__case-illustration')) {
+  if (windows || onboardingLayout) {
+    for (const figure of body.querySelectorAll('.cm__sec :is(.cm__figure, .cm__case-illustration)')) {
+      if (figure.closest('.cm__gallery, .cm__compare')) continue;
       const caption = figure.querySelector('figcaption');
       const screen = figure.querySelector('img');
-      if (caption && screen) figure.outerHTML = caseMediaWindow(caption.innerHTML, screen.outerHTML, 'phone');
+      if (caption && screen) figure.outerHTML = caseMediaWindow(caption.innerHTML, screen.outerHTML, 'case-illustration');
     }
   }
   if (id === 'case-stat' && (paper || theme === 'light')) {
@@ -492,17 +410,8 @@ window.openCaseModal = function (modal, body, id) {
     modal.classList.remove('case-modal--grouped');
   }
   if (windows) modal.classList.add('case-modal--grouped');
-  if (modal.classList.contains('case-modal--grouped')) {
-    for (const arrow of body.querySelectorAll('[data-gallery-step]')) arrow.innerHTML = '<span aria-hidden="true">↑</span>';
-  }
   modal.caseLayout?.abort();
   modal.caseLayout = new AbortController();
-  const photos = mediaWallLayout || document.documentElement.hasAttribute('data-case-photo-zoom')
-    ? body.querySelectorAll('.cm__sec .stat-window:not(.stat-window--prototype) .stat-window__body img[alt]:not([alt=""])')
-    : [];
-  if (photos.length || (windows && body.querySelector('.cm__gallery, .cm__compare'))) {
-    enableScreenZoom(body, photos);
-  }
   modal.hidden = false;
   body.querySelectorAll('.cm__gallery').forEach(gallery => {
     const track = gallery.querySelector('.cm__gallery-track');

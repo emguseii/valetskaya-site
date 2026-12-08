@@ -135,22 +135,16 @@
 /* Кейсы NEW (Figma 238:8845, её компоненты Case / Big и Case / Small, 24.11 вечером). Всё выровнено по центральной оси:
    большие кейсы слева кончаются у центра, справа — начинаются от центра; мелкие — колонкой справа от центра */
 (() => { const cs = document.querySelector('.cases'); if (!cs) return;
-  const mediawallPreview = new URLSearchParams(location.search).get('web-cases') !== 'base';
+  const mediawallPreview = true;
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
-  const notifications = slot => big(slot, '#case-notifications', '3x2', 'carousel.webp', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', casePeriods['case-notifications'] + ' · WEB, iOS и&nbsp;Android');
-  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-figma-dec07.png', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Мобильное приложение');
-  const small = (img, meta, h) => `<div class="nc__sm"><span class="nc__scv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"><b class="nc__g">${meta}</b></span><b class="nc__sh">${h}</b></div>`;
+  const notifications = slot => big(slot, '#case-notifications', '3x2', 'carousel.webp', '<em>Уведомления</em><br>от&nbsp;сообществ ВКонтакте', casePeriods['case-notifications'] + ' · WEB · Mobile');
+  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-figma-dec07.png', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
   cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
     ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', '<em>Статистика ВКонтакте</em><br>для веба и приложения', casePeriods['case-stat'] + ' · WEB · Mobile')}
     ${mediawallPreview ? mediawall('nc__big--2') : notifications('nc__big--2')}
     ${big('nc__big--3', '#case-path', '5x4', 'onboarding.webp', '<em>+16%</em> оформленных<br>сообществ авторами', casePeriods['case-path'] + ' · WEB · Mobile')}
     ${mediawallPreview ? notifications('nc__big--4') : ''}
-    ${mediawallPreview ? '' : '<span class="nc__more">(+3) ещё в работе</span>'}
-    <div class="nc__small">
-      ${small('subs', 'SPA · ' + caseYear('case-subs') + ' · в процессе', 'UX/UI<br>Улучшения<br>раздела<br>подписчиков')}
-      ${small('ad', 'DS · ' + caseYear('case-ad'), 'маркетинговый<br>компонент<br>для быстрого<br>запуска кампаний')}
-      <a class="nc__sm" href="#case-mediawall"><span class="nc__scv"><img src="assets/cases/mediawall/cover-figma-dec07.png" alt="" loading="lazy"><b class="nc__g">${caseYear('case-mediawall')}</b></span><b class="nc__sh">Медиастена<br>профиля</b></a>
-    </div></div>`);
+  </div>`);
 })();
 
 
@@ -171,40 +165,7 @@
   const st = document.querySelector('.nc__big--1 img'); if (st) st.src = 'assets/cases/stat-v4.webp';
   // её новые обложки x5 (25.11), сжаты до 2x webp; фон 20 % уже внутри картинок
   const car = document.querySelector('.nc__big[href="#case-notifications"] img'); if (car) car.src = 'assets/case-placeholder.svg';
-  // мелкие кейсы по её новой вёрстке (Figma 230:4427, 25.11): у каждого своя композиция, все привязаны к центральной оси;
-  // лаймовые год и тип — слева от оси, название — от оси вправо; между блоками названий 154
-  const sm = (mod, img, lime, h, coverFirst) => { const cv = `<span class="nc2s__cv"><img src="assets/cases/${img}.webp" alt="" loading="lazy"></span>`;
-    const tx = `<b class="nc2s__lime">${lime}</b><b class="nc2s__t">${h}</b>`;
-    return `<button type="button" class="nc2s nc2s--${mod}" data-locked>${coverFirst ? cv + '<span class="nc2s__tx">' + tx + '</span>' : '<span class="nc2s__tx">' + tx + '</span>' + cv}</button>`; };
-  const more = document.querySelector('.nc__more'); if (more) more.textContent = 'кейсы поменьше';
-  const nc = document.querySelector('.nc'); if (nc) nc.insertAdjacentHTML('beforeend',
-    (nc.classList.contains('nc--mediawall') ? '' :
-    '<a class="nc2s nc2s--mw" href="#case-mediawall"><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-mediawall').replace(/^(..)/, '$1<br>') + '</b><b class="nc2s__t">Медиастена<br>профиля</b></span><span class="nc2s__cv"><img src="assets/cases/mediawall/cover-figma-dec07.png" alt="" loading="lazy"></span></a>') +
-    '<a class="nc2s nc2s--car" href="#case-car"><span class="nc2s__cv"><img src="assets/cases/carousel-v4.webp" alt="" loading="lazy"></span><span class="nc2s__tx"><b class="nc2s__lime">' + caseYear('case-car').replace(/^(..)/, '$1<br>') + '<br>AB</b><b class="nc2s__t">Карусель<br>«Авторы для вас»<br>в&nbsp;ленте</b></span></a>' +
-    sm('ad', 'ad-v4', caseYear('case-ad').replace(/^(..)/, '$1<br>') + '<br><br><br>DS', 'компо-<br>нент<br>для<br>марке-<br>тинга', true) +
-    sm('subs', 'subs-v4', caseYear('case-subs').replace(/^(..)/, '$1<br>') + '<br><br><br>WIP', 'дизайн<br>лифтинг<br>раздела<br>подпис-<br>чиков'));
-  if (nc?.classList.contains('nc--mediawall')) {
-    nc.querySelectorAll('.nc2s').forEach(card => {
-      const tile = document.createElement('div');
-      tile.className = card.className;
-      tile.append(...card.childNodes);
-      card.replaceWith(tile);
-    });
-    const previous = nc.querySelector('.nc__big--3');
-    const last = nc.querySelector('.nc__big--4');
-    const firstMini = nc.querySelector('.nc2s--ad');
-    const alignMiniCases = () => {
-      const gap = Math.max(0, last.offsetTop - previous.offsetTop - previous.offsetHeight);
-      const currentOffset = parseFloat(nc.style.getPropertyValue('--mini-case-gap-extra')) || 498;
-      const desiredTop = last.offsetTop + last.offsetHeight + gap;
-      nc.style.setProperty('--mini-case-gap-extra', (currentOffset + desiredTop - firstMini.offsetTop) + 'px');
-    };
-    // Match the preceding gap as titles and covers settle.
-    const caseSizeObserver = new ResizeObserver(alignMiniCases);
-    caseSizeObserver.observe(previous);
-    caseSizeObserver.observe(last);
-    alignMiniCases();
-  }
+  const nc = document.querySelector('.nc');
   // Первый блок по её компонентам (Figma 290:6454 Folders / Default, 25.11): кадр 1520 → наша сцена 1440 (сдвиг −40 по x, +14 по y,
   // чтобы окно встало на своё место). Папки — пустые стеклянные 120×95 с новыми подписями, бирки и верёвки — как во фрейме
   // лого — её компонент Web/Logo/Имя (Figma 41:91) векторами: рукописная фамилия с обводкой 1px цветом фона

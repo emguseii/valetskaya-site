@@ -52,15 +52,18 @@ window.playFigmaIntro = async function (hero, eyes) {
     { opacity: 0, transform: 'translateY(3px) scale(.97)' },
     { opacity: 1, transform: 'translateY(0) scale(1)' }
   ];
+  const eyesPairStart = Math.min(4, Math.max(0, labels.length - (labels.length % 2 || 2)));
   for (let i = 0; i < labels.length; i += 2) {
+    if (i === eyesPairStart) {
+      openEyes();
+      if (drawLine) document.dispatchEvent(new Event('portfolio:intro-line'));
+    }
     document.dispatchEvent(new Event('portfolio:intro-pair'));
     await Promise.all(labels.slice(i, i + 2).map(label => {
       label.style.opacity = '1';
       return label.animate(pop, { duration: drawLine ? 250 : 170, easing }).finished;
     }));
   }
-  if (drawLine) await new Promise(resolve => setTimeout(resolve, 150));
-  openEyes();
-  if (drawLine) document.dispatchEvent(new Event('portfolio:intro-line'));
+  if (!labels.length) openEyes();
   if (!offerFromStart) await reveal(offer);
 };

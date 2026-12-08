@@ -175,6 +175,9 @@ html[data-cases=n1] .nc{display:grid;grid-template-columns:628px 628px;max-width
 .nc__big--2{grid-column:2;grid-row:2;width:500px;justify-self:start;margin-top:-32px}
 .nc__big--3{grid-column:1;grid-row:3;width:592px;justify-self:end;margin-top:60px}
 .nc__cv{position:relative;display:block;overflow:hidden;background:rgba(255,255,255,.2);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.nc{--home-card-radius:clamp(16px,3.333vw,48px)}
+.nc__big:is(.nc__big--1,.nc__big--3) .nc__cv{border-radius:var(--home-card-radius) 0 0 var(--home-card-radius)}
+.nc__big:is(.nc__big--2,.nc__big--4) .nc__cv{border-radius:0 var(--home-card-radius) var(--home-card-radius) 0}
 .nc__cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .nc__cv--1x1{width:628px;height:628px}
 .nc__cv--3x2{width:307.5px;height:205px}
@@ -190,9 +193,15 @@ html[data-cases=n1] .nc{display:grid;grid-template-columns:628px 628px;max-width
 .nc__small{grid-column:2;grid-row:4;margin-top:88px;display:flex;flex-direction:column;gap:60px}
 .nc__sm{display:flex;gap:25px;align-items:flex-start}
 .nc__scv{position:relative;flex:none;width:302px;height:226px;background:rgba(255,255,255,.2);overflow:hidden}
+.nc__small .nc__scv{border-radius:0 var(--home-card-radius) var(--home-card-radius) 0}
 .nc__scv img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nc__g{position:absolute;left:16px;top:16px;font:400 28px/.86 var(--display);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap}
 .nc__sh{flex:1;padding-top:var(--s-16);font:400 28px/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase;color:#fff}
+html[data-v="2"] .nc2s:is(.nc2s--mw,.nc2s--subs) .nc2s__cv{border-radius:0 var(--home-card-radius) var(--home-card-radius) 0}
+html[data-v="2"] .nc2s:is(.nc2s--ad,.nc2s--car) .nc2s__cv{border-radius:var(--home-card-radius) 0 0 var(--home-card-radius)}
+@supports (corner-shape: superellipse(4)) {
+  .nc__cv,.nc__scv,html[data-v="2"] .nc2s__cv{corner-shape:superellipse(4)}
+}
 @media (prefers-reduced-motion:reduce){.nc__cv,.nc__cv img{transition:none}}
 
 /* Окно с глазами — стекло (Figma 234:8048): белый 10 %, размытие 25, тень 0 11 34 / 30 %; заголовок «Продуктовый дизайнер.app» Geist 12 */
@@ -269,6 +278,7 @@ html[data-v="2"] .nc__d{order:-1}
 /* ══ Вариант №2 · 25.11 ночью: кейсы по Figma 230:4427, «Обо мне» по 252:10056, кнопки 270:5745/5787 ══ */
 /* Кейсы: всё привязано к центральной оси (центр блока = ось и длинная верёвка). Координаты — как во фрейме, от верха статистики */
 html[data-v="2"] .nc{display:block;position:relative;max-width:none;--mini-case-gap-extra:var(--s-48);height:calc(2779px + var(--mini-case-gap-extra));margin-top:84px}
+html[data-v="2"] .nc--mediawall{height:2300px;--mini-case-gap-extra:0px}
 html[data-v="2"] .nc > *{position:absolute;margin:0}
 html[data-v="2"] .nc__big--1{left:calc(50% - 490px);top:0;width:490px}
 html[data-v="2"] .nc__big--2{left:50%;top:695px;width:500px}
@@ -497,8 +507,11 @@ html.calm-about[data-v="2"] #pile :is(.card:not(.card--hung), .toy) { animation:
 
 html[data-v="2"] #pile.about-copy-preview .card__l { display:block; text-align:left; }
 
-html[data-v="2"] .nc--mediawall { --mini-case-gap-extra:calc(var(--s-48) + 450px); }
 html[data-v="2"] .nc--mediawall .nc__big--4 { left:50%; top:1824px; width:500px; }
 html[data-v="2"] .nc--mediawall .nc__big--4 .nc__cv { width:500px; height:333px; }
 html[data-v="2"] .nc--mediawall .nc2s { cursor:inherit; }
 html[data-v="2"] .nc--mediawall .nc2s:hover :is(.nc2s__cv, .nc2s__cv img) { transform:none; }
+
+html[data-v="2"] a[href="#case-mediawall"] :is(.nc__cv, .nc2s__cv, .file__pv) img {
+  object-fit: contain;
+}
