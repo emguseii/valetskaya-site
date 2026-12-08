@@ -109,20 +109,22 @@
   outline: 2px solid #fff;
   outline-offset: 5px;
 }
-.cx__play {
+.cx__it > img.cx__play {
   position: absolute;
   left: 50%;
   top: 50%;
   display: block;
   width: clamp(18px, 18%, 40px);
   height: auto;
+  max-width: none;
+  max-height: none;
   opacity: 0;
   transform: translate(-50%, -50%) scale(.9);
   transition: opacity .18s ease, transform .18s ease;
   pointer-events: none;
 }
 @media (hover: none) {
-  .cx__play {
+  .cx__it > img.cx__play {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
