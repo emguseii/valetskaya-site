@@ -95,6 +95,25 @@
   translate: -50% -50%;
 }
 
+
+.cx__it {
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.cx__it > img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+.cx__it.is-left-crop > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
 .web-contacts-preview .hero__bubble {
   width: min(238px, 61.6vw);
   max-width: none;

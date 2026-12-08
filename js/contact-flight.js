@@ -6,18 +6,45 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
      Её правило: когда контакты встали на весь экран (это конец страницы), скролл ВНИЗ страницу не двигает — летим вперёд;
      скролл вверх — как обычно. Колесо/трекпад, свайп, стрелка вниз / PageDown / пробел.
      Картинки — пока заглушки из assets/ (заменить на её 8–12: плёнка, глина, концепты, плакаты, фотик). */
-  const CX_ITEMS = [
-    ['contacts-photo', 0], ['web-obj-camera', 0], ['deck-photo', 1], ['in-stat', 0], ['web-obj-flower', 0],
-    ['subs-card', 1], ['in-path', 0], ['hero-photo', 0], ['in-car', 0], ['case1-card', 0]
-  ].map(([src, photo]) => ({ url: `assets/${src}.webp`, photo }));
   if (cx && cxFx && !(compact && reduce)) {
-    const items = compact ? [CX_ITEMS[1], CX_ITEMS[4], CX_ITEMS[3], CX_ITEMS[8], CX_ITEMS[2], CX_ITEMS[6], CX_ITEMS[0], CX_ITEMS[5], CX_ITEMS[9]] : CX_ITEMS;
-    const N = compact ? items.length : 16, D = 3200;
+    const order = [
+      'contacts-photo', 'picture-2.png', 'web-obj-camera', 'bw-light.webp',
+      'film-pigeons.webp', 'happy.png', 'in-car', 'web-obj-flower',
+      'deck-photo', 'poster-lower.jpg', 'picture-1.png', 'cup.png',
+      'film-face.webp', 'tree-0500.webp'
+    ];
+    const widths = { 'picture-2.png': 130, 'deck-photo': 210 };
+    const items = order
+      .map(name => ({
+        url: name.includes('.') ? `assets/footer/${name}` : `assets/${name}.webp`,
+        width: widths[name] ?? 230,
+        photo: name === 'deck-photo',
+        portrait: ['contacts-photo', 'happy.png', 'deck-photo', 'film-face.webp'].includes(name)
+      }));
+    const N = items.length, D = 2800;
+    const cutouts = new Set(['contacts-photo', 'web-obj-camera', 'in-car', 'web-obj-flower', 'cup.png']);
+    const cutoutSlots = order.flatMap((name, index) => cutouts.has(name) ? [index] : []);
+    const portraitSlots = order.flatMap((name, index) => items[index].portrait ? [index] : []);
     const lanes = [410, -470, 240, -340, -590, 510, -225, 350, -420];
-    const cards = Array.from({ length: N }, (_, i) => { const it = items[i % items.length], n = document.createElement('div');
-      n.className = 'cx__it' + (it.photo ? ' is-photo' : ''); const im = new Image(); im.src = it.url; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im); cxFx.appendChild(n);
-      const ang = i * 2.39996 + .4, rad = 600 + ((i * .618034) % 1) * 420; // золотой угол: соседние по глубине — в разных сторонах, без кучек
-      return { n, w: it.photo ? 210 : 230, x: compact ? lanes[i] : Math.cos(ang) * rad, y: Math.sin(ang) * rad * .6, z0: -(i / N) * D }; });
+    const cards = Array.from({ length: N }, (_, i) => { const it = items[i % items.length], name = order[i % order.length], n = document.createElement('div');
+      n.className = 'cx__it' + (it.photo ? ' is-photo' : '') + (name === 'film-face.webp' ? ' is-left-crop' : ''); const im = new Image(); im.src = it.url; if (name === 'cup.png') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im); cxFx.appendChild(n);
+      n.style.opacity = '0';
+      let fogStart = -1450;
+      if (it.portrait) {
+        const portraitIndex = portraitSlots.indexOf(i);
+        const previous = portraitSlots[(portraitIndex + portraitSlots.length - 1) % portraitSlots.length];
+        const gap = (i - previous + N) % N || N;
+        fogStart = -800 - gap * D / N;
+      }
+
+      const cutoutIndex = cutoutSlots.indexOf(i);
+      if (cutoutIndex >= 0) {
+        const earlier = cutoutSlots[(cutoutIndex + cutoutSlots.length - 2) % cutoutSlots.length];
+        const gap = (i - earlier + N) % N;
+        fogStart = Math.max(fogStart, 560 - gap * D / N);
+      }
+      return { n, index: i, cutoutIndex, fogStart, w: it.width, z0: -(i / N) * D };
+    });
     // центр блока подстраивается под высоту окна: при невысоком окне заголовок и кнопки меньше, картинки тоже
     let ck = 1, launch = 0, climb = 0, clearUntil = 0; const cxFit = () => { const h = cx.offsetHeight; ck = compact ? Math.min(.55, cx.clientWidth / 1350) : Math.max(.6, Math.min(1.1, (h + 96) / 900));
       if (compact) {
@@ -52,8 +79,24 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
     const frame = now => { const dt = Math.min(50, now - (last || now)); last = now; if (!reduce) drift += dt * .06;
       const u = pend * Math.min(1, (compact ? .032 : .012) * dt); pend -= u; extra += u * (compact ? 3.45 : 1.6);
       const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = enter * (compact ? 1720 : 900) + drift + extra;
-      cards.forEach(o => { const z = (((o.z0 + cam) % D) + D) % D - D + 560,                 // от −2640 до +560: подлетают вплотную и растут
-          fog = Math.min(1, Math.max(0, (z + 1450) / 750)), near = z > 420 ? Math.max(0, 1 - (z - 420) / 140) : 1;
+      cards.forEach(o => {
+        const travel = o.z0 + cam;
+        const lap = Math.floor(travel / D);
+        const z = travel - lap * D - D + 560;
+        if (lap !== o.lap) {
+          const slot = o.index + (lap + 1) * 5;
+          const angle = slot * 2.39996 + .4;
+          const radius = 600 + (slot * .618034 - Math.floor(slot * .618034)) * 420;
+          o.x = compact ? lanes[((slot % lanes.length) + lanes.length) % lanes.length] : Math.cos(angle) * radius;
+          o.y = Math.sin(angle) * radius * .6;
+          if (o.cutoutIndex >= 0) {
+            const sequence = lap * cutoutSlots.length + o.cutoutIndex;
+            const side = sequence % 2 === 0 ? 1 : -1;
+            o.x = side * Math.max(Math.abs(o.x), compact ? 240 : 380);
+          }
+          o.lap = lap;
+        }
+        const fog = Math.min(1, Math.max(0, (z - o.fogStart) / 750)), near = z > 420 ? Math.max(0, 1 - (z - 420) / 140) : 1;
         if (compact) {
           const rise = Math.min(1, Math.max(0, (z + 1450) / 2010));
           const depth = -440 + rise * 760;
