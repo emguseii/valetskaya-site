@@ -36,7 +36,15 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
         n.setAttribute('aria-label', 'Открыть прототип будильника');
         n.tabIndex = -1;
       }
-      const im = new Image(); im.src = it.url; if (name === 'cup.png') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im); cxFx.appendChild(n);
+      const im = new Image(); im.src = it.url; if (name === 'cup.png') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im);
+      if (isAlarmLink) {
+        const play = document.createElement('span');
+        play.className = 'cx__play';
+        play.setAttribute('aria-hidden', 'true');
+        play.innerHTML = '<svg viewBox="0 0 16 16" focusable="false"><path d="M4 2.8c0-.7.8-1.1 1.4-.7l8 5.2a.8.8 0 0 1 0 1.4l-8 5.2c-.6.4-1.4 0-1.4-.7V2.8Z"/></svg>';
+        n.appendChild(play);
+      }
+      cxFx.appendChild(n);
       n.style.opacity = '0';
       let fogStart = -1450;
       if (it.portrait) {

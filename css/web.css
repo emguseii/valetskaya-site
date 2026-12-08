@@ -402,6 +402,9 @@ html{overscroll-behavior-y:none} /* без «пружины» в конце ст
 .cx__it{position:absolute;left:50%;top:var(--cy,46%);translate:-50% -50%;will-change:transform,opacity}
 .cx__it.is-alarm-link{cursor:pointer}
 .cx__it.is-alarm-link:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.cx__play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:clamp(18px,18%,40px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.84);color:#163784;box-shadow:0 4px 18px rgba(4,16,64,.28);opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+.cx__play svg{display:block;width:38%;height:38%;fill:currentColor;transform:translateX(1px)}
+.cx__it.is-alarm-link:hover .cx__play,.cx__it.is-alarm-link:focus-visible .cx__play{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
 .cx__it img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(4,16,64,.28))}
 .cx__it.is-photo img{filter:none;box-shadow:0 20px 40px -18px rgba(4,16,64,.5)}
