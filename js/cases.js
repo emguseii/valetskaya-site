@@ -60,9 +60,9 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
   element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
 });
 
-const mediaWallScreen = (file, caption, alt, variant) => caseMediaWindow(
+const mediaWallScreen = (file, caption, alt, variant, extension = 'png') => caseMediaWindow(
   caption,
-  `<img src="assets/cases/mediawall/figma-${file}.png?v=20261207-assets" alt="${alt}" loading="lazy">`,
+  `<img src="assets/cases/mediawall/figma-${file}.${extension}?v=20261207-assets" alt="${alt}" loading="lazy">`,
   variant,
 );
 
@@ -73,6 +73,18 @@ function onboardingScreens(screens) {
     'phone',
   ));
   return `<div class="stat-row onboarding-screens">${windows.join('')}</div>`;
+}
+
+function caseNdaPanel() {
+  return `<div class="mediawall-nda">
+    <div class="mediawall-nda__gate">
+      <div class="mediawall-nda__prompt">
+        <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="56" height="56">
+        <h3>Эта задача под&nbsp;NDA</h3>
+        <p>Напишите мне&nbsp;в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы&nbsp;обсудить детали</p>
+      </div>
+    </div>
+  </div>`;
 }
 
 window.CASES = {
@@ -90,7 +102,7 @@ window.CASES = {
         <p>Медиастена показывает публикации рядом: так посетитель может выбрать, что&nbsp;открыть, и&nbsp;быстрее сориентироваться в&nbsp;содержании профиля</p>
         <div class="stat-row mediawall-screens">
           ${mediaWallScreen('before-final', 'Было', 'Профиль с&nbsp;хронологической лентой публикаций', 'phone')}
-          ${mediaWallScreen('after', 'Стало', 'Тот&nbsp;же профиль с&nbsp;сеткой публикаций', 'phone')}
+          ${mediaWallScreen('after', 'Стало', 'Тот&nbsp;же профиль с&nbsp;сеткой публикаций', 'phone', 'jpg')}
         </div>`],
       ['Карточки публикаций', `<p>Собрала карточки для&nbsp;разных форматов и&nbsp;состояний: доступных, скрытых, закреплённых и&nbsp;ошибочных</p>
         ${mediaWallScreen('formats-final', 'Карточки и&nbsp;состояния публикаций', 'Карточки постов для&nbsp;близких друзей, закреплённых публикаций, контента 18+, блокировки, загрузки, ошибки и&nbsp;удалённого контента', 'mediawall-sheet')}`],
@@ -108,15 +120,7 @@ window.CASES = {
       ])],
       ['План A/B‑теста', `<p>Планировали проверить гипотезу: медиастена помогает быстрее оценить автора и&nbsp;повышает конверсию в&nbsp;подписку. В&nbsp;тест включали профили, где среди нескольких последних записей преобладали публикации с&nbsp;медиа; контрольная группа видела прежнюю ленту, тестовая&nbsp;— медиастену</p>
         <p>Основные метрики&nbsp;— подписки и&nbsp;добавления в&nbsp;друзья; дополнительные&nbsp;— время в&nbsp;профиле и&nbsp;взаимодействия с&nbsp;публикациями. Если гипотеза подтвердится, медиастену планировали доработать&nbsp;— эти сценарии представлены ниже</p>`],
-      ['Доработки под&nbsp;NDA', `<div class="mediawall-nda">
-        <div class="mediawall-nda__gate">
-          <div class="mediawall-nda__prompt">
-            <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="56" height="56">
-            <h4>Доработки под&nbsp;NDA</h4>
-            <p>Материалы о&nbsp;запланированных доработках медиастены под&nbsp;NDA. Напишите мне&nbsp;в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы&nbsp;обсудить детали</p>
-          </div>
-        </div>
-      </div>`],
+      ['Доработки под&nbsp;NDA', caseNdaPanel(), { headingInContent: true }],
     ],
   },
   'case-stat': {
@@ -218,36 +222,17 @@ window.CASES = {
     ]
   },
   'case-notifications': {
-    "h": "Уведомления от&nbsp;сообществ ВКонтакте",
-    "meta": ["WEB", "Mobile"],
-    "lead": "В&nbsp;VK Спорт болельщик мог подписаться на&nbsp;новые посты сообщества. Если он&nbsp;следил только за&nbsp;футболом, ему&nbsp;всё равно приходили уведомления и&nbsp;о&nbsp;других видах спорта",
-    "sections": [
+    h: 'Кастомные уведомления',
+    meta: ['WEB', 'Mobile'],
+    img: 'assets/case-placeholder.svg',
+    sections: [
       ['Коротко', caseCards([
-        ['Задача', 'Дать людям возможность получать уведомления по&nbsp;интересующим темам и&nbsp;форматам'],
-        ['Моя роль', 'Спроектировала выбор видов спорта для&nbsp;болельщиков и&nbsp;настройку уведомлений по&nbsp;форматам для&nbsp;читателей сообществ'],
-        ['Результат', 'Защитила дизайн обоих сценариев. Решение для&nbsp;VK Спорт одобрили'],
+        ['Проблема', 'Подписчики получали уведомления обо&nbsp;всех новых публикациях, даже если следили только за&nbsp;отдельными темами или&nbsp;форматами'],
+        ['Мой вклад', 'Спроектировала выбор видов спорта для&nbsp;болельщиков и&nbsp;настройку уведомлений по&nbsp;форматам для&nbsp;читателей сообществ'],
       ])],
-      [
-        "VK Спорт&nbsp;— выбор видов спорта",
-        "<p>В&nbsp;декабре 2024&nbsp;года команда VK Спорт предложила подписку по&nbsp;видам спорта. В&nbsp;моём варианте болельщик мог выбрать футбол, добавить другие виды спорта или&nbsp;оставить уведомления обо&nbsp;всех постах</p><p>Я&nbsp;проработала три момента, когда можно предложить эту настройку: после&nbsp;подписки на&nbsp;сообщество, реакции на&nbsp;публикацию или&nbsp;повторного посещения</p>"
-      ],
-      [
-        "Что стало понятно на встрече эмпатии",
-        "<p>Я&nbsp;участвовала во&nbsp;встрече эмпатии, фиксировала наблюдения и&nbsp;собрала выводы по&nbsp;четырём участникам. Некоторым было важно получать уведомления только о&nbsp;новых видео или&nbsp;клипах автора. Часть участников искала настройку в&nbsp;меню «Ещё», а&nbsp;после&nbsp;сохранения нескольким не&nbsp;хватало подтверждения, что уведомления включились</p>"
-      ],
-      [
-        "Сообщества&nbsp;— выбор форматов контента",
-        "<p>Я&nbsp;изучила, как устроены похожие предложения в&nbsp;ленте, видео и&nbsp;клипах, и&nbsp;спроектировала настройку подписки по&nbsp;форматам контента. Проработала включение уведомлений со&nbsp;страницы сообщества, варианты входа из&nbsp;других разделов ВКонтакте и&nbsp;отображение уведомлений в&nbsp;колокольчике</p>"
-      ],
-      [
-        "Мобильный прототип",
-        "<p>Уведомления о&nbsp;новом контенте можно включить со&nbsp;страницы сообщества ещё до&nbsp;подписки на&nbsp;него. После&nbsp;нажатия на&nbsp;колокольчик появляется подтверждение «Уведомления о&nbsp;новом контенте включены»</p>"
-      ],
-      ['Что получилось', caseCards([
-        ['Подписка по&nbsp;форматам', 'Сценарии и&nbsp;макеты прошли продуктовую и&nbsp;дизайн-защиту. Задача на&nbsp;паузе до&nbsp;решения по&nbsp;продуктовой части'],
-        ['VK Спорт', 'Я&nbsp;защитила и&nbsp;финализировала макеты. Следующий шаг&nbsp;— определить аудиторию и&nbsp;способ показа настройки'],
-      ])]
-    ]
+      ['Контекст', '<p>Задача охватывала VK Спорт и&nbsp;сообщества ВКонтакте</p>'],
+      ['Под&nbsp;NDA', caseNdaPanel(), { headingInContent: true }],
+    ],
   }
 };
 
@@ -274,7 +259,7 @@ const caseOrder = [
   ['case-stat', 'Статистика ВКонтакте'],
   ['case-mediawall', 'Медиастена в&nbsp;профиле'],
   ['case-path', 'Путь автора'],
-  ['case-notifications', 'Уведомления от&nbsp;сообществ ВКонтакте', 'Уведомления от&nbsp;сообщества'],
+  ['case-notifications', 'Кастомные уведомления'],
 ];
 
 window.openCaseModal = function (modal, body, id) {
@@ -292,12 +277,14 @@ window.openCaseModal = function (modal, body, id) {
   const page = document.documentElement;
   const typePreview = page.dataset.typePreview;
   const textOnlyNavigation = !typePreview || typePreview === 'system';
-  const caseLink = ([key, title, webTitle = title], label, direction) => {
+  const caseLink = ([key, title], label, direction) => {
     const text = `<span>${label}</span>`;
-    const name = `<strong>${textOnlyNavigation ? webTitle : title}</strong>`;
+    const name = `<strong>${title}</strong>`;
     if (textOnlyNavigation) {
-      const arrow = `<span class="cm__next-arrow" aria-hidden="true"></span>`;
-      return `<a class="cm__next-${direction}" href="#${key}"><div class="cm__next-copy">${text}${name}</div>${arrow}</a>`;
+      const arrowFile = direction === 'forward' ? 'case-icon-arrow-next.svg' : 'case-icon-arrow.svg';
+      const arrow = `<img class="cm__next-arrow" src="assets/${arrowFile}" alt="" width="20" height="20">`;
+      const shortLabel = direction === 'forward' ? 'Дальше' : 'Назад';
+      return `<a class="cm__next-${direction}" href="#${key}" aria-label="${shortLabel}. ${label} — ${title}"><div class="cm__next-copy"><span>${shortLabel}</span>${name}</div>${arrow}</a>`;
     }
     const image = CASES[key].img ?? 'assets/case-placeholder.svg';
     const thumbnail = `<img src="${image}" alt="" loading="lazy">`;
@@ -348,7 +335,6 @@ window.openCaseModal = function (modal, body, id) {
     coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
   const illustrationTitles = {
     'case-car': { 'Что проверяли': 'Варианты карусели' },
-    'case-notifications': { 'VK Спорт&nbsp;— выбор видов спорта': 'Выбор видов спорта', 'Мобильный прототип': 'Подтверждение включения уведомлений' },
   }[id];
   if (placeholder && illustrationTitles) {
     secs = secs.map(([title, content]) => [
@@ -370,7 +356,7 @@ window.openCaseModal = function (modal, body, id) {
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
       ${paper || windows || statisticsLayout ? cover + lead : lead + cover}</section>
-    ${secs.map((s, i) => `<section class="cm__sec${s[0] === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}"><h3 class="cm__h3">${s[0]}</h3>${s[1].replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
+    ${secs.map(([title, content, options], i) => `<section class="cm__sec${title === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}">${options?.headingInContent ? '' : `<h3 class="cm__h3">${title}</h3>`}${content.replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     <nav class="cm__next${textOnlyNavigation ? ' cm__next--text' : ''}" aria-label="Другие кейсы">
       ${caseLink(previous, 'Предыдущий кейс', 'previous')}
       ${caseLink(next, 'Следующий кейс', 'forward')}
@@ -503,6 +489,16 @@ window.openCaseModal = function (modal, body, id) {
       else a.removeAttribute('aria-current');
     });
   };
+  const nav = body.querySelector('.cm__nav');
+  const { signal } = modal.caseLayout;
+  scroller.addEventListener('pointermove', ({ pointerType }) => {
+    if (pointerType === 'mouse' && nav.contains(document.activeElement)) {
+      nav.dataset.pointer = '';
+    }
+  }, { signal, passive: true });
+  scroller.addEventListener('keydown', () => {
+    delete nav.dataset.pointer;
+  }, { signal });
   scroller.onscroll = upd; upd();
   links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scroller.scrollTo({ top: sectionTop(sections[i]) - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); });
   return true;

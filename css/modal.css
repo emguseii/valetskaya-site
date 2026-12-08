@@ -60,7 +60,8 @@
 .cm__nav a::before{content:"";position:absolute;right:0;top:5px;width:16px;height:3px;border-radius:1.5px;background:rgba(22,22,22,.22);transition:width .25s var(--ease),background .25s}
 .cm__nav a.on::before{width:28px;background:var(--ink)}
 .cm__nav a span{position:absolute;right:40px;top:-3px;white-space:nowrap;font:500 13px/1 var(--text);color:var(--ink);background:var(--white);padding:var(--s-4) var(--s-8);border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
-.cm__nav a:hover span,.cm__nav a:focus-visible span{opacity:1}
+.cm__nav a:hover span,.cm__nav:not([data-pointer]) a:focus-visible span{opacity:1}
+.cm__nav[data-pointer] a:focus-visible{outline:none}
 .cm__sec{padding-right:var(--s-48)}
 .cm__sec + .cm__sec{margin-top:var(--s-64)}
 .cm__h,.cm__h3{font:400 44px/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase}
@@ -430,7 +431,9 @@ html.mobile-page #modal.case-modal--edge .case-modal__x {
   display: grid;
   gap: var(--s-8);
   min-width: 0;
-  overflow-wrap: anywhere;
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: normal;
 }
 
 .cm__next--text .cm__next-copy > span {
@@ -445,25 +448,24 @@ html.mobile-page #modal.case-modal--edge .case-modal__x {
   font: var(--type-case-detail, 400 16px/20px var(--text));
 }
 
-.cm__next--text .cm__next-arrow {
-  display: grid;
-  place-items: center;
+.cm__next--text a .cm__next-arrow {
+  display: block;
+  aspect-ratio: 1;
+  object-fit: contain;
   width: 45px;
   height: 45px;
   margin: 0;
   border-radius: 16px;
   background: rgb(255 255 255 / 10%);
-  font: 900 24px/1 var(--text);
 }
 
-.cm__next--text .cm__next-forward .cm__next-arrow {
-  color: var(--lime);
-}
+.cm__next-forward .cm__next-arrow { rotate: 90deg; }
+.cm__next-previous .cm__next-arrow { rotate: -90deg; }
 
 @media (max-width: 900px) {
   .cm__next.cm__next--text {
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 1fr;
+    grid-auto-rows: auto;
     gap: var(--s-16);
   }
 
@@ -508,7 +510,7 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal#mod
 }
 
 /* Shared navigation glyphs. The button labels stay available to assistive technology. */
-:is(.cm__next-arrow, .case-modal__x, [data-gallery-step], .foot__up) {
+:is(.case-modal__x, [data-gallery-step], .foot__up) {
   font-size: 0;
 }
 :is(.case-modal__x, [data-gallery-step], .foot__up) {
@@ -516,7 +518,7 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal#mod
   place-items: center;
 }
 :is([data-gallery-step] span, .foot__up svg) { display: none; }
-:where(.cm__next-arrow, .case-modal__x, [data-gallery-step], .foot__up)::before {
+:where(.case-modal__x, [data-gallery-step], .foot__up)::before {
   content: "";
   display: block;
   width: 20px;
@@ -527,9 +529,8 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal#mod
 .case-modal__x::before {
   mask-image: url("../assets/case-icon-close.svg?v=rounded-dec07");
 }
-:is(.cm__next-forward .cm__next-arrow, [data-gallery-step="1"])::before { rotate: 90deg; }
-:is(.cm__next-previous .cm__next-arrow, [data-gallery-step="-1"])::before { rotate: -90deg; }
-.cm__next--text .cm__next-arrow { font-size: 0; }
+[data-gallery-step="1"]::before { rotate: 90deg; }
+[data-gallery-step="-1"]::before { rotate: -90deg; }
 @media (hover: hover) {
   html[data-v="2"] .foot__up:hover { background: #ffffff2e; box-shadow: none; }
 }
