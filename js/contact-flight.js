@@ -26,8 +26,17 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
     const cutoutSlots = order.flatMap((name, index) => cutouts.has(name) ? [index] : []);
     const portraitSlots = order.flatMap((name, index) => items[index].portrait ? [index] : []);
     const lanes = [410, -470, 240, -340, -590, 510, -225, 350, -420];
-    const cards = Array.from({ length: N }, (_, i) => { const it = items[i % items.length], name = order[i % order.length], n = document.createElement('div');
-      n.className = 'cx__it' + (it.photo ? ' is-photo' : '') + (name === 'film-face.webp' ? ' is-left-crop' : ''); const im = new Image(); im.src = it.url; if (name === 'cup.png') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im); cxFx.appendChild(n);
+    const cards = Array.from({ length: N }, (_, i) => { const it = items[i % items.length], name = order[i % order.length], isAlarmLink = name === 'tree-0500.webp';
+      const n = document.createElement(isAlarmLink ? 'a' : 'div');
+      n.className = 'cx__it' + (it.photo ? ' is-photo' : '') + (name === 'film-face.webp' ? ' is-left-crop' : '') + (isAlarmLink ? ' is-alarm-link' : '');
+      if (isAlarmLink) {
+        n.href = 'https://emguseii.github.io/meadow-alarm/?v=47f0820';
+        n.target = '_blank';
+        n.rel = 'noopener';
+        n.setAttribute('aria-label', 'Открыть прототип будильника');
+        n.tabIndex = -1;
+      }
+      const im = new Image(); im.src = it.url; if (name === 'cup.png') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im); cxFx.appendChild(n);
       n.style.opacity = '0';
       let fogStart = -1450;
       if (it.portrait) {
@@ -43,7 +52,7 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
         const gap = (i - earlier + N) % N;
         fogStart = Math.max(fogStart, 560 - gap * D / N);
       }
-      return { n, index: i, cutoutIndex, fogStart, w: it.width, z0: -(i / N) * D };
+      return { n, index: i, cutoutIndex, fogStart, w: it.width, z0: -(i / N) * D, isAlarmLink };
     });
     // центр блока подстраивается под высоту окна: при невысоком окне заголовок и кнопки меньше, картинки тоже
     let ck = 1, launch = 0, climb = 0, clearUntil = 0; const cxFit = () => { const h = cx.offsetHeight; ck = compact ? Math.min(.55, cx.clientWidth / 1350) : Math.max(.6, Math.min(1.1, (h + 96) / 900));
@@ -104,11 +113,23 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
           const fade = Math.min(1, (1 - rise) / .40);
           const blur = Math.max(0, (rise - clearUntil) / (1 - clearUntil));
           o.n.style.transform = `translate3d(${o.x * ck}px,${y}px,${depth}px) scale(${.62 + rise * .9})`;
-          o.n.style.opacity = (fog * fade * .88).toFixed(3);
+          const opacity = fog * fade * .88;
+          o.n.style.opacity = opacity.toFixed(3);
           o.n.style.filter = `blur(${(blur * 9).toFixed(1)}px)`;
+          if (o.isAlarmLink) {
+            o.n.style.pointerEvents = opacity > .15 ? 'auto' : 'none';
+            o.n.tabIndex = opacity > .15 ? 0 : -1;
+          }
           return;
         }
-        o.n.style.transform = `translate3d(${(o.x * ck).toFixed(1)}px,${(o.y * ck).toFixed(1)}px,${z.toFixed(1)}px)`; o.n.style.opacity = (fog * near).toFixed(3); });
+        o.n.style.transform = `translate3d(${(o.x * ck).toFixed(1)}px,${(o.y * ck).toFixed(1)}px,${z.toFixed(1)}px)`;
+        const opacity = fog * near;
+        o.n.style.opacity = opacity.toFixed(3);
+        if (o.isAlarmLink) {
+          o.n.style.pointerEvents = opacity > .15 ? 'auto' : 'none';
+          o.n.tabIndex = opacity > .15 ? 0 : -1;
+        }
+      });
       raf = requestAnimationFrame(frame); };
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !raf) { last = 0; raf = requestAnimationFrame(frame); }
       else if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = 0; } }), { rootMargin: '200px' }).observe(cx);

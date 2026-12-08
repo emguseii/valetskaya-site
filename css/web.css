@@ -400,6 +400,8 @@ html{overscroll-behavior-y:none} /* без «пружины» в конце ст
 .cx__fx{position:absolute;left:0;right:0;top:0;bottom:calc(-1 * var(--foot-h));overflow:hidden;perspective:800px;pointer-events:none;
   -webkit-mask:linear-gradient(transparent,#000 140px);mask:linear-gradient(transparent,#000 140px)} /* верхний край растворяется — на стыке с «Обо мне» картинки не обрезаются линией */
 .cx__it{position:absolute;left:50%;top:var(--cy,46%);translate:-50% -50%;will-change:transform,opacity}
+.cx__it.is-alarm-link{cursor:pointer}
+.cx__it.is-alarm-link:focus-visible{outline:2px solid #fff;outline-offset:5px}
 
 .cx__it img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(4,16,64,.28))}
 .cx__it.is-photo img{filter:none;box-shadow:0 20px 40px -18px rgba(4,16,64,.5)}

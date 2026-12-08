@@ -102,6 +102,13 @@
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
+.cx__it.is-alarm-link {
+  cursor: pointer;
+}
+.cx__it.is-alarm-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
 .cx__it > img {
   width: auto;
   height: auto;
