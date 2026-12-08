@@ -121,7 +121,7 @@
   :is(.case-modal--figma-statistics, .case-modal--editorial) .stat-window__crop,
   :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__sec:not(.cm__sec--results) .cm__dl > div,
   :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__next.cm__next--text a,
-  .case-modal--feature .mediawall-nda__gate {
+  .mediawall-nda__gate {
     corner-shape: superellipse(4);
   }
 }
@@ -348,6 +348,10 @@
   background: none;
   color: inherit;
 }
+:is(.case-modal--figma-statistics, .case-modal--editorial) .cm__next.cm__next--text .cm__next-forward {
+  align-items: flex-end;
+  text-align: end;
+}
 @media (max-width: 900px) {
   :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__next.cm__next--text {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -358,8 +362,6 @@
   }
   :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__next.cm__next--text .cm__next-forward {
     order: 0;
-    align-items: flex-end;
-    text-align: end;
   }
 }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__nav {
@@ -538,7 +540,7 @@
 }
 #modal.case-modal--feature .cm__sec--results .cm__dl > div:last-child { border-bottom: 0; }
 
-#modal.case-modal--feature .cm__sec:has(> .mediawall-nda) {
+#modal .cm__sec:has(> .mediawall-nda) {
   padding-top: clamp(24px, 4vw, 48px);
 }
 .cm__sec > .mediawall-nda > .mediawall-nda__gate {
@@ -567,9 +569,9 @@
   color: inherit;
   font: var(--type-stat-section, 400 26px/30px var(--display));
 }
-.mediawall-nda .mediawall-nda__prompt p {
+#modal#modal .cm__sec .mediawall-nda .mediawall-nda__prompt p {
   max-inline-size: min(100%, 62ch, 600px);
-  margin: var(--s-4, 4px) auto 0;
+  margin: calc(var(--s-4) / 2) auto 0;
   font: var(--type-stat-body, 400 17px/24px var(--text));
   text-wrap: pretty;
 }

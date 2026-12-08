@@ -75,13 +75,16 @@ function onboardingScreens(screens) {
   return `<div class="stat-row onboarding-screens">${windows.join('')}</div>`;
 }
 
-function caseNdaPanel() {
+function caseNdaPanel(
+  title = 'Эта задача под&nbsp;NDA',
+  text = 'Напишите мне&nbsp;в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы&nbsp;обсудить детали',
+) {
   return `<div class="mediawall-nda">
     <div class="mediawall-nda__gate">
       <div class="mediawall-nda__prompt">
-        <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="56" height="56">
-        <h3>Эта задача под&nbsp;NDA</h3>
-        <p>Напишите мне&nbsp;в&nbsp;<a href="https://t.me/emgusei" target="_blank" rel="noopener">Telegram</a>, чтобы&nbsp;обсудить детали</p>
+        <img class="mediawall-nda__lock" src="assets/cases/mediawall/nda-lock.svg" alt="" width="32" height="32">
+        <h3>${title}</h3>
+        <p>${text}</p>
       </div>
     </div>
   </div>`;
