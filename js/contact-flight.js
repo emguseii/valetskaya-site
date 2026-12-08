@@ -38,10 +38,12 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
       }
       const im = new Image(); im.src = it.url; if (name === 'cup.png') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im);
       if (isAlarmLink) {
-        const play = document.createElement('span');
+        const play = new Image();
         play.className = 'cx__play';
+        play.src = 'assets/footer/play-figma-64.svg';
+        play.alt = '';
         play.setAttribute('aria-hidden', 'true');
-        play.innerHTML = '<svg viewBox="0 0 16 16" focusable="false"><path d="M4 2.8c0-.7.8-1.1 1.4-.7l8 5.2a.8.8 0 0 1 0 1.4l-8 5.2c-.6.4-1.4 0-1.4-.7V2.8Z"/></svg>';
+        play.decoding = 'async';
         n.appendChild(play);
       }
       cxFx.appendChild(n);
