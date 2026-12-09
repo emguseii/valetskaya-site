@@ -180,7 +180,8 @@
   position: relative;
   display: grid;
   place-content: center;
-  padding: 8px 48px;
+  height: 34px;
+  padding-inline: 48px;
   text-align: center;
   font: var(--type-stat-caption, 500 13px/18px var(--text));
   color: var(--stat-label);
@@ -228,7 +229,7 @@
 .stat-window--library { margin-top: var(--stat-media); }
 .stat-window--library .stat-window__body { padding: 12px; background: var(--stat-panel); }
 .stat-window--first-click { margin-top: var(--stat-media); }
-.stat-window--first-click figcaption { padding-top: var(--s-12); font-weight: 600; }
+.stat-window--first-click figcaption { font-weight: 600; }
 .stat-window--first-click .stat-window__body {
   display: grid;
   gap: 10px;
@@ -427,7 +428,6 @@
 .stat-window--cover {
   margin-top: calc(48px * var(--stat-modal-scale));
 }
-.stat-window--cover figcaption { min-height: calc(34px * var(--stat-modal-scale)); }
 .stat-window--cover .stat-window__body { background: var(--stat-panel); }
 .stat-window--cover .stat-window__body > img {
   display: block;
@@ -461,7 +461,6 @@
 
 #modal.case-modal--editorial.case-modal--grouped { --control-ink: #fff; --control-fill: #ffffff0f; }
 .stat-window--case-cover { margin-top: clamp(20px, 4vw, 48px); }
-.stat-window--case-cover figcaption { min-height: 34px; }
 .stat-window--case-illustration { margin-top: var(--stat-media); }
 .stat-window--case-cover .stat-window__body,
 .stat-window--case-illustration .stat-window__body { background: var(--stat-panel); }
@@ -473,7 +472,6 @@
 }
 
 .stat-window--mediawall-cover { margin-top: clamp(12px, 2vw, 24px); }
-.stat-window--mediawall-cover figcaption { min-height: 34px; }
 #modal.case-modal--feature .cm__meta { padding-bottom: 0; }
 .stat-window--mediawall-cover .stat-window__body > img {
   display: block;
