@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8"><link rel="icon" type="image/webp" href="assets/favicon.webp?v=eyes-2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  if (/\/(?:web|mobile)\.html$/.test(location.pathname)) {
+    const cleanUrl = new URL(location.href);
+    cleanUrl.pathname = cleanUrl.pathname.replace(/(?:web|mobile)\.html$/, '') || '/';
+    if (cleanUrl.searchParams.get('release') === 'mediawall-open') cleanUrl.searchParams.delete('release');
+    history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+  }
+</script>
 <title>Валентина Валецкая&nbsp;· Mobile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;900&display=swap" rel="stylesheet">
