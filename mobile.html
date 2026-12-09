@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
 <link rel="stylesheet" href="css/mobile.css?v=footer-tree-figma-dec08">
 <link rel="stylesheet" href="css/modal.css?v=case-spacing-dec09">
-<link rel="stylesheet" href="css/statistics-case.css?v=case-spacing-dec09">
+<link rel="stylesheet" href="css/statistics-case.css?v=mediawall-case-media-assets-dec09-release">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
   const caseTheme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
@@ -91,10 +91,10 @@
     object-fit: contain;
     object-position: center bottom;
   }
-  .case--short > .case__img {
-    object-fit: cover;
+  .case--short > .case__img,
+  .case[href="#case-mediawall"] > .case__img {
+    object-fit: contain;
   }
-  .case[href="#case-mediawall"] > .case__img { object-fit: contain; }
   .case__meta {
     display: flex;
     flex-wrap: wrap;
@@ -164,7 +164,7 @@
   </a>
   <a class="case case--short" href="#case-mediawall">
     <h2 class="case__h"><em>Медиастена</em> в&nbsp;профиле</h2>
-    <img class="case__img" src="assets/cases/mediawall/cover-figma-dec07.png" alt="" loading="lazy">
+    <img class="case__img" src="assets/cases/mediawall/cover-main-dec09.png" alt="" loading="lazy">
     <p class="case__meta"><span data-case-period="case-mediawall"></span><span>Mobile</span></p>
   </a>
   <a class="case" href="#case-path">
@@ -256,8 +256,8 @@
 </script>
 
 <script src="js/sky.js?v=11230410"></script>
-<script src="js/cases.js?v=onboarding-post-count-dec09"></script>
-<script src="js/statistics-case.js?v=case-problem-copy-dec09"></script>
+<script src="js/cases.js?v=mediawall-card-formats-dec09-release"></script>
+<script src="js/statistics-case.js?v=first-click-copy-dec09-release"></script>
 <script src="js/contact-flight.js?v=footer-tree-figma-dec08"></script>
 <script>
   ContactFlight(document.querySelector('.contacts-preview'), document.querySelector('.contacts-preview .cx__fx'), { compact: true });

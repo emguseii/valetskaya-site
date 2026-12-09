@@ -278,11 +278,12 @@ html[data-v="2"] .nc__d{order:-1}
 /* ══ Вариант №2 · 25.11 ночью: кейсы по Figma 230:4427, «Обо мне» по 252:10056, кнопки 270:5745/5787 ══ */
 /* Кейсы: всё привязано к центральной оси (центр блока = ось и длинная верёвка). Координаты — как во фрейме, от верха статистики */
 html[data-v="2"] .nc{display:block;position:relative;max-width:none;--mini-case-gap-extra:var(--s-48);height:calc(2779px + var(--mini-case-gap-extra));margin-top:84px}
-html[data-v="2"] .nc--mediawall{height:2300px;--mini-case-gap-extra:0px}
+html[data-v="2"] .nc--mediawall{height:calc(2300px + var(--mini-case-gap-extra));--mini-case-gap-extra:322px}
 html[data-v="2"] .nc > *{position:absolute;margin:0}
 html[data-v="2"] .nc__big--1{left:calc(50% - 490px);top:0;width:490px}
 html[data-v="2"] .nc__big--2{left:50%;top:695px;width:500px}
 html[data-v="2"] .nc__big--3{left:calc(50% - 592px);top:1145px;width:592px}
+html[data-v="2"] .nc--mediawall .nc__big--3{top:calc(1145px + var(--mini-case-gap-extra))}
 html[data-v="2"] .nc__more{left:50%;top:calc(1824px + var(--mini-case-gap-extra));padding:0;justify-self:auto}
 html[data-v="2"] .nc__small{display:none}
 /* мелкие: три разные композиции (Figma 238:8769, 255:10428, 270:5597); между блоками названий 154 */
@@ -507,7 +508,7 @@ html.calm-about[data-v="2"] #pile :is(.card:not(.card--hung), .toy) { animation:
 
 html[data-v="2"] #pile.about-copy-preview .card__l { display:block; text-align:left; }
 
-html[data-v="2"] .nc--mediawall .nc__big--4 { left:50%; top:1824px; width:500px; }
+html[data-v="2"] .nc--mediawall .nc__big--4 { left:50%; top:calc(1824px + var(--mini-case-gap-extra)); width:500px; }
 html[data-v="2"] .nc--mediawall .nc__big--4 .nc__cv { width:500px; height:333px; }
 html[data-v="2"] .nc--mediawall .nc2s { cursor:inherit; }
 html[data-v="2"] .nc--mediawall .nc2s:hover :is(.nc2s__cv, .nc2s__cv img) { transform:none; }
@@ -515,3 +516,14 @@ html[data-v="2"] .nc--mediawall .nc2s:hover :is(.nc2s__cv, .nc2s__cv img) { tran
 html[data-v="2"] a[href="#case-mediawall"] :is(.nc__cv, .nc2s__cv, .file__pv) img {
   object-fit: contain;
 }
+
+/* Главная: обложка медиастены по фрейму Figma — стеклянный квадрат с изображением без внутренних полей. */
+html[data-v="2"] .nc--mediawall .nc__big--2 .nc__cv {
+  width: 500px;
+  height: auto;
+  aspect-ratio: 3600 / 3792;
+  background: rgba(255,255,255,.2);
+}
+html[data-v="2"] .nc--mediawall .nc__big--2 .nc__cv img { object-fit: contain; }
+html[data-v="2"] .nc--mediawall .nc__big--2:hover .nc__cv img,
+html[data-v="2"] .nc--mediawall .nc__big--2:focus-visible .nc__cv img { transform: scale(1.02); }

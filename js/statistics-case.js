@@ -63,10 +63,10 @@ const statisticsCase = {
       ${caseMediaWindow('Стало', `<div class="stat-window__phone">${statisticsImage('app-after-base.png')}${statisticsImage('app-after.png', 'Статистика в&nbsp;приложении после редизайна')}</div>`, 'phone')}
     </div>`],
     ['Библиотека компонентов', `<p>Я&nbsp;собрала графики, таблицы и&nbsp;шаблоны страниц в&nbsp;библиотеку для&nbsp;WEB и&nbsp;приложения. Добавила правила применения и&nbsp;примеры. Смежные команды могут добавлять свои метрики в&nbsp;готовую структуру</p>
-    ${statisticsScreen('Графики, фильтры и&nbsp;таблицы', 'library-overview.png', 'library')}`],
-    ['Что показали тесты', `<p>Для&nbsp;теста WEB-версии я&nbsp;собрала интерактивный прототип. На&nbsp;сессиях выяснилось, что&nbsp;авторам непривычно искать статистику во&nbsp;вкладках по&nbsp;форматам. К&nbsp;запуску мы&nbsp;предусмотрели онбординг и&nbsp;пояснения к&nbsp;метрикам.<br>В&nbsp;немодерируемых тестах мобильной версии мы&nbsp;проверили, как&nbsp;авторы меняют период и&nbsp;переключаются между форматами</p>
-    ${caseMediaWindow('Тест первого клика', `<p class="stat-test-question">Вы&nbsp;хотите посмотреть, какие охваты были в&nbsp;начале октября.<br>Куда&nbsp;бы вы&nbsp;нажали, чтобы это&nbsp;сделать?</p><div class="stat-test-image">${statisticsImage('first-click-figma.png', 'Карта первых кликов')}</div>
-      <ul class="stat-test-labels"><li>Необрезанный таб</li><li>Новички с&nbsp;НТ</li><li>Старый с&nbsp;ОТ</li></ul>`, 'first-click')}
+    ${statisticsScreen('Форматы карточек по&nbsp;типу контента', 'card-types-formats.png', 'library')}`],
+    ['Что показали тесты', `<p>Для&nbsp;теста WEB-версии я&nbsp;собрала интерактивный прототип. На&nbsp;сессиях выяснилось, что&nbsp;авторам непривычно искать статистику во&nbsp;вкладках по&nbsp;форматам. К&nbsp;запуску мы&nbsp;предусмотрели онбординг и&nbsp;пояснения к&nbsp;метрикам.</p>
+      <p>В&nbsp;немодерируемых тестах мобильной версии мы&nbsp;проверили, как&nbsp;авторы меняют период и&nbsp;переключаются между форматами. В&nbsp;тесте первого клика участникам предложили посмотреть, какие охваты были в&nbsp;начале октября, и&nbsp;выбрать, куда&nbsp;нажать</p>
+    ${caseMediaWindow('Тест первого клика', `<div class="stat-test-image">${statisticsImage('first-click-2026-12-09.png', 'Тепловые карты первых кликов в&nbsp;трёх вариантах теста')}</div>`, 'first-click')}
     <p class="stat-copy-break">Календарь был закреплён внизу экрана, но&nbsp;участники <mark>путали его&nbsp;с&nbsp;переключателем «По&nbsp;дням»</mark> над&nbsp;графиком. После теста я&nbsp;перенесла календарь под&nbsp;заголовок «Статистика», чтобы показать, что&nbsp;выбранный период относится ко&nbsp;всему разделу</p>
     <div class="stat-row stat-row--ux">
       ${statisticsScreen('До&nbsp;теста', 'ux-before.png', 'phone')}

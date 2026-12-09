@@ -92,7 +92,7 @@ window.CASES = {
   'case-mediawall': {
     h: 'Медиастена в&nbsp;профиле',
     meta: ['Mobile'],
-    img: 'assets/cases/mediawall/case-cover-final.png',
+    img: 'assets/cases/mediawall/cover-case-dec09.png',
     sections: [
       ['Коротко', caseCards([
         ['Проблема', 'Ленту нужно листать запись за&nbsp;записью, чтобы оценить автора до&nbsp;подписки'],
@@ -106,13 +106,13 @@ window.CASES = {
           ${mediaWallScreen('after', 'Стало', 'Тот&nbsp;же профиль с&nbsp;сеткой публикаций', 'phone', 'jpg')}
         </div>`],
       ['Карточки публикаций', `<p>Собрала карточки для&nbsp;разных форматов и&nbsp;состояний: доступных, скрытых, закреплённых и&nbsp;ошибочных</p>
-        ${mediaWallScreen('formats-final', 'Карточки и&nbsp;состояния публикаций', 'Карточки постов для&nbsp;близких друзей, закреплённых публикаций, контента 18+, блокировки, загрузки, ошибки и&nbsp;удалённого контента', 'mediawall-sheet')}`],
+        ${mediaWallScreen('card-types-formats-dec09', 'Форматы карточек по&nbsp;типу контента', 'Форматы карточек по типу контента: посты, клипы, видео, донаты, текстовые публикации и состояния карточек', 'mediawall-sheet')}`],
       ['Быстрые действия в&nbsp;предпросмотре', `<p>Долгое нажатие открывает публикацию поверх сетки. Я&nbsp;предложила вынести в&nbsp;предпросмотр действия для&nbsp;посетителя: поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>
         <p>При&nbsp;возврате из&nbsp;ленты сетка сохраняет место просмотра&nbsp;— посетитель продолжает листать профиль без&nbsp;повторного поиска</p>
         <div class="stat-row mediawall-preview-row mediawall-preview-row--matched">
           ${mediaWallScreen('actions-final', 'Действия по&nbsp;Long tap', 'Меню быстрых действий по&nbsp;долгому нажатию публикации', 'mediawall-sheet')}
           ${caseMediaWindow('Демонстрация', `<video controls playsinline preload="none" poster="assets/cases/mediawall/preview-demo.jpg" aria-label="Демонстрация медиастены в приложении">
-            <source src="assets/cases/mediawall/preview-demo-final.mp4" type="video/mp4">
+            <source src="assets/cases/mediawall/preview-demo-web.mp4" type="video/mp4">
           </video>`, 'mediawall-video')}
         </div>`],
       ['Что получилось', caseCards([
@@ -321,7 +321,7 @@ window.openCaseModal = function (modal, body, id) {
   const lead = c.lead ? `<p class="cm__lead">${c.lead}</p>` : '';
   const placeholder = (windows || onboardingLayout) && id !== 'case-stat';
   const coverSource = placeholder ? c.img || 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
-  const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="2800" height="1636"' : '';
+  const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="4926" height="2958"' : '';
   const coverImage = coverSource ? `<img src="${coverSource}"${id === 'case-path' ? ' width="1440" height="840"' : mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Профиль ВКонтакте и сетка публикаций' : ''}">` : '';
   const cover = figmaStatistics ? c.cover : featureLayout ? caseMediaWindow('', coverImage, 'mediawall-cover') :
     windows && coverImage ? caseMediaWindow('', coverImage, 'case-cover') :
