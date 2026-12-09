@@ -695,3 +695,24 @@ html.case-meta-plain #modal#modal.case-modal--feature .cm__meta .chip {
 html.mobile-page .case-modal--onboarding.case-modal--edge .case-modal__shell > .cm__nav {
   right: calc(max(var(--close-inset), env(safe-area-inset-right) + 8px) + 10px);
 }
+
+/* Wide case preview. Keep the 1200:800 shell-to-content ratio. */
+@media (min-width: 701px) {
+  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) {
+    padding-block: 3dvh;
+  }
+
+  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) .case-modal__in {
+    height: 94dvh;
+    max-height: 94dvh;
+  }
+}
+
+@supports (opacity: calc(1px / 1px)) {
+  @media (min-width: 1180px) {
+    #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) {
+      --stat-modal-scale: clamp(.9, calc(92vw / 1200px), 1.5);
+      --modal-gap: 4vw;
+    }
+  }
+}
