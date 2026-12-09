@@ -28,7 +28,7 @@
   --stat-copy-break: calc(32px * var(--stat-modal-scale));
 }
 #modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__shell {
-  width: min(calc(1200px * var(--stat-modal-scale)), 100%);
+  width: 100%;
   border-radius: var(--stat-shell-radius);
   background: #163b90 linear-gradient(175deg, #163b90, #19469f);
   box-shadow: 0 16px 48px #102d8533;
@@ -692,7 +692,7 @@ html.mobile-page .case-modal--onboarding.case-modal--edge .case-modal__shell > .
   @media (min-width: 1180px) {
     #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) {
       --stat-modal-scale: clamp(.9, calc(92vw / 1200px), 1.5);
-      --modal-gap: 4vw;
+    --modal-gap: 3dvh;
     }
   }
 }

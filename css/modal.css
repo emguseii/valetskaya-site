@@ -1,14 +1,14 @@
 /* Модалка кейса (web и mobile): без скроллбара и без фокус-обводки при открытии.
    Сверху полоса прогресса чтения, справа штрихи-навигация по разделам. */
 .case-modal{
-  --modal-gap:30px;
+  --modal-gap:3vh;
   display:grid;
   place-items:center;
   padding:var(--modal-gap);
 }
 .case-modal__shell{
   position:relative;
-  width:min(1440px,100%);
+  width:100%;
   overflow:hidden;
   border-radius:32px;
   --close-inset:48px;
@@ -43,7 +43,7 @@
 .case-modal__x:focus:not(:focus-visible){outline:none}
 .cm__progress{position:absolute;inset:0 0 auto;height:6px;z-index:6;pointer-events:none}
 @media (max-width:700px){
-  .case-modal{--modal-gap:12px;padding-inline:0}
+  .case-modal{--modal-gap:12px}
   .case-modal__shell{border-radius:32px;--close-inset:18px;animation:up .4s var(--ease)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -384,19 +384,17 @@
 
 /* На мобильной странице оболочка кейса занимает весь экран. */
 html.mobile-page #modal.case-modal--edge {
-  --modal-gap: 0px;
-  padding: 0;
+  --modal-gap: 12px;
 }
 
 html.mobile-page #modal.case-modal--edge .case-modal__shell {
   width: 100%;
-  border-radius: 0;
-  animation: none;
+  border-radius: 32px;
 }
 
 html.mobile-page #modal.case-modal--edge .case-modal__in--case {
-  height: 100dvh;
-  max-height: 100dvh;
+  height: auto;
+  max-height: calc(100dvh - 2 * var(--modal-gap));
 }
 
 html.mobile-page #modal.case-modal--edge .case-modal__x {
@@ -406,9 +404,9 @@ html.mobile-page #modal.case-modal--edge .case-modal__x {
 
 /* Веб-навигация по фрейму 495:8790. */
 .cm__next.cm__next--text {
-  width: min(100%, 800px);
+  width: 100%;
   margin-inline: auto;
-  gap: var(--s-20);
+  gap: var(--s-16);
 }
 
 .cm__next--text a {
