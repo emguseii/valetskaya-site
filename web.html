@@ -4,6 +4,12 @@
 <meta charset="utf-8"><link rel="icon" type="image/webp" href="assets/favicon.webp?v=eyes-2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
+  if (/\/(?:web|mobile)\.html$/.test(location.pathname)) {
+    const cleanUrl = new URL(location.href);
+    cleanUrl.pathname = cleanUrl.pathname.replace(/(?:web|mobile)\.html$/, '') || '/';
+    if (cleanUrl.searchParams.get('release') === 'mediawall-open') cleanUrl.searchParams.delete('release');
+    history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+  }
   if (!new URLSearchParams(location.search).has('desktop') && !matchMedia('(min-width: 700px)').matches) {
     location.replace('mobile.html' + location.search + location.hash);
   }
