@@ -22,10 +22,10 @@
   --stat-shell-radius: calc(var(--stat-radius) * 2);
   --stat-nav-edge: max(calc((100vw - 1200px * var(--stat-modal-scale)) / 2), var(--modal-gap));
   --stat-gap: calc(12px * var(--stat-modal-scale));
-  --stat-section: calc(96px * var(--stat-modal-scale));
-  --stat-section-short: calc(96px * var(--stat-modal-scale));
+  --stat-section: calc(48px * var(--stat-modal-scale));
+  --stat-section-short: calc(48px * var(--stat-modal-scale));
   --stat-media: calc(48px * var(--stat-modal-scale));
-  --stat-copy-break: calc(48px * var(--stat-modal-scale));
+  --stat-copy-break: calc(32px * var(--stat-modal-scale));
 }
 #modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__shell {
   width: min(calc(1200px * var(--stat-modal-scale)), 100%);
@@ -99,7 +99,7 @@
   font-kerning: normal;
   text-wrap: pretty;
 }
-:is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec > .cm__h3 + p { margin-top: var(--s-8); }
+:is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec > .cm__h3 + p { margin-top: var(--s-4); }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec .stat-copy-break { margin-block: var(--stat-copy-break); margin-inline: 0; }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec > :last-child { margin-bottom: 0; }
 :is(.case-modal--figma-statistics, .case-modal--editorial) mark { background: none; color: var(--lime); }
@@ -397,10 +397,10 @@
     --type-stat-section: 400 calc(22px * var(--stat-type-scale))/calc(28px * var(--stat-type-scale)) var(--display);
     --type-stat-body: var(--type-stat-body-mobile);
     --type-stat-lead: var(--type-stat-lead-mobile);
-    --stat-section: calc(64px * var(--stat-modal-scale));
-    --stat-section-short: calc(64px * var(--stat-modal-scale));
+    --stat-section: calc(40px * var(--stat-modal-scale));
+    --stat-section-short: calc(40px * var(--stat-modal-scale));
     --stat-media: calc(30px * var(--stat-modal-scale));
-    --stat-copy-break: calc(36px * var(--stat-modal-scale));
+    --stat-copy-break: calc(24px * var(--stat-modal-scale));
   }
   #modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__in { padding: calc(70px * var(--stat-modal-scale)) calc(16px * var(--stat-modal-scale)) calc(48px * var(--stat-modal-scale)); }
   :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__h3 { font: var(--type-stat-section); }
