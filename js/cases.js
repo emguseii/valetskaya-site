@@ -60,7 +60,7 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
   element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
 });
 
-const mediaWallScreen = (file, caption, alt, variant, extension = 'png') => caseMediaWindow(
+const mediaWallScreen = (file, caption, alt, variant, extension = 'webp') => caseMediaWindow(
   caption,
   `<img src="assets/cases/mediawall/figma-${file}.${extension}?v=20261207-assets" alt="${alt}" loading="lazy">`,
   variant,
@@ -92,7 +92,7 @@ window.CASES = {
   'case-mediawall': {
     h: 'Медиастена в&nbsp;профиле',
     meta: ['Mobile'],
-    img: 'assets/cases/mediawall/cover-case-dec09.png',
+    img: 'assets/cases/mediawall/cover-case-dec09.webp',
     sections: [
       ['Коротко', caseCards([
         ['Проблема', 'Ленту нужно листать запись за&nbsp;записью, чтобы оценить автора до&nbsp;подписки'],
@@ -141,7 +141,7 @@ window.CASES = {
       ['Редизайн веб-версии', '<p>Я&nbsp;спроектировала новый раздел статистики, где автор может анализировать разные форматы контента сообщества в&nbsp;одном месте</p><p>Для&nbsp;веба подготовила макеты десяти разделов. На&nbsp;вкладке «Общее» я&nbsp;собрала ключевые показатели сообщества. Чтобы посмотреть статистику клипов, автор может перейти в&nbsp;раздел «Клипы», а&nbsp;данные по&nbsp;конкретной публикации открыть из&nbsp;таблицы. Вкладки согласовала с&nbsp;командами клипов, видео, музыки и&nbsp;донатов</p>'],
       ['Стало', statAfter],
       ['Статистика в&nbsp;приложении', '<p>Мобильную версию единой статистики спроектировала с&nbsp;нуля. На&nbsp;небольшом экране отдельно продумала навигацию по&nbsp;форматам, отображение графиков и&nbsp;управление ими</p>' + statMobileComparison],
-      ['Библиотека компонентов', '<p>С&nbsp;нуля спроектировала графики для&nbsp;статистики и&nbsp;собрала их&nbsp;вместе с&nbsp;таблицами и&nbsp;шаблонами страниц в&nbsp;локальную библиотеку. Команды могли добавлять свои метрики и&nbsp;переиспользовать общую структуру раздела и&nbsp;её&nbsp;компоненты</p><figure class="cm__figure"><img src="assets/statistics-library-transparent.png" alt="Обзор библиотеки компонентов статистики" loading="lazy"><figcaption>Графики, таблицы и&nbsp;шаблоны страниц для&nbsp;статистики на&nbsp;вебе и&nbsp;в&nbsp;приложении</figcaption></figure>'],
+      ['Библиотека компонентов', '<p>С&nbsp;нуля спроектировала графики для&nbsp;статистики и&nbsp;собрала их&nbsp;вместе с&nbsp;таблицами и&nbsp;шаблонами страниц в&nbsp;локальную библиотеку. Команды могли добавлять свои метрики и&nbsp;переиспользовать общую структуру раздела и&nbsp;её&nbsp;компоненты</p><figure class="cm__figure"><img src="assets/statistics-library-transparent.webp" alt="Обзор библиотеки компонентов статистики" loading="lazy"><figcaption>Графики, таблицы и&nbsp;шаблоны страниц для&nbsp;статистики на&nbsp;вебе и&nbsp;в&nbsp;приложении</figcaption></figure>'],
       ['Что показал тест', '<p>Для&nbsp;веб-теста я&nbsp;собрала интерактивный прототип. На&nbsp;сессиях увидели, что авторам непривычно искать статистику во&nbsp;вкладках по&nbsp;форматам. Для&nbsp;запуска команда предусмотрела онбординг и&nbsp;пояснения к&nbsp;метрикам</p><p>В&nbsp;немодерируемом тесте администраторы сообществ с&nbsp;трудом находили вкладки за&nbsp;краем экрана и&nbsp;путали календарь внизу с&nbsp;переключателем «по&nbsp;дням»</p><p>После&nbsp;теста я&nbsp;перенесла общий календарь наверх и&nbsp;добавила прокрутку ряда при&nbsp;выборе вкладки, чтобы показать соседние разделы</p>' + statPeriodComparison],
       ['Что получилось', '<dl class="cm__dl"><dt>Релиз</dt><dd>Единая статистика вышла на&nbsp;вебе в&nbsp;декабре&nbsp;2024&nbsp;года, в&nbsp;приложении&nbsp;— через&nbsp;два месяца</dd><dt>Переиспользование</dt><dd>Компоненты библиотеки использовали в&nbsp;кабинете автора VK Видео и&nbsp;на&nbsp;страницах монетизации</dd><dt>Пресс-релиз</dt><dd><a href="https://vk.com/press/authors-data-new">Анонс ВКонтакте&nbsp;↗</a></dd></dl>'],
       ['Что сделала&nbsp;бы иначе', '<p>С&nbsp;самого начала проверяла&nbsp;бы ключевые решения на&nbsp;обеих платформах и&nbsp;заранее договорилась&nbsp;бы о&nbsp;метриках после&nbsp;запуска.</p>']

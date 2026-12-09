@@ -183,7 +183,9 @@ html[data-cases=n1] .nc{display:grid;grid-template-columns:628px 628px;max-width
 .nc__cv--3x2{width:307.5px;height:205px}
 .nc__cv--5x4{width:592.5px;height:474px}
 .nc__d{display:flex;flex-direction:column;gap:var(--s-12)}
-.nc__h{font:400 44px/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.nc__big--1 .nc__d,.nc__big--3 .nc__d{box-sizing:border-box;padding-inline:var(--s-12)}
+.nc__big--2 .nc__d,.nc__big--4 .nc__d{box-sizing:border-box;padding-left:var(--s-12)}
+.nc__h{font:400 42px/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase}
 .nc__h em,.nc__g{font-style:normal;color:var(--lime)}
 .nc__m{font:var(--type-card-meta);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .nc__big:hover .nc__cv{transform:translateY(-6px)}
@@ -230,7 +232,7 @@ html[data-v="2"] .v7 .lines path.on{stroke:#fff;stroke-width:1.8}
 html[data-v="2"] .v7:is(.h-fix,.h-old) .tag__hole{background:#0b3aa8;border:0;width:10px;height:10px;left:110px;top:12px}
 /* длинная верёвка во всю страницу: лежит под кейсами и карточками, над небом */
 .longrope{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden}
-.longrope__p{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linecap:round}
+.longrope__p{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1.5;stroke-linecap:round}
 html[data-v="2"] .cases,html[data-v="2"] .about,html[data-v="2"] .cx{position:relative;z-index:1}
 html[data-v="2"] .stage{position:relative;z-index:2}
 /* карточка, на которой висит верёвка: дырочка сверху по центру, не таскается */
@@ -258,15 +260,23 @@ html[data-v="2"] .nc__sh{padding-top:0}
 @media (prefers-reduced-motion:reduce){.nc__scv,.nc__scv img{transition:none}}
 /* «Обо мне»: карточка на верёвке — бирка (Figma 243:8893): прямые углы, лайм, подпись по центру, тень; качается на дырочке */
 html[data-v="2"] #pile .card--hung{width:360px!important;padding:var(--s-32) 14px var(--s-16);text-align:center;box-shadow:0 29px 50px -18px rgba(0,20,69,.55);transform-origin:50% 17px}
+html[data-v="2"] #pile .card__l{margin:0 0 var(--s-12)}
+html[data-v="2"] #pile .card__h{margin:0 0 var(--s-12)}
+html[data-v="2"] #pile .card p{margin:0}
 html[data-v="2"] .card--hung .card__l{font:var(--type-card-meta);color:#4a4a45}
-html[data-v="2"] .card--hung ul{margin-top:6px;text-align:left;font:400 16.95px/1.4 var(--text)}
+html[data-v="2"] .card--hung ul{margin:0;text-align:left;font:400 16.95px/1.4 var(--text)}
+html[data-v="2"] .card--hung li+li{margin-top:var(--s-4)}
 /* «пошатай»: карточки чуть покачиваются, каждая в своём ритме; при перетаскивании — стоят */
 @keyframes cardSway{from{rotate:-.7deg;translate:0 -2px}to{rotate:.7deg;translate:0 2px}}
-@keyframes hungSway{from{rotate:-1.8deg}to{rotate:1.8deg}}
+@keyframes hungSwayDamped{
+  0%,100%{rotate:0deg}
+  50%{rotate:-1.8deg}
+}
 html[data-v="2"] #pile :is(.card,.toy){animation:cardSway 4.6s ease-in-out infinite alternate}
 html[data-v="2"] #pile :is(.card,.toy):nth-child(2n){animation-duration:5.4s;animation-delay:-1.3s}
 html[data-v="2"] #pile :is(.card,.toy):nth-child(3n){animation-duration:3.9s;animation-delay:-2.1s}
-html[data-v="2"] #pile .card--hung{animation:hungSway 3.6s ease-in-out infinite alternate}
+html[data-v="2"] #pile .card--hung{animation:none}
+html[data-v="2"] #pile .card--hung.sway-once{animation:hungSwayDamped 3.6s ease-in-out 1 both}
 html[data-v="2"] #pile :is(.card,.toy).grab{animation:none}
 html[data-v="2"] .pile__glass{transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){html[data-v="2"] #pile :is(.card,.toy){animation:none}}
@@ -422,7 +432,7 @@ html[data-v="2"] .name{top:160px}
 /* Зелёные линии главной используют тот же акцент, что и подписи папок. */
 html[data-v="2"] .v7 .lines path{stroke:var(--lime);stroke-width:2}
 html[data-v="2"] .v7 .stage.focus .lines path.on{stroke:url(#ropeFade)}
-html[data-v="2"] .longrope__p{stroke:rgba(255,255,255,.55);stroke-width:calc(1.2px * var(--s,1))}
+html[data-v="2"] .longrope__p{stroke:rgba(255,255,255,.3);stroke-width:calc(1.2px * var(--s,1))}
 /* футер — поля 48 (Figma 243:8878) */
 html[data-v="2"] .foot{height:auto;padding:16px var(--foot-edge) var(--foot-edge);align-items:flex-end}
 html[data-v="2"] .foot__meta{font-family:var(--text);font-size:11px;font-weight:500;line-height:1.65;translate:0 3px;color:rgba(255,255,255,.65);white-space:normal}

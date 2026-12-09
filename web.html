@@ -56,7 +56,7 @@ html.case-meta-plain #modal#modal .cm__meta .chip + .chip::before { content:"·"
 </style>
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.28'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); const caseTransition = new URLSearchParams(location.search).get('case-transition'); if (caseTransition === 'short') d.classList.add('case-transition-preview'); else if (caseTransition !== 'folder') d.classList.add('case-folderless-preview'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=mediawall-home-cover-dec09-v2">
+<link rel="stylesheet" href="css/v2.css?v=about-card-spacing-final-sway-dec10">
 <script>
   const heroPreview = new URLSearchParams(location.search);
   const heroVariant = heroPreview.get('hero');
@@ -222,7 +222,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
       <b class="file__t">Подписчики.case</b><span class="file__m">Модерация сообщества</span><span class="plate"><b>Кейс в&nbsp;процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
     <button class="file" type="button" data-locked><span class="file__pv file__pv--ad"><b>AD</b><span class="chip">В&nbsp;процессе</span></span>
       <b class="file__t">Рекламный баннер.case</b><span class="file__m">запуск за&nbsp;3&nbsp;недели</span><span class="plate"><b>Кейс в&nbsp;процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
-    <a class="file" href="#case-mediawall"><span class="file__pv"><img src="assets/cases/mediawall/cover-main-dec09.png" alt=""></span><b class="file__t">Медиастена в&nbsp;профиле</b><span class="file__m"><time data-case-year="case-mediawall"></time> · Mobile</span></a>
+    <a class="file" href="#case-mediawall"><span class="file__pv"><img src="assets/cases/mediawall/cover-main-dec09.webp" alt=""></span><b class="file__t">Медиастена в&nbsp;профиле</b><span class="file__m"><time data-case-year="case-mediawall"></time> · Mobile</span></a>
   </div>
 </section>
 
@@ -261,8 +261,8 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 
 <!-- 5 · ФУТЕР — вместе с контактами один экран (Figma 172:2945) -->
 <footer class="foot">
-  <!-- футер по Figma 243:8877 «Web / Footer» (24.11, 21:35): слева строка © в две строки, справа «наверх» -->
-  <p class="foot__meta">Шрифт <a href="https://www.rieslingtype.com/" target="_blank" rel="noopener">RT&nbsp;Obligat&nbsp;— Riesling Type</a><br>© 2026 Валентина Валецкая&nbsp;· Санкт-Петербург</p>
+  <!-- футер по Figma 243:8877 «Web / Footer» (24.11, 21:35): слева подпись автора, справа «наверх» -->
+  <p class="foot__meta">Валентина Валецкая&nbsp;· Санкт-Петербург</p>
   <a class="foot__up" href="#top" aria-label="Наверх"></a>
 </footer>
 
@@ -290,7 +290,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     cards[0].innerHTML = '<span class="card__l">VK · май&nbsp;2024 — окт&nbsp;2026</span><b class="card__h">Опыт автора</b><p>Проектировала инструменты для&nbsp;авторов сообществ</p>';
     cards[1].innerHTML = '<span class="card__l">с чем работала</span><ul><li>Сценарии на&nbsp;стыке продуктов</li><li>Работа в&nbsp;рамках редизайна</li><li>Проверка решений в&nbsp;исследованиях</li><li>Защита решений перед стейкхолдерами</li></ul>';
     cards[1].style.paddingTop = '24px';
-    cards[1].style.paddingBottom = '28px';
+    cards[1].style.paddingBottom = '22px';
     cards[3].innerHTML = '<span class="card__l">AI в&nbsp;работе</span><p>Собираю прототипы в&nbsp;коде,<br>разбираю сценарии и&nbsp;делегирую<br>мелкие задачи в&nbsp;Figma</p>';
     cards[2].style.minHeight = '125px';
     cards[3].style.width = '300px';
@@ -331,11 +331,11 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 </script>
 <script src="assets/intro/animation.js?v=eyes-third-row"></script>
 <script src="js/eyes.js?v=first-mousemove"></script>
-<script src="js/cases.js?v=mediawall-card-formats-dec09-release"></script>
-<script src="js/statistics-case.js?v=first-click-copy-dec09-release"></script>
+<script src="js/cases.js?v=lossless-webp-dec09"></script>
+<script src="js/statistics-case.js?v=lossless-webp-dec09"></script>
 <script src="js/contact-flight.js?v=footer-tree-figma-dec08"></script>
 <script src="js/web.js?v=sky-mid-approved"></script>
-<script src="js/v2.js?v=mediawall-home-cover-dec09-v1"></script>
+<script src="js/v2.js?v=balanced-card-dec10"></script>
 <script src="js/ui-sounds.js?v=activation-dec06"></script>
 </body>
 </html>

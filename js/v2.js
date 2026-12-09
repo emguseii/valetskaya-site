@@ -138,7 +138,7 @@
   const mediawallPreview = true;
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
   const notifications = slot => big(slot, '#case-notifications', '3x2', 'carousel.webp', 'Кастомные <em>уведомления</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
-  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-main-dec09.png', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
+  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-main-dec09.webp', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
   cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
     ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', '<em>Статистика ВКонтакте</em><br>для веба и приложения', casePeriods['case-stat'] + ' · WEB · Mobile')}
     ${mediawallPreview ? mediawall('nc__big--2') : notifications('nc__big--2')}
@@ -357,6 +357,15 @@
   // 2) карточка, на которой висит верёвка: дырочка сверху, не таскается
   const card = document.querySelector('#pile .card--lime'); if (!card) return;
   card.insertAdjacentHTML('afterbegin', '<i class="card__hole" aria-hidden="true"></i>'); card.classList.add('card--hung');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const swayOnEntry = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      card.classList.add('sway-once');
+      swayOnEntry.disconnect();
+    }, { threshold: 0 });
+    card.addEventListener('animationend', () => card.classList.remove('sway-once'), { once: true });
+    swayOnEntry.observe(card);
+  }
   // её идея 25.11: карточку на верёвке тоже можно тащить — схватили, она перестаёт качаться и верёвка исчезает; ↺ возвращает всё
   // слои «Обо мне» (её правка 25.11): «курсы» (кремовая) над «образованием» (белая), игрушка над голубой «после работы»
   const pileItems = [...document.querySelectorAll('#pile .card, #pile .toy')];

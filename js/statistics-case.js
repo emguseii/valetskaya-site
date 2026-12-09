@@ -16,7 +16,8 @@ customElements.define('stat-prototype-device', class extends HTMLElement {
 });
 
 function statisticsImage(file, alt = '') {
-  return `<img src="${statisticsAsset}${file}" alt="${alt}" loading="lazy">`;
+  const optimizedFile = file.replace(/\.png$/i, '.webp');
+  return `<img src="${statisticsAsset}${optimizedFile}" alt="${alt}" loading="lazy">`;
 }
 
 function statisticsScreen(title, file, variant) {
