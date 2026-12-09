@@ -66,13 +66,11 @@ const mediaWallScreen = (file, caption, alt, variant, extension = 'png') => case
   variant,
 );
 
-function onboardingScreens(screens) {
-  const windows = screens.map(([file, caption]) => caseMediaWindow(
-    caption,
-    `<img src="assets/cases/onboarding/${file}.png" alt="${caption}" loading="lazy">`,
-    'phone',
-  ));
-  return `<div class="stat-row onboarding-screens">${windows.join('')}</div>`;
+function onboardingScreen(file, title, width, height, imageWidth, windowWidth, inset, variant = 'onboarding-illustration') {
+  return caseMediaWindow(title,
+    `<img src="assets/cases/onboarding/${file}.webp" width="${width}" height="${height}" alt="${title}" loading="lazy"
+      class="onboarding-image" style="--onboarding-image-width:calc(100% * ${imageWidth} / ${windowWidth});--onboarding-inset:calc(100% * ${inset} / ${windowWidth})">`,
+    variant);
 }
 
 function caseNdaPanel(
@@ -152,54 +150,48 @@ window.CASES = {
   'case-path': {
     h: 'Как помочь новому автору <em>не&nbsp;бросить сообщество</em>',
     meta: ['WEB', 'Mobile'],
-    img: 'assets/case2-cover.webp',
+    img: 'assets/cases/onboarding/case-cover.webp',
     sections: [
       ['Коротко', caseCards([
         ['Задача', 'Подготовить сообщество для&nbsp;попадания в&nbsp;рекомендации'],
         ['Мой вклад', 'Сократила создание сообщества до&nbsp;одного экрана и&nbsp;спроектировала два сценария онбординга для&nbsp;iOS, Android и&nbsp;WEB'],
-        ['Результат', 'В&nbsp;21‑дневном A/B‑тесте пошаговых подсказок полностью оформленных сообществ стало примерно на&nbsp;16&nbsp;% больше на&nbsp;Android'],
+        ['Результат', 'В&nbsp;21‑дневном A/B‑тесте пошаговых подсказок полностью оформленных сообществ стало примерно на&nbsp;16% больше на&nbsp;Android'],
       ])],
       ['Точка входа в&nbsp;создание сообщества', `
         <p>Задачей было точнее измерить конверсию в&nbsp;создание сообщества и&nbsp;сделать кнопку «+» понятнее. В&nbsp;исследовании больше половины участников не&nbsp;понимали, что «+» создаёт сообщество. Некоторые нажимали на&nbsp;него из&nbsp;любопытства, и&nbsp;такие нажатия искажали оценку конверсии</p>
-        <div class="stat-row mediawall-preview-row onboarding-test-panels" role="group" aria-label="Тест на понимание точки входа">
-          ${caseMediaWindow('Тест 10&nbsp;секунд', '<img src="assets/cases/onboarding/entry-ten-second-body.png" alt="Три варианта кнопки создания сообщества" loading="lazy">', 'research')}
-          ${caseMediaWindow('Представьте, что&nbsp;произойдёт…', '<img src="assets/cases/onboarding/entry-expectation-body.png" alt="Экран сообщества из задания на понимание кнопки" loading="lazy">', 'research')}
-        </div>
-        <p>Я&nbsp;провела немодерируемое исследование трёх вариантов кнопки. Подпись «Создать&nbsp;сообщество» оказалась самой заметной и&nbsp;понятной. Но&nbsp;мы&nbsp;остановились на&nbsp;кнопке «Создать»: разница в&nbsp;результатах была небольшой, а&nbsp;вариант с&nbsp;подписью «Создать&nbsp;сообщество» обходился дороже в&nbsp;разработке</p>
-        ${caseMediaWindow('На&nbsp;кнопку «Создать&nbsp;сообщество» пришлось 2&nbsp;% первых кликов', `
-          <div class="onboarding-first-click">
-            <div>
-              <p><strong>Вопрос</strong><br>Перед вами экран раздела «Сообщества». Представьте, что&nbsp;вы&nbsp;хотите открыть раздел ваших подписок на&nbsp;сообщества. Куда&nbsp;бы&nbsp;вы&nbsp;нажали?</p>
-              <p><strong>Выборка</strong><br>226&nbsp;респондентов</p>
-            </div>
-            <img src="assets/cases/onboarding/entry-first-click.png" alt="Распределение первых кликов на экране раздела «Сообщества»" width="329" height="460" loading="lazy">
-          </div>`, 'case-illustration')}
-        <p>Для&nbsp;iOS и&nbsp;Android мы&nbsp;учли расположение раздела «Сообщества». Если&nbsp;он&nbsp;есть в&nbsp;таб-баре, показываем «+». Если&nbsp;раздела нет, показываем текстовую кнопку «Создать». Мы&nbsp;исходили из&nbsp;того, что&nbsp;те, кто&nbsp;часто заходит в&nbsp;«Сообщества», понимают значение «+»</p>`
-        + onboardingScreens([
-          ['entry-tab', '«+» в&nbsp;разделе на&nbsp;нижней панели'],
-          ['entry-create', '«Создать», когда раздела нет на&nbsp;панели'],
-        ])],
-      ['Создание сообщества', '<p>Чтобы&nbsp;создать сообщество, автор сначала выбирал его&nbsp;цель, затем на&nbsp;отдельных шагах указывал название и&nbsp;приватность и&nbsp;искал тематику в&nbsp;длинном списке. Я&nbsp;перенесла название и&nbsp;выбор тематики в&nbsp;одну форму создания сообщества и&nbsp;добавила поиск по&nbsp;темам.</p><p>Вместо&nbsp;отдельного экрана выбора цели я&nbsp;добавила в&nbsp;форму переключатель «Бизнес‑инструменты». Он&nbsp;включал преднастройки для&nbsp;бизнес‑сообществ</p>' + onboardingScreens([
-        ['creation-form', 'Форма создания с&nbsp;бизнес-инструментами'],
-        ['topic-search', 'Поиск по&nbsp;тематикам'],
-      ])],
-      ['Оформление сообщества', '<p>Я&nbsp;проверяла, смогут&nbsp;ли подсказки в&nbsp;самом сообществе заменить дополнительные экраны оформления. Для&nbsp;этого добавила контекстный онбординг и&nbsp;дополнительно обновила страницу загрузки обложки</p>' + onboardingScreens([
-        ['context-hints', 'Подсказки на&nbsp;странице сообщества'],
-        ['cover-upload', 'Загрузка обложки'],
-      ]) + '<p>В&nbsp;тесте без&nbsp;экранов оформления авторы реже заполняли описание и&nbsp;контакты и&nbsp;приглашали друзей. Подсказки не&nbsp;компенсировали это снижение, поэтому&nbsp;мы&nbsp;сохранили экраны оформления и&nbsp;добавили к&nbsp;ним подсказки.</p>' + onboardingScreens([
-        ['setup-avatar', 'Установка аватара'],
-        ['setup-description', 'Добавление описания'],
-      ])],
-      ['Первые шаги автора', '<p>Аналитика показывала, что&nbsp;отток был особенно высоким в&nbsp;первые 120&nbsp;дней ведения сообщества. Отсутствие роста подписчиков сильнее демотивировало авторов, чем&nbsp;отписки. При&nbsp;этом в&nbsp;рекомендации попадали только оформленные и&nbsp;активные сообщества: с&nbsp;аватаркой, обложкой, описанием и&nbsp;регулярными публикациями.</p><p>Я&nbsp;предложила показывать путь к&nbsp;этим условиям по&nbsp;шагам: оформить сообщество, опубликовать первые посты, набрать подписчиков, затем публиковать регулярно. Следующий шаг открывался после&nbsp;выполнения предыдущего, чтобы&nbsp;автор сосредоточился на&nbsp;задаче, важной на&nbsp;текущем этапе развития сообщества</p>' + onboardingScreens([
-        ['step-setup', 'Оформить сообщество'],
-        ['step-posts', 'Опубликовать пять постов'],
-        ['step-followers', 'Набрать десять подписчиков'],
-        ['step-regular', 'Публиковать регулярно'],
-      ])],
-      ['Что получилось', caseCards([
+        <div class="stat-row onboarding-test-panels onboarding-compact-media">${onboardingScreen('entry-ten-second', 'Тест 10&nbsp;секунд', 2400, 775, 616, 624, 20, 'onboarding-research')}${onboardingScreen('entry-expectation', 'Тест на&nbsp;понятность', 1004, 792, 252, 264, 20, 'onboarding-research')}</div>
+        <p>Я&nbsp;провела немодерируемое исследование трёх вариантов кнопки. Подпись «Создать&nbsp;сообщество» оказалась самой заметной и&nbsp;понятной. Чтобы проверить, путают&nbsp;ли эту кнопку с&nbsp;переходом в&nbsp;подписки, я&nbsp;провела тест первого клика</p>
+        <p>Участникам предложили открыть свои подписки на&nbsp;экране «Сообщества». На&nbsp;кнопку «Создать&nbsp;сообщество» нажали 5&nbsp;из&nbsp;226&nbsp;респондентов</p>
+        ${onboardingScreen('entry-test', 'Карта первых кликов при&nbsp;поиске подписок', 1497, 1530, 462, 900, 24)}
+        <p>Мы&nbsp;выбрали кнопку «Создать»: разница в&nbsp;результатах была небольшой, а&nbsp;вариант «Создать&nbsp;сообщество» обходился дороже в&nbsp;разработке</p>
+        <p>На&nbsp;iOS и&nbsp;Android мы&nbsp;учитывали расположение раздела «Сообщества». Если он&nbsp;есть в&nbsp;таб-баре, показываем «+». Если раздела нет, показываем кнопку «Создать». Мы&nbsp;исходили из&nbsp;того, что постоянные посетители раздела понимают значение «+»</p>
+        <div class="stat-row onboarding-screens onboarding-entry-options">${onboardingScreen('entry-tab', '«Сообщества» в&nbsp;таб-баре', 1108, 2400, 194, 444, 28, 'onboarding-entry-screen')}${onboardingScreen('entry-create', '«Сообщества» вне таб-бара', 1108, 2400, 194, 444, 28, 'onboarding-entry-screen')}</div>
+      `],
+      ['Оформление сообщества', `
+        <p>Я&nbsp;проверяла, смогут&nbsp;ли подсказки в&nbsp;самом сообществе заменить дополнительные экраны оформления. Для&nbsp;этого добавила контекстный онбординг</p>
+        ${onboardingScreen('initial', 'Первые экраны после создания сообщества', 2400, 1124, 824, 900, 28)}
+        ${onboardingScreen('context', 'Раскрытые контекстные подсказки', 2400, 1792, 562, 900, 28)}
+        <p>В&nbsp;тесте без&nbsp;экранов оформления авторы реже заполняли описание и&nbsp;контакты и&nbsp;приглашали друзей. Поэтому мы&nbsp;сохранили экраны оформления и&nbsp;добавили к&nbsp;ним подсказки</p>
+      `],
+      ['Обложка сообщества', `
+        <p>Я&nbsp;обновила страницу загрузки обложки и&nbsp;проработала действия для&nbsp;трёх состояний</p>
+        <div class="stat-row onboarding-screens onboarding-cover-grid">${onboardingScreen('no-cover', 'Установка обложки', 2400, 1387, 630, 900, 28)}${onboardingScreen('with-cover', 'Есть обложка', 2400, 2274, 344, 444, 28)}${onboardingScreen('live-cover', 'Есть живая обложка', 2400, 2274, 344, 444, 28)}</div>
+      `],
+      ['Первые шаги автора', `
+        <p>Аналитика показывала, что отток был особенно высоким в&nbsp;первые 120&nbsp;дней ведения сообщества. Отсутствие роста подписчиков сильнее демотивировало авторов, чем отписки. При&nbsp;этом в&nbsp;рекомендации попадали только оформленные и&nbsp;активные сообщества: с&nbsp;аватаркой, обложкой, описанием и&nbsp;регулярными публикациями</p>
+        <p>Я&nbsp;предложила показывать путь к&nbsp;этим условиям по&nbsp;шагам: оформить сообщество, опубликовать первые посты, набрать подписчиков, затем публиковать регулярно. Следующий шаг открывался после выполнения предыдущего, чтобы автор мог сосредоточиться на&nbsp;текущей задаче</p>
+        ${onboardingScreen('steps', 'Пошаговый онбординг', 2400, 1836, 868, 900, 28, 'onboarding-steps')}
+        <p>Сразу после первой публикации подсказка предлагает автору поделиться постом со&nbsp;своими подписчиками</p>
+        ${onboardingScreen('sharing', 'Поделиться постом', 2400, 1391, 631, 900, 28)}
+        <p>Я&nbsp;продумала, как автор может скрыть онбординг. После повторного закрытия подсказки больше не&nbsp;появляются</p>
+        ${onboardingScreen('dismiss', 'Логика скрытия блоков', 2400, 611, 860, 900, 28)}
+        <p>После прохождения онбординга или закрытия последнего блока автор видит окно со&nbsp;ссылками на&nbsp;полезные материалы</p>
+        ${onboardingScreen('complete', 'Завершение онбординга', 2400, 1387, 564, 900, 28)}
+      `],
+      ['Что получилось', '<p>Пошаговые подсказки проверили в&nbsp;A/B‑тесте</p>' + caseCards([
         ['Упростила создание', 'Заменила несколько обязательных экранов одной формой создания сообщества'],
-        ['Увеличила число оформленных сообществ', 'На&nbsp;Android в&nbsp;21‑дневном A/B‑тесте пошагового онбординга их&nbsp;стало примерно на&nbsp;16&nbsp;% больше'],
-        ['Авторы чаще публиковали', 'В&nbsp;21‑дневном A/B‑тесте доля авторов, опубликовавших не&nbsp;меньше пяти постов, выросла примерно на&nbsp;10&nbsp;% на&nbsp;iOS и&nbsp;Android'],
+        ['Оформление', 'На&nbsp;Android полностью оформленных сообществ стало примерно на&nbsp;16% больше'],
+        ['Публикации', 'Доля авторов, опубликовавших не&nbsp;меньше пяти постов, выросла примерно на&nbsp;10% на&nbsp;iOS и&nbsp;Android'],
         ['Масштабирование', 'Онбординг адаптировали для&nbsp;бизнес‑сообществ'],
       ])],
       ['Что сделала&nbsp;бы иначе', '<p>Оценить результаты A/B‑теста было сложно: мы&nbsp;запустили несколько изменений одновременно. Я&nbsp;бы сначала проверила подсказки в&nbsp;самом сообществе, сохранив экраны оформления. Затем отдельно протестировала&nbsp;бы сценарий без&nbsp;этих экранов. Так было&nbsp;бы проще понять, как каждое изменение влияет на&nbsp;заполнение сообщества.</p><p>Также я&nbsp;бы проверила, сохраняется&nbsp;ли эффект от&nbsp;пошагового онбординга в&nbsp;долгосрочной перспективе</p>']
@@ -332,7 +324,7 @@ window.openCaseModal = function (modal, body, id) {
   const placeholder = (windows || onboardingLayout) && id !== 'case-stat';
   const coverSource = placeholder ? c.img || 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
   const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="2800" height="1636"' : '';
-  const coverImage = coverSource ? `<img src="${coverSource}"${mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Профиль ВКонтакте и сетка публикаций' : ''}">` : '';
+  const coverImage = coverSource ? `<img src="${coverSource}"${id === 'case-path' ? ' width="1440" height="840"' : mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Профиль ВКонтакте и сетка публикаций' : ''}">` : '';
   const cover = figmaStatistics ? c.cover : featureLayout ? caseMediaWindow('', coverImage, 'mediawall-cover') :
     windows && coverImage ? caseMediaWindow('', coverImage, 'case-cover') :
     coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
@@ -349,12 +341,15 @@ window.openCaseModal = function (modal, body, id) {
   modal.classList.toggle('case-modal--editorial', theme === 'window' && ['case-mediawall', 'case-path', 'case-notifications'].includes(id));
   modal.classList.toggle('case-modal--mediawall', mediaWallLayout);
   modal.classList.toggle('case-modal--feature', featureLayout);
+  modal.classList.toggle('case-modal--onboarding', onboardingLayout);
   modal.classList.toggle('case-modal--paper', paper);
   modal.classList.toggle('case-modal--reader', reader);
   modal.classList.toggle('case-modal--sky', sky);
   if (creamStudy) modal.dataset.creamStudy = theme === 'window' ? 'navy' : theme;
   else delete modal.dataset.creamStudy;
   modal.classList.toggle('case-modal--windows', windows);
+  const shell = modal.querySelector('.case-modal__shell');
+  shell.querySelector(':scope > .cm__nav')?.remove();
   body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper || statisticsLayout ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
@@ -493,6 +488,7 @@ window.openCaseModal = function (modal, body, id) {
     });
   };
   const nav = body.querySelector('.cm__nav');
+  if (onboardingLayout) shell.append(nav);
   const { signal } = modal.caseLayout;
   scroller.addEventListener('pointermove', ({ pointerType }) => {
     if (pointerType === 'mouse' && nav.contains(document.activeElement)) {
@@ -503,6 +499,6 @@ window.openCaseModal = function (modal, body, id) {
     delete nav.dataset.pointer;
   }, { signal });
   scroller.onscroll = upd; upd();
-  links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scroller.scrollTo({ top: sectionTop(sections[i]) - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); });
+  links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scroller.scrollTo({ top: Math.max(0, sectionTop((onboardingLayout && sections[i].querySelector('h2, h3')) || sections[i]) - 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); });
   return true;
 };

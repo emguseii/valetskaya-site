@@ -364,13 +364,13 @@
     order: 0;
   }
 }
-:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__nav {
+:is(.case-modal--figma-statistics, .case-modal--editorial) .cm__nav {
   right: calc(var(--stat-nav-edge) + 38px);
   top: 50%;
   gap: 0;
 }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__nav a { height: 28px; }
-:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__nav a::before {
+:is(.case-modal--figma-statistics, .case-modal--editorial) .cm__nav a::before {
   top: 50%;
   left: 50%;
   right: auto;
@@ -380,13 +380,13 @@
   border-radius: 50%;
   background: #ffffff78;
 }
-:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__nav a.on::before {
+:is(.case-modal--figma-statistics, .case-modal--editorial) .cm__nav a.on::before {
   width: 8px;
   height: 8px;
   background: var(--lime);
 }
 @media (max-width: 1100px) {
-  :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__nav { display: none; }
+  :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__nav { display: none; }
   .stat-row--ux > img { display: none; }
 }
 @media (max-width: 700px) {
@@ -660,25 +660,38 @@ html.case-meta-plain #modal#modal.case-modal--feature .cm__meta .chip {
 #modal .case-modal__body .cm__meta { gap: 0; }
 #modal .case-modal__body .cm__meta .chip + .chip::before { content: "·" / ""; margin-inline: 8px; }
 
-.onboarding-first-click {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 329px);
-  align-items: center;
-  gap: var(--stat-media);
-  padding: var(--s-20);
-}
-.onboarding-first-click img { display: block; width: 100%; height: auto; }
-@media (max-width: 700px) {
-  .onboarding-first-click { grid-template-columns: minmax(0, 1fr); }
-  .onboarding-first-click img { width: min(100%, 329px); }
-}
-
-.onboarding-screens .stat-window--phone .stat-window__body > img {
+/* Insets and media widths follow the source window rather than the viewport. */
+.case-modal--onboarding .stat-window__body { background: var(--stat-panel); }
+.case-modal--onboarding .stat-window__body > .onboarding-image {
+  width: var(--onboarding-image-width);
   height: auto;
-  aspect-ratio: auto;
-  border-radius: 0;
+  margin: var(--onboarding-inset) auto;
 }
+.stat-window--onboarding-research .stat-window__body > .onboarding-image { margin-bottom: 0; }
+.stat-window--onboarding-entry-screen .stat-window__body > img {
+  border-radius: 8.25% / 3.81%;
+  corner-shape: superellipse(4);
+}
+.onboarding-test-panels {
+  grid-template-columns: minmax(0, 624fr) minmax(0, 264fr);
+}
+.onboarding-cover-grid > :first-child { grid-column: 1 / -1; }
+.case-modal--onboarding .cm__sec > :is(.stat-window, .stat-row) { margin-top: var(--stat-copy-break); }
+.case-modal--onboarding .cm__sec > .onboarding-compact-media,
+.case-modal--onboarding .cm__sec > .stat-window--onboarding-steps {
+  margin-top: calc(32px * var(--stat-modal-scale));
+}
+.case-modal--onboarding .cm__sec > .stat-window + .stat-window { margin-top: var(--stat-media); }
+.case-modal--onboarding.case-modal--feature .cm__sec > p:has(+ p) { margin-bottom: 0; }
+.case-modal--onboarding.case-modal--feature .cm__sec > p + p { margin-top: 1lh; }
 @media (max-width: 700px) {
-  .onboarding-screens { grid-template-columns: minmax(0, 1fr); }
+  .onboarding-screens, .onboarding-test-panels { grid-template-columns: minmax(0, 1fr); }
 }
 
+.case-modal--onboarding .case-modal__shell > .cm__nav {
+  position: absolute;
+  right: 38px;
+}
+html.mobile-page .case-modal--onboarding.case-modal--edge .case-modal__shell > .cm__nav {
+  right: calc(max(var(--close-inset), env(safe-area-inset-right) + 8px) + 10px);
+}
