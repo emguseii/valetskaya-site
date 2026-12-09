@@ -39,7 +39,7 @@
   color: #f4f6ff;
 }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body {
-  width: min(calc(800px * var(--stat-modal-scale)), 100%);
+  width: min(960px, calc(800px * var(--stat-modal-scale)), 100%);
   --cm-section-gap: var(--stat-section);
 }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec {
@@ -217,7 +217,7 @@
 }
 .stat-window--phone .stat-window__body > :is(img, .stat-window__phone) {
   display: block;
-  width: min(calc(250px * var(--stat-modal-scale)), 100%);
+  width: min(calc(250px * var(--stat-modal-scale)), 300px, 100%);
   aspect-ratio: 1875 / 3765;
   margin-inline: auto;
 }
@@ -700,6 +700,7 @@ html.mobile-page .case-modal--onboarding.case-modal--edge .case-modal__shell > .
 /* Wide case preview. Keep the 1200:800 shell-to-content ratio. */
 @media (min-width: 701px) {
   #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) {
+    --stat-copy-measure: 100%;
     padding-block: 3dvh;
   }
 
@@ -715,30 +716,5 @@ html.mobile-page .case-modal--onboarding.case-modal--edge .case-modal__shell > .
       --stat-modal-scale: clamp(.9, calc(92vw / 1200px), 1.5);
       --modal-gap: 4vw;
     }
-  }
-}
-
-/* Keep room for the case layout without letting the illustrations fill it. */
-@media (min-width: 701px) {
-  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) {
-    --stat-media-max: 960px;
-    --stat-phone-max: 300px;
-  }
-
-  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge)
-    .cm__sec > :is(.stat-row, .stat-window, .cm__img, .cm__figure, .cm__compare, .cm__gallery, picture) {
-    max-inline-size: var(--stat-media-max);
-    margin-inline: auto;
-  }
-
-  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge)
-    .stat-window--phone .stat-window__body > :is(img, .stat-window__phone) {
-    max-inline-size: var(--stat-phone-max);
-  }
-}
-
-@media (min-width: 1180px) {
-  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) .case-modal__body {
-    width: min(1200px, calc(820px * var(--stat-modal-scale)), 100%);
   }
 }
