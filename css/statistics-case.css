@@ -717,3 +717,28 @@ html.mobile-page .case-modal--onboarding.case-modal--edge .case-modal__shell > .
     }
   }
 }
+
+/* Keep room for the case layout without letting the illustrations fill it. */
+@media (min-width: 701px) {
+  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) {
+    --stat-media-max: 960px;
+    --stat-phone-max: 300px;
+  }
+
+  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge)
+    .cm__sec > :is(.stat-row, .stat-window, .cm__img, .cm__figure, .cm__compare, .cm__gallery, picture) {
+    max-inline-size: var(--stat-media-max);
+    margin-inline: auto;
+  }
+
+  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge)
+    .stat-window--phone .stat-window__body > :is(img, .stat-window__phone) {
+    max-inline-size: var(--stat-phone-max);
+  }
+}
+
+@media (min-width: 1180px) {
+  #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) .case-modal__body {
+    width: min(1200px, calc(820px * var(--stat-modal-scale)), 100%);
+  }
+}
