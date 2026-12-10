@@ -315,7 +315,8 @@
 }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__next .cm__next-previous { align-items: flex-start; }
 #modal.case-modal--editorial .cm__next .cm__next-forward {
-  justify-self: end;
+  justify-self: stretch;
+  width: 100%;
   align-items: flex-end;
   text-align: end;
 }

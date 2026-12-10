@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
-<link rel="stylesheet" href="css/mobile.css?v=footer-tree-figma-dec08">
-<link rel="stylesheet" href="css/modal.css?v=modal-equal-margins-dec09">
-<link rel="stylesheet" href="css/statistics-case.css?v=modal-equal-margins-dec09">
+<link rel="stylesheet" href="css/mobile.css?v=mobile-footer-arrow-right-dec10">
+<link rel="stylesheet" href="css/modal.css?v=case-spacing-dec09">
+<link rel="stylesheet" href="css/statistics-case.css?v=next-hover-fill-dec10">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
   const caseTheme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
@@ -203,11 +203,8 @@
 </section>
 </main>
 
-<footer class="foot">
-  <div class="foot__top"><img src="assets/hero-name-v5.webp" alt="Валентина Валецкая" width="1438" height="393"><a class="foot__up" href="#top" aria-label="Наверх"></a></div>
-  <nav class="foot__nav"><a href="#cases">Кейсы</a><a href="#about">Обо&nbsp;мне</a><a href="#contacts">Контакты</a></nav>
-  <a class="foot__cv" href="cv.pdf" target="_blank" rel="noopener">Скачать CV ↗</a>
-  <p class="foot__meta">Валентина Валецкая&nbsp;· Санкт-Петербург</p>
+<footer class="foot" id="contacts-preview-slot">
+  <a class="foot__up" href="#top" aria-label="Наверх"></a>
 </footer>
 
 <div class="case-modal case-modal--edge" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h" hidden>
@@ -235,7 +232,6 @@
     </div>
   </section>
   <footer class="foot">
-    <p class="foot__meta">Валентина Валецкая&nbsp;· Санкт-Петербург</p>
     <a class="foot__up" href="#top" aria-label="Наверх"></a>
   </footer>
 </div>
@@ -245,7 +241,7 @@
     const preview = document.getElementById('web-contacts-preview').content.cloneNode(true);
     const contacts = preview.querySelector('section');
     document.getElementById('contacts').remove();
-    document.querySelector('.foot').replaceWith(preview);
+    document.getElementById('contacts-preview-slot').replaceWith(preview);
     document.body.classList.add('web-contacts-preview');
     const dock = document.querySelector('.dock');
     dock.after(dock.querySelector('.sound-toggle'));

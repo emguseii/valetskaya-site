@@ -435,7 +435,7 @@ html[data-v="2"] .v7 .stage.focus .lines path.on{stroke:url(#ropeFade)}
 html[data-v="2"] .longrope__p{stroke:rgba(255,255,255,.3);stroke-width:calc(1.2px * var(--s,1))}
 /* футер — поля 48 (Figma 243:8878) */
 html[data-v="2"] .foot{height:auto;padding:16px var(--foot-edge) var(--foot-edge);align-items:flex-end}
-html[data-v="2"] .foot__meta{font-family:var(--text);font-size:11px;font-weight:500;line-height:1.65;translate:0 3px;color:rgba(255,255,255,.65);white-space:normal}
+html[data-v="2"] .foot__meta{font:500 13px/normal var(--text);letter-spacing:normal;text-transform:none;translate:none;color:rgba(255,255,255,.62);white-space:normal}
 html[data-v="2"] .foot__up{flex:none;margin-bottom:0}
 /* при ховере папки длинная вертикальная верёвка тоже уходит в прозрачность, как остальные чужие линии */
 .longrope{transition:opacity .3s ease}
