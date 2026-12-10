@@ -108,7 +108,7 @@
 .case-modal__body .cm__h{padding:0;color:#fff}
 .case-modal__body .cm__h em,.cm--statistics .cm__h{color:#e6ff39}
 .case-modal__body .cm__meta .chip{color:#fff;background:transparent}
-.case-modal__body .cm__sec p{max-width:var(--case-copy-measure)}
+.case-modal__body .cm__sec p,.case-modal__body .cm__lead,.case-modal__body .cm__ul li{max-width:var(--case-copy-measure)}
 .case-modal__body .cm__img{
   display:block;
   width:100%;

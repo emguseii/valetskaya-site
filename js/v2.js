@@ -137,7 +137,7 @@
 (() => { const cs = document.querySelector('.cases'); if (!cs) return;
   const mediawallPreview = true;
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
-  const notifications = slot => big(slot, '#case-notifications', '3x2', 'carousel.webp', 'Кастомные <em>уведомления</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
+  const notifications = slot => big(slot, '#case-notifications', '3x2', 'notifications/notifications.png', 'Уведомления <em>от сообщества</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
   const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-main-dec09.webp', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
   cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
     ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', '<em>Статистика ВКонтакте</em><br>для веба и приложения', casePeriods['case-stat'] + ' · WEB · Mobile')}

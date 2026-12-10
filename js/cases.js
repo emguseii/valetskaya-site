@@ -35,7 +35,7 @@ const statPeriodComparison = `<div class="cm__compare">
   ${statFigure('blue-period-after', 'Календарь в&nbsp;верхней части экрана статистики', 'После&nbsp;теста&nbsp;· календарь наверху')}
 </div>`;
 
-const caseCards = entries => `<dl class="cm__dl">${entries.map(([label, text]) => `<dt>${label}</dt><dd>${text}</dd>`).join('')}</dl>`;
+const caseCards = (entries, modifier = '') => `<dl class="cm__dl${modifier ? ` ${modifier}` : ''}">${entries.map(([label, text]) => `<dt>${label}</dt><dd>${text}</dd>`).join('')}</dl>`;
 function caseMediaWindow(title, content, variant, buttons = true) {
   return `<figure class="stat-window stat-window--${variant}">
     <figcaption>${buttons ? `<img src="assets/cases/statistics/figma/window-buttons.svg" alt="" width="32" height="8">` : ''}${title}</figcaption>
@@ -215,15 +215,17 @@ window.CASES = {
     ]
   },
   'case-notifications': {
-    h: 'Кастомные уведомления',
+    h: 'Уведомления от сообщества',
     meta: ['WEB', 'Mobile'],
-    img: 'assets/case-placeholder.svg',
+    img: null,
     sections: [
-      ['Коротко', caseCards([
-        ['Проблема', 'Подписчики получали уведомления обо&nbsp;всех новых публикациях, даже если следили только за&nbsp;отдельными темами или&nbsp;форматами'],
-        ['Мой вклад', 'Спроектировала выбор видов спорта для&nbsp;болельщиков и&nbsp;настройку уведомлений по&nbsp;форматам для&nbsp;читателей сообществ'],
-      ])],
-      ['Контекст', '<p>Задача охватывала VK Спорт и&nbsp;сообщества ВКонтакте</p>'],
+      ['Проблема', '<p>VK Спорт публиковал около 30 постов в&nbsp;день — примерно 850 в&nbsp;месяц, с&nbsp;сезонными колебаниями. Подписчик получал уведомления о&nbsp;каждом посте, хотя мог интересоваться только одним или&nbsp;несколькими видами спорта. В&nbsp;исследовании среди причин отключения уведомлений называли их&nbsp;избыток и&nbsp;нерелевантные публикации</p>'],
+      ['Контекст', '<p>На&nbsp;встрече эмпатии я&nbsp;собрала наблюдения по&nbsp;четырём участникам. Им&nbsp;хотелось получать уведомления только о&nbsp;некоторых форматах.</p><p>Колокольчик было легко пропустить, а&nbsp;после сохранения не&nbsp;хватало заметного подтверждения. Поэтому настройку важно показывать рядом с&nbsp;интересующим контентом и&nbsp;ясно сообщать о&nbsp;результате</p>'],
+      ['Вклад и результат', caseCards([
+        ['Мой вклад', 'Я&nbsp;изучила механики смежных команд и&nbsp;спроектировала выбор формата в&nbsp;трёх точках: после подписки, лайка и&nbsp;повторного визита'],
+        ['Результат', 'В&nbsp;VK Спорт я&nbsp;защитила решение и&nbsp;подготовила макеты к&nbsp;разработке. Также масштабировала решение на&nbsp;все сообщества'],
+      ], 'cm__dl--pair')],
+      ['Варианты настройки уведомлений', `<figure class="cm__case-illustration cm__notification-image"><img src="assets/cases/notifications/notifications.png" alt="Варианты настройки уведомлений от сообщества" loading="lazy"></figure>`, { headingInContent: true }],
       ['Под&nbsp;NDA', caseNdaPanel(), { headingInContent: true }],
     ],
   }
@@ -319,7 +321,7 @@ window.openCaseModal = function (modal, body, id) {
     : casePeriods[id];
   const meta = [figmaStatistics ? 'Июль–Декабрь&nbsp;2024' : period, ...platformMeta];
   const lead = c.lead ? `<p class="cm__lead">${c.lead}</p>` : '';
-  const placeholder = (windows || onboardingLayout) && id !== 'case-stat';
+  const placeholder = (windows || onboardingLayout) && !['case-stat', 'case-notifications'].includes(id);
   const coverSource = placeholder ? c.img || 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
   const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="4926" height="2958"' : '';
   const coverImage = coverSource ? `<img src="${coverSource}"${id === 'case-path' ? ' width="1440" height="840"' : mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Профиль ВКонтакте и сетка публикаций' : ''}">` : '';

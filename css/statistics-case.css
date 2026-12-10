@@ -15,7 +15,7 @@
   --type-stat-result-label: 400 calc(14px * var(--stat-type-scale))/calc(20px * var(--stat-type-scale)) var(--text);
   --type-stat-subheading: 600 calc(17px * var(--stat-type-scale))/calc(24px * var(--stat-type-scale)) var(--text);
   --type-stat-caption: 500 calc(13px * var(--stat-type-scale))/calc(18px * var(--stat-type-scale)) var(--text);
-  --stat-copy-measure: 60ch;
+  --stat-copy-measure: 64ch;
   --stat-panel: rgb(255 255 255 / 10%);
   --stat-label: rgb(255 255 255 / 60%);
   --stat-radius: clamp(16px, 3.333vw, 48px);
@@ -26,6 +26,15 @@
   --stat-section-short: calc(48px * var(--stat-modal-scale));
   --stat-media: calc(48px * var(--stat-modal-scale));
   --stat-copy-break: calc(32px * var(--stat-modal-scale));
+}
+
+#modal.case-modal--editorial .case-modal__body .cm__dl--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  #modal.case-modal--editorial .case-modal__body .cm__dl--pair {
+    grid-template-columns: 1fr;
+  }
 }
 #modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__shell {
   width: 100%;
@@ -92,7 +101,7 @@
 }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec p {
   max-inline-size: var(--stat-copy-measure);
-  margin-block: var(--stat-copy-break);
+  margin-block: 0 var(--s-20);
   margin-inline: 0;
   font: var(--type-stat-body);
   letter-spacing: normal;
@@ -679,7 +688,6 @@ html.mobile-page .case-modal--onboarding.case-modal--edge .case-modal__shell > .
 /* Wide case preview. Keep the 1200:800 shell-to-content ratio. */
 @media (min-width: 701px) {
   #modal:is(.case-modal--figma-statistics, .case-modal--editorial):not(.case-modal--edge) {
-    --stat-copy-measure: 100%;
     padding-block: 3dvh;
   }
 
