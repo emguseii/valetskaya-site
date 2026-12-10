@@ -528,12 +528,12 @@ html[data-v="2"] a[href="#case-mediawall"] :is(.nc__cv, .nc2s__cv, .file__pv) im
   object-fit: contain;
 }
 
-/* Главная: обложка медиастены по фрейму Figma — стеклянный квадрат с изображением без внутренних полей. */
+/* Обложка «Медиастены» без заливки. */
 html[data-v="2"] .nc--mediawall .nc__big--2 .nc__cv {
   width: 500px;
   height: auto;
-  aspect-ratio: 3600 / 3792;
-  background: rgba(255,255,255,.2);
+  aspect-ratio: 1500 / 1254;
+  background: transparent;
 }
 html[data-v="2"] .nc--mediawall .nc__big--2 .nc__cv img { object-fit: contain; }
 html[data-v="2"] .nc--mediawall .nc__big--2:hover .nc__cv img,

@@ -574,3 +574,10 @@ html:not([data-cases]) .file:nth-child(3):hover .file__pv img,html:not([data-cas
 
 /* Наведение на папку (24.11, «гирлянда»): раскрытая папка сама держит наведение — курсор над большой карточкой не «выходит» из папки */
 .folder.on .big{pointer-events:auto}
+
+html .v7 .file.mediawall-home .file__pv,
+html .v7 .file.mediawall-home .file__pv img {
+  background: transparent;
+  box-shadow: none;
+}
+html .v7 .file.mediawall-home .file__pv img { object-fit: contain; }

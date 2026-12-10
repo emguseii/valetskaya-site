@@ -138,7 +138,7 @@
   const mediawallPreview = true;
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
   const notifications = slot => big(slot, '#case-notifications', '4x3', 'notifications/cover-home.png', 'Уведомления<br><em>от сообщества</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
-  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-main-dec09.webp', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
+  const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-main-dec10.webp', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
   cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
     ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', 'NEW <em>статистика ВКонтакте</em><br>для WEB и Mobile', casePeriods['case-stat'] + ' · WEB · Mobile')}
     ${mediawallPreview ? mediawall('nc__big--2') : notifications('nc__big--2')}
@@ -166,6 +166,24 @@
   // её новые обложки x5 (25.11), сжаты до 2x webp; фон 20 % уже внутри картинок
   const car = document.querySelector('.nc__big[href="#case-notifications"] img'); if (car) car.src = 'assets/cases/notifications/cover-home.png';
   const nc = document.querySelector('.nc');
+  if (nc?.hasAttribute('data-case-sequence')) {
+    const cards = [...nc.querySelectorAll(':scope > .nc__big')];
+    const [first, second, ...remaining] = cards;
+    const spaceCases = () => {
+      const gap = second.offsetTop - first.offsetTop - first.offsetHeight;
+      let bottom = second.offsetTop + second.offsetHeight;
+      for (const card of remaining) {
+        const top = bottom + gap;
+        card.style.top = `${top}px`;
+        bottom = top + card.offsetHeight;
+      }
+      nc.style.height = `${bottom}px`;
+    };
+    spaceCases();
+    const cardSizes = new ResizeObserver(spaceCases);
+    cards.forEach(card => cardSizes.observe(card));
+  }
+
   // Первый блок по её компонентам (Figma 290:6454 Folders / Default, 25.11): кадр 1520 → наша сцена 1440 (сдвиг −40 по x, +14 по y,
   // чтобы окно встало на своё место). Папки — пустые стеклянные 120×95 с новыми подписями, бирки и верёвки — как во фрейме
   // лого — её компонент Web/Logo/Имя (Figma 41:91) векторами: рукописная фамилия с обводкой 1px цветом фона
@@ -420,10 +438,10 @@
     const x = caseBounds.left + caseBounds.width / 2 + scrollX;
     const folder = introFolder?.getClientRects().length ? introFolder.getBoundingClientRect() : null;
     const startX = folder ? folder.left + folder.width / 2 + scrollX : x;
-    const offer = root.classList.contains('case-folderless-preview')
-      ? document.querySelector('.intro-figma .intro-offer')?.getBoundingClientRect()
+    const offerDetail = root.classList.contains('case-folderless-preview')
+      ? document.querySelector('.intro-figma .intro-offer-detail')?.getBoundingClientRect()
       : null;
-    const top = (folder?.bottom ?? (offer ? offer.bottom + 24 : firstCase.getBoundingClientRect().top)) + scrollY;
+    const top = (folder?.bottom ?? (offerDetail ? offerDetail.bottom + 10 : firstCase.getBoundingClientRect().top)) + scrollY;
     const bottom = caseBounds.bottom + scrollY;
     const endX = holeBounds.left + holeBounds.width / 2 + scrollX;
     const endY = holeBounds.top + holeBounds.height / 2 + scrollY;

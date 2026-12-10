@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
-<link rel="stylesheet" href="css/web.css?v=mediawall-home-cover-dec09-release">
+<link rel="stylesheet" href="css/web.css?v=mediawall-home-dec10">
 <link rel="stylesheet" href="css/modal.css?v=cases-release-dec10">
 <link rel="stylesheet" href="css/statistics-case.css?v=cases-release-dec10">
 <script>
@@ -56,7 +56,7 @@ html.case-meta-plain #modal#modal .cm__meta .chip + .chip::before { content:"·"
 </style>
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.28'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); const caseTransition = new URLSearchParams(location.search).get('case-transition'); if (caseTransition === 'short') d.classList.add('case-transition-preview'); else if (caseTransition !== 'folder') d.classList.add('case-folderless-preview'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=notifications-home-dec10">
+<link rel="stylesheet" href="css/v2.css?v=mediawall-home-ratio-dec10">
 <script>
   const heroPreview = new URLSearchParams(location.search);
   const heroVariant = heroPreview.get('hero');
@@ -78,7 +78,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     document.head.append(preview);
   }
 </script>
-<link rel="stylesheet" href="assets/intro/hero.css?v=local-dec03-final">
+<link rel="stylesheet" href="assets/intro/hero.css?v=home-figma-composition-dec10">
 </head>
 <body class="v7">
 <div class="sky" aria-hidden="true"></div>
@@ -150,7 +150,8 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
   <li><a href="#case-mediawall">Медиастена профиля</a></li>
   <li>Команда опыта автора</li>
 </ul>
-<p class="intro-offer">Проектирую для&nbsp;авторов<br>и&nbsp;их&nbsp;подписчиков</p>
+<p class="intro-offer">Разбираюсь в&nbsp;сложных<br>задачах → нахожу<br>простые&nbsp;решения</p>
+<p class="intro-offer-detail">Продумываю, как реализовать решение и&nbsp;масштабировать&nbsp;его</p>
 <a class="intro-folder" href="#cases"><img src="assets/intro/folder.svg?v=3" alt="" width="225" height="201"><span>К&nbsp;кейсам</span></a>
     <!-- Папки: стекло, внутри — кусочки кейса. При наведении папка раскрывается в большую -->
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -222,7 +223,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
       <b class="file__t">Подписчики.case</b><span class="file__m">Модерация сообщества</span><span class="plate"><b>Кейс в&nbsp;процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
     <button class="file" type="button" data-locked><span class="file__pv file__pv--ad"><b>AD</b><span class="chip">В&nbsp;процессе</span></span>
       <b class="file__t">Рекламный баннер.case</b><span class="file__m">запуск за&nbsp;3&nbsp;недели</span><span class="plate"><b>Кейс в&nbsp;процессе</b>Дописываю. Расскажу на&nbsp;созвоне</span></button>
-    <a class="file" href="#case-mediawall"><span class="file__pv"><img src="assets/cases/mediawall/cover-main-dec09.webp" alt=""></span><b class="file__t">Медиастена в&nbsp;профиле</b><span class="file__m"><time data-case-year="case-mediawall"></time> · Mobile</span></a>
+    <a class="file mediawall-home" href="#case-mediawall"><span class="file__pv"><img src="assets/cases/mediawall/cover-main-dec10.webp" alt=""></span><b class="file__t">Медиастена в&nbsp;профиле</b><span class="file__m"><time data-case-year="case-mediawall"></time> · Mobile</span></a>
   </div>
 </section>
 
@@ -330,13 +331,13 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     }
   }
 </script>
-<script src="assets/intro/animation.js?v=eyes-third-row"></script>
+<script src="assets/intro/animation.js?v=home-offer-fit-dec10"></script>
 <script src="js/eyes.js?v=first-mousemove"></script>
 <script src="js/cases.js?v=cases-release-dec10"></script>
 <script src="js/statistics-case.js?v=cases-release-dec10"></script>
 <script src="js/contact-flight.js?v=footer-tree-figma-dec08"></script>
 <script src="js/web.js?v=sky-mid-approved"></script>
-<script src="js/v2.js?v=notifications-home-dec10"></script>
+<script src="js/v2.js?v=home-figma-composition-dec10"></script>
 <script src="js/ui-sounds.js?v=activation-dec06"></script>
 </body>
 </html>

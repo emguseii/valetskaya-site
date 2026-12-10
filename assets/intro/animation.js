@@ -11,7 +11,7 @@ window.playFigmaIntro = async function (hero, eyes) {
     sample.selectNodeContents(offer.firstChild);
     const target = frame.getBoundingClientRect().width;
     const current = sample.getBoundingClientRect().width;
-    if (target && current) offer.style.fontSize = `${parseFloat(getComputedStyle(offer).fontSize) * target / current}px`;
+    if (target && current > target) offer.style.fontSize = `${parseFloat(getComputedStyle(offer).fontSize) * target / current}px`;
   }
   fitOffer();
   document.fonts.ready.then(fitOffer);
