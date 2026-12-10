@@ -24,7 +24,8 @@
 .intro-figma-mobile .win__eyes { height:clamp(65px,20vw,118px); }
 .intro-figma-mobile .intro-offer { font-size:clamp(18px,5.9vw,39px); }
 .intro-figma-mobile .intro-folder { margin-block:19.386px 9.386px; }
-.intro-labels { list-style:none; margin:0; padding:0; color:#fff; font:500 12px/1.24 var(--mono); text-shadow:0 1px 5px rgba(8,21,61,.9); }
+.intro-figma { --type-intro-label:500 12px/1.24 var(--mono); }
+.intro-labels { list-style:none; margin:0; padding:0; color:#fff; font:var(--type-intro-label); text-shadow:0 1px 5px rgba(8,21,61,.9); }
 .intro-figma .stage .intro-labels li { position:absolute; z-index:3; display:flex; align-items:baseline; }
 .intro-figma .stage .intro-labels li:nth-child(-n+2) { top:185px; }
 .intro-figma .stage .intro-labels li:nth-child(n+3):nth-child(-n+4) { top:414px; }
@@ -41,8 +42,7 @@
   width:186px;
   color:#fff;
   text-align:center;
-  font:500 11.165px/14.886px var(--mono);
-  letter-spacing:-.23px;
+  font:var(--type-intro-label);
 }
 .intro-figma .stage .intro-offer-detail {
   position:absolute;

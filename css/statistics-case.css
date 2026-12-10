@@ -809,6 +809,8 @@ html.case-meta-plain #modal#modal.case-modal--feature .cm__meta .chip {
 }
 .onboarding-cover-grid > :first-child { grid-column: 1 / -1; }
 .case-modal--onboarding .cm__sec > :is(.stat-window, .stat-row) { margin-top: var(--stat-copy-break); }
+.case-modal--onboarding .cm__sec > .stat-window + p { margin-top: var(--stat-copy-break); }
+.case-modal--onboarding .cm__sec > .stat-row + p { margin-top: var(--stat-copy-break); }
 .case-modal--onboarding .cm__sec > .onboarding-compact-media,
 .case-modal--onboarding .cm__sec > .stat-window--onboarding-steps {
   margin-top: calc(32px * var(--stat-modal-scale));

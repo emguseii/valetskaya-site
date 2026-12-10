@@ -330,6 +330,7 @@ window.openCaseModal = function (modal, body, id) {
   const cover = figmaStatistics ? c.cover : featureLayout ? caseMediaWindow('', coverImage, 'mediawall-cover') :
     windows && coverImage ? caseMediaWindow('', coverImage, 'case-cover') :
     coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
+  const caseCover = id === 'case-path' ? '' : cover;
   const illustrationTitles = {
     'case-car': { 'Что проверяли': 'Варианты карусели' },
   }[id];
@@ -355,7 +356,7 @@ window.openCaseModal = function (modal, body, id) {
   body.innerHTML = `<nav class="cm__nav" aria-label="Разделы кейса">${[paper || statisticsLayout ? 'Обзор' : 'Начало', ...secs.map(s => s[0])].map((t, i) => `<a href="#" data-i="${i}" aria-label="${t.replace(/&nbsp;/g, ' ')}"><span>${t}</span></a>`).join('')}</nav>
     <section class="cm__sec" data-i="0"><h2 class="cm__h" id="modal-h">${c.h}</h2>
       <div class="cm__meta">${meta.map(m => `<span class="chip">${m}</span>`).join('')}</div>
-      ${paper || windows || statisticsLayout ? cover + lead : lead + cover}</section>
+      ${paper || windows || statisticsLayout ? caseCover + lead : lead + caseCover}</section>
     ${secs.map(([title, content, options], i) => `<section class="cm__sec${title === 'Что получилось' ? ' cm__sec--results' : ''}" data-i="${i + 1}">${options?.headingInContent ? '' : `<h3 class="cm__h3">${title}</h3>`}${content.replace(/(<dt>.*?<\/dd>)/g, '<div>$1</div>')}</section>`).join('')}
     <nav class="cm__next${textOnlyNavigation ? ' cm__next--text' : ''}" aria-label="Другие кейсы">
       ${caseLink(previous, 'Предыдущий кейс', 'previous')}
