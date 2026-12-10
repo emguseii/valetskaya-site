@@ -137,10 +137,10 @@
 (() => { const cs = document.querySelector('.cases'); if (!cs) return;
   const mediawallPreview = true;
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
-  const notifications = slot => big(slot, '#case-notifications', '3x2', 'notifications/notifications.png', 'Уведомления <em>от сообщества</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
+  const notifications = slot => big(slot, '#case-notifications', '4x3', 'notifications/cover-home.png', 'Уведомления<br><em>от сообщества</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
   const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-main-dec09.webp', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
   cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
-    ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', '<em>Статистика ВКонтакте</em><br>для веба и приложения', casePeriods['case-stat'] + ' · WEB · Mobile')}
+    ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', 'NEW <em>статистика ВКонтакте</em><br>для WEB и Mobile', casePeriods['case-stat'] + ' · WEB · Mobile')}
     ${mediawallPreview ? mediawall('nc__big--2') : notifications('nc__big--2')}
     ${big('nc__big--3', '#case-path', '5x4', 'onboarding.webp', '<em>+16%</em> оформленных<br>сообществ авторами', casePeriods['case-path'] + ' · WEB · Mobile')}
     ${mediawallPreview ? notifications('nc__big--4') : ''}
@@ -164,7 +164,7 @@
   // обложка статистики (кейс стал 490) и мелкие кейсы по её новой вёрстке (Figma 230:4446, 24.11 22:37): метки слева от оси, порядок медиастена → DS → WIP
   const st = document.querySelector('.nc__big--1 img'); if (st) st.src = 'assets/cases/stat-v4.webp';
   // её новые обложки x5 (25.11), сжаты до 2x webp; фон 20 % уже внутри картинок
-  const car = document.querySelector('.nc__big[href="#case-notifications"] img'); if (car) car.src = 'assets/case-placeholder.svg';
+  const car = document.querySelector('.nc__big[href="#case-notifications"] img'); if (car) car.src = 'assets/cases/notifications/cover-home.png';
   const nc = document.querySelector('.nc');
   // Первый блок по её компонентам (Figma 290:6454 Folders / Default, 25.11): кадр 1520 → наша сцена 1440 (сдвиг −40 по x, +14 по y,
   // чтобы окно встало на своё место). Папки — пустые стеклянные 120×95 с новыми подписями, бирки и верёвки — как во фрейме

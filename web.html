@@ -56,7 +56,7 @@ html.case-meta-plain #modal#modal .cm__meta .chip + .chip::before { content:"·"
 </style>
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.28'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); const caseTransition = new URLSearchParams(location.search).get('case-transition'); if (caseTransition === 'short') d.classList.add('case-transition-preview'); else if (caseTransition !== 'folder') d.classList.add('case-folderless-preview'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=footer-web-nav-style-dec10">
+<link rel="stylesheet" href="css/v2.css?v=notifications-home-dec10">
 <script>
   const heroPreview = new URLSearchParams(location.search);
   const heroVariant = heroPreview.get('hero');
@@ -200,7 +200,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 <section class="cases" id="cases" aria-label="Кейсы">
   <div class="cases__grid">
     <a class="case" href="#case-stat">
-      <h2 class="case__h"><em>Статистика ВКонтакте</em> для&nbsp;веба и&nbsp;приложения</h2>
+      <h2 class="case__h">NEW <em>статистика ВКонтакте</em> для&nbsp;WEB и&nbsp;Mobile</h2>
       <img class="case__img" src="assets/case1-card.webp" alt="Экраны новой статистики сообществ" loading="lazy">
       <ul class="chips"><li class="chip" data-case-period="case-stat"></li><li class="chip">WEB</li><li class="chip">Mobile</li></ul>
           </a>
@@ -209,9 +209,9 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
       <img class="case__img case__img--2" src="assets/case2-card.webp" alt="Карточки онбординга нового автора" loading="lazy">
       <ul class="chips"><li class="chip" data-case-period="case-path"></li><li class="chip">WEB</li><li class="chip">Mobile</li></ul>
           </a>
-    <a class="case" href="#case-notifications">
-      <h2 class="case__h">Уведомления <em>от сообщества</em></h2>
-      <img class="case__img" src="assets/cases/notifications/notifications.png" alt="Варианты настройки уведомлений" loading="lazy">
+    <a class="case case--notifications" href="#case-notifications">
+      <h2 class="case__h">Уведомления<br><em>от сообщества</em></h2>
+      <img class="case__img" src="assets/cases/notifications/cover-home.png" alt="Главный экран уведомлений и пример уведомления от сообщества" loading="lazy">
       <ul class="chips"><li class="chip" data-case-period="case-notifications"></li><li class="chip">WEB</li><li class="chip">Mobile</li></ul>
     </a>
   </div>
@@ -331,11 +331,11 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
 </script>
 <script src="assets/intro/animation.js?v=eyes-third-row"></script>
 <script src="js/eyes.js?v=first-mousemove"></script>
-<script src="js/cases.js?v=notifications-cards-dec10"></script>
+<script src="js/cases.js?v=notifications-no-heading-dec10"></script>
 <script src="js/statistics-case.js?v=lossless-webp-dec09"></script>
 <script src="js/contact-flight.js?v=footer-tree-figma-dec08"></script>
 <script src="js/web.js?v=sky-mid-approved"></script>
-<script src="js/v2.js?v=balanced-card-dec10"></script>
+<script src="js/v2.js?v=notifications-home-dec10"></script>
 <script src="js/ui-sounds.js?v=activation-dec06"></script>
 </body>
 </html>
