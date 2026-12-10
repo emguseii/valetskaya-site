@@ -60,11 +60,13 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
   element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
 });
 
-const mediaWallScreen = (file, caption, alt, variant, extension = 'webp') => caseMediaWindow(
-  caption,
-  `<img src="assets/cases/mediawall/figma-${file}.${extension}?v=20261207-assets" alt="${alt}" loading="lazy">`,
-  variant,
-);
+const mediaWallImage = (file, alt, width, height, revision = '') =>
+  `<img src="assets/cases/mediawall/figma-${file}.webp${revision ? `?v=${revision}` : ''}" width="${width}" height="${height}" alt="${alt}" loading="lazy">`;
+
+const mediaWallFigure = (caption, content, variant) => `<figure class="mediawall-figure mediawall-figure--${variant}">
+  ${content}
+  <figcaption>${caption}</figcaption>
+</figure>`;
 
 function onboardingScreen(file, title, width, height, imageWidth, windowWidth, inset, variant = 'onboarding-illustration') {
   return caseMediaWindow(title,
@@ -92,7 +94,7 @@ window.CASES = {
   'case-mediawall': {
     h: 'Медиастена в&nbsp;профиле',
     meta: ['Mobile'],
-    img: 'assets/cases/mediawall/cover-case-dec09.webp',
+    img: 'assets/cases/mediawall/cover-case-dec10.webp',
     sections: [
       ['Коротко', caseCards([
         ['Проблема', 'Ленту нужно листать запись за&nbsp;записью, чтобы оценить автора до&nbsp;подписки'],
@@ -102,18 +104,18 @@ window.CASES = {
       ['Контекст', `<p>Перед подпиской посетителю важно понять, чем делится автор. В&nbsp;хронологической ленте записи идут одна за&nbsp;другой, и&nbsp;темы с&nbsp;форматами приходится оценивать по&nbsp;отдельности</p>
         <p>Медиастена показывает публикации рядом: так посетитель может выбрать, что&nbsp;открыть, и&nbsp;быстрее сориентироваться в&nbsp;содержании профиля</p>
         <div class="stat-row mediawall-screens">
-          ${mediaWallScreen('before-final', 'Было', 'Профиль с&nbsp;хронологической лентой публикаций', 'phone')}
-          ${mediaWallScreen('after', 'Стало', 'Тот&nbsp;же профиль с&nbsp;сеткой публикаций', 'phone', 'jpg')}
+          ${mediaWallFigure('Было', mediaWallImage('before-dec10', 'В&nbsp;хронологической ленте трудно оценить контент автора и&nbsp;ориентироваться среди публикаций', 1266, 1731, 'comparison-v2'), 'before')}
+          ${mediaWallFigure('Стало', mediaWallImage('after-dec10', 'Сетка облегчает навигацию по&nbsp;публикациям и&nbsp;помогает быстрее оценить контент автора', 1266, 1731, 'comparison-v3'), 'after')}
         </div>`],
       ['Карточки публикаций', `<p>Собрала карточки для&nbsp;разных форматов и&nbsp;состояний: доступных, скрытых, закреплённых и&nbsp;ошибочных</p>
-        ${mediaWallScreen('card-types-formats-dec09', 'Форматы карточек по&nbsp;типу контента', 'Форматы карточек по типу контента: посты, клипы, видео, донаты, текстовые публикации и состояния карточек', 'mediawall-sheet')}`],
+        ${caseMediaWindow('Форматы карточек по&nbsp;типу контента', mediaWallImage('card-types-formats-dec10', 'Форматы карточек по&nbsp;типу контента: посты, клипы, видео, донаты, текстовые публикации и&nbsp;состояния карточек', 1950, 2248, 'layout-v2'), 'mediawall-sheet')}`],
       ['Быстрые действия в&nbsp;предпросмотре', `<p>Долгое нажатие открывает публикацию поверх сетки. Я&nbsp;предложила вынести в&nbsp;предпросмотр действия для&nbsp;посетителя: поставить лайк или&nbsp;перейти к&nbsp;комментариям</p>
         <p>При&nbsp;возврате из&nbsp;ленты сетка сохраняет место просмотра&nbsp;— посетитель продолжает листать профиль без&nbsp;повторного поиска</p>
-        <div class="stat-row mediawall-preview-row mediawall-preview-row--matched">
-          ${mediaWallScreen('actions-final', 'Действия по&nbsp;Long tap', 'Меню быстрых действий по&nbsp;долгому нажатию публикации', 'mediawall-sheet')}
-          ${caseMediaWindow('Демонстрация', `<video controls playsinline preload="none" poster="assets/cases/mediawall/preview-demo.jpg" aria-label="Демонстрация медиастены в приложении">
+        <div class="stat-row mediawall-preview-row">
+          ${mediaWallFigure('Действия по&nbsp;Long Tap', mediaWallImage('actions-final', 'Меню быстрых действий по&nbsp;долгому нажатию публикации', 2400, 2377), 'actions')}
+          ${mediaWallFigure('Демонстрация', `<video controls muted playsinline width="440" height="960" preload="none" poster="assets/cases/mediawall/preview-demo.jpg" aria-label="Демонстрация медиастены в приложении">
             <source src="assets/cases/mediawall/preview-demo-web.mp4" type="video/mp4">
-          </video>`, 'mediawall-video')}
+          </video>`, 'video')}
         </div>`],
       ['Что получилось', caseCards([
         ['Запуск', 'Медиастена вошла в&nbsp;обновление приложения 1&nbsp;декабря&nbsp;2026&nbsp;года'],
@@ -323,8 +325,8 @@ window.openCaseModal = function (modal, body, id) {
   const lead = c.lead ? `<p class="cm__lead">${c.lead}</p>` : '';
   const placeholder = (windows || onboardingLayout) && !['case-stat', 'case-notifications'].includes(id);
   const coverSource = placeholder ? c.img || 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
-  const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="4926" height="2958"' : '';
-  const coverImage = coverSource ? `<img src="${coverSource}"${id === 'case-path' ? ' width="1440" height="840"' : mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Профиль ВКонтакте и сетка публикаций' : ''}">` : '';
+  const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="1642" height="986"' : '';
+  const coverImage = coverSource ? `<img src="${coverSource}"${id === 'case-path' ? ' width="1440" height="840"' : mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Сетка профиля ВКонтакте и примеры карточек публикаций' : ''}">` : '';
   const cover = figmaStatistics ? c.cover : featureLayout ? caseMediaWindow('', coverImage, 'mediawall-cover') :
     windows && coverImage ? caseMediaWindow('', coverImage, 'case-cover') :
     coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
@@ -476,7 +478,23 @@ window.openCaseModal = function (modal, body, id) {
   scroller.focus({ preventScroll: true });
   const bar = modal.querySelector('.cm__progress i'), links = [...body.querySelectorAll('.cm__nav a')], sections = [...body.querySelectorAll('.cm__sec')];
   const sectionTop = section => section.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  const scrollToCaseElement = (element, offset = 24) => {
+    scroller.scrollTo({
+      top: Math.max(0, sectionTop(element) - offset),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  };
+  const prototypeJump = shell.querySelector('.stat-prototype-jump');
+  const prototype = figmaStatistics ? body.querySelector('#stat-prototype') : null;
+  if (prototypeJump) {
+    prototypeJump.hidden = !prototype;
+    prototypeJump.onclick = prototype ? () => {
+      prototype.focus({ preventScroll: true });
+      scrollToCaseElement(prototype, 48);
+    } : null;
+  }
   const upd = () => {
+    if (prototypeJump && prototype) prototypeJump.hidden = scroller.scrollTop > 12;
     const max = scroller.scrollHeight - scroller.clientHeight; bar.style.transform = `scaleX(${max > 0 ? Math.max(0, Math.min(1, scroller.scrollTop / max)) : 1})`;
     let cur = 0; sections.forEach((s, i) => { if (sectionTop(s) - scroller.clientHeight * .35 <= scroller.scrollTop) cur = i; });
     if (scroller.scrollTop >= max - 2) cur = sections.length - 1;
@@ -490,6 +508,26 @@ window.openCaseModal = function (modal, body, id) {
   const nav = body.querySelector('.cm__nav');
   if (onboardingLayout) shell.append(nav);
   const { signal } = modal.caseLayout;
+  const demo = body.querySelector('.mediawall-figure--video video');
+  if (demo) {
+    let autoplayAttempted = false;
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || modal.hidden) {
+        demo.pause();
+      } else if (entry.intersectionRatio >= .4 && !autoplayAttempted) {
+        autoplayAttempted = true;
+        if (demo.paused && demo.currentTime === 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          demo.play().catch(() => {});
+        }
+      }
+    }, { root: scroller, threshold: [0, .4] });
+    visibility.observe(demo);
+    signal.addEventListener('abort', () => {
+      visibility.disconnect();
+      demo.pause();
+    }, { once: true });
+  }
+
   scroller.addEventListener('pointermove', ({ pointerType }) => {
     if (pointerType === 'mouse' && nav.contains(document.activeElement)) {
       nav.dataset.pointer = '';
@@ -499,6 +537,6 @@ window.openCaseModal = function (modal, body, id) {
     delete nav.dataset.pointer;
   }, { signal });
   scroller.onscroll = upd; upd();
-  links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scroller.scrollTo({ top: Math.max(0, sectionTop((onboardingLayout && sections[i].querySelector('h2, h3')) || sections[i]) - 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); });
+  links.forEach((a, i) => a.onclick = e => { e.preventDefault(); scrollToCaseElement((onboardingLayout && sections[i].querySelector('h2, h3')) || sections[i]); });
   return true;
 };

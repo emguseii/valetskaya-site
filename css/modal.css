@@ -12,6 +12,8 @@
   overflow:hidden;
   border-radius:32px;
   --close-inset:48px;
+  --case-control-inset:28px;
+  --case-control-size:48px;
   animation:rise .45s var(--ease);
 }
 @supports (corner-shape: superellipse(4)) {
@@ -44,7 +46,7 @@
 .cm__progress{position:absolute;inset:0 0 auto;height:6px;z-index:6;pointer-events:none}
 @media (max-width:700px){
   .case-modal{--modal-gap:12px}
-  .case-modal__shell{border-radius:32px;--close-inset:18px;animation:up .4s var(--ease)}
+  .case-modal__shell{border-radius:32px;--close-inset:18px;--case-control-inset:12px;--case-control-size:44px;animation:up .4s var(--ease)}
 }
 @media (prefers-reduced-motion:reduce){
   .case-modal__shell{animation:none}
@@ -397,9 +399,10 @@ html.mobile-page #modal.case-modal--edge .case-modal__in--case {
   max-height: calc(100dvh - 2 * var(--modal-gap));
 }
 
-html.mobile-page #modal.case-modal--edge .case-modal__x {
-  top: max(var(--close-inset), calc(env(safe-area-inset-top) + 8px));
-  right: max(var(--close-inset), calc(env(safe-area-inset-right) + 8px));
+html.mobile-page #modal.case-modal--edge .case-modal__shell {
+  --case-control-top: max(var(--close-inset), calc(env(safe-area-inset-top) + 8px));
+  --case-control-right: max(var(--close-inset), calc(env(safe-area-inset-right) + 8px));
+  --case-control-left: max(var(--close-inset), calc(env(safe-area-inset-left) + 8px));
 }
 
 /* Веб-навигация по фрейму 495:8790. */
@@ -541,15 +544,18 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal#mod
   --close-hover: #19469f;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--case-control-size);
+  height: var(--case-control-size);
   padding: 0;
   border: 0;
   border-radius: 50%;
   color: #f4f6ff;
   background: var(--close-fill);
 }
-.case-modal__shell > .case-modal__x { top: 28px; right: 28px; }
+.case-modal__shell > .case-modal__x {
+  top: var(--case-control-top, var(--case-control-inset));
+  right: var(--case-control-right, var(--case-control-inset));
+}
 #modal:is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__x {
   --close-fill: rgb(255 255 255 / 6%);
   --close-hover: #ffffff24;
@@ -560,10 +566,6 @@ html:not([data-type-preview="onest"]):not([data-type-preview="soft"]) #modal#mod
 .case-modal__x:focus-visible {
   outline: 3px solid var(--lime, #e4ff3a);
   outline-offset: 2px;
-}
-@media (max-width: 700px) {
-  .case-modal__shell > .case-modal__x { width: 44px; height: 44px; }
-  .case-modal__shell > .case-modal__x { top: 12px; right: 12px; }
 }
 
 

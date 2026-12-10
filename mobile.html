@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
 <link rel="stylesheet" href="css/mobile.css?v=mobile-footer-arrow-right-dec10">
-<link rel="stylesheet" href="css/modal.css?v=case-copy-cards-dec10">
-<link rel="stylesheet" href="css/statistics-case.css?v=case-copy-cards-dec10">
+<link rel="stylesheet" href="css/modal.css?v=cases-release-dec10">
+<link rel="stylesheet" href="css/statistics-case.css?v=cases-release-dec10">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
   const caseTheme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
@@ -213,6 +213,7 @@
     <div class="case-modal__in case-modal__in--case" tabindex="-1">
       <div class="case-modal__body" id="modal-body"></div>
     </div>
+    <button class="stat-prototype-jump" type="button" aria-controls="stat-prototype" hidden>К прототипу</button>
     <button class="case-modal__x" type="button" aria-label="Закрыть кейс"></button>
   </div>
 </div>
@@ -252,8 +253,8 @@
 </script>
 
 <script src="js/sky.js?v=11230410"></script>
-<script src="js/cases.js?v=notifications-no-heading-dec10"></script>
-<script src="js/statistics-case.js?v=lossless-webp-dec09"></script>
+<script src="js/cases.js?v=cases-release-dec10"></script>
+<script src="js/statistics-case.js?v=cases-release-dec10"></script>
 <script src="js/contact-flight.js?v=footer-tree-figma-dec08"></script>
 <script>
   ContactFlight(document.querySelector('.contacts-preview'), document.querySelector('.contacts-preview .cx__fx'), { compact: true });
