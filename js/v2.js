@@ -10,6 +10,7 @@
   };
   const BOX = { y: 56, w: 1320, h: 790 }, BAR = 30, PAD = 24;
   const q = new URLSearchParams(location.search);
+  if (q.has('v') && !['1', '2'].includes(q.get('v'))) q.delete('v');
   const folderlessIntro = root.classList.contains('case-folderless-preview');
   const centerIntro = (q.get('intro-align') === 'center' || folderlessIntro) && document.querySelector('.hero.intro-figma');
   if (centerIntro) centerIntro.classList.add('intro-spacing-preview');
