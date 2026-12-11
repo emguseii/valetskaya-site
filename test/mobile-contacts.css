@@ -149,13 +149,12 @@
 }
 
 .web-contacts-preview .dock {
-  left: calc(50% - 32px);
+  left: calc(50% - 16px);
   max-width: calc(100% - 76px);
   padding-block: 2px;
-  padding-right: 0;
 }
 
-.web-contacts-preview .dock a:not(.dock__cv) {
+.web-contacts-preview .dock a {
   padding-inline: clamp(5px, calc((100vw - 290px) / 8), 12px);
 }
 
@@ -184,7 +183,7 @@
 }
 
 @media (max-width: 350px) {
-  .web-contacts-preview .dock a:not(.dock__cv) {
+  .web-contacts-preview .dock a {
     padding-inline: 5px;
     font-size: 14px;
   }

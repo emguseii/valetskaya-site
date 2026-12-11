@@ -12,7 +12,7 @@
   if (figmaIntro) {
     if (eyes) window.playFigmaIntro(figmaIntro, eyes);
     const aboutEyes = $('#about-eyes');
-    if (aboutEyes) Eyes(aboutEyes, 'scroll');
+    if (aboutEyes && !reduce) Eyes(aboutEyes, 'scroll', { scrollAnchor: aboutEyes.closest('.dc--me') });
   }
 
   const previewContacts = $('.contacts-preview');
@@ -34,8 +34,9 @@
   // В конце — карточка «Это всё» с конфетти и «Смотреть сначала»: карточки аккуратно поднимаются на место по очереди, снизу.
   const deck = $('#deck'), cards = $$('.dc', deck), endCard = $('.dc--end', deck); let touched = false;
   const live = () => cards.filter(c => !c.classList.contains('out'));
-  const layout = () => { live().forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 2)); c.style.zIndex = 100 - i; c.classList.toggle('deep', i > 2); });
-    if (live()[0] === endCard) confetti(); };
+  const layout = () => { const visible = live();
+    visible.forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 2)); c.style.zIndex = 100 - i; c.classList.toggle('deep', i > 2); });
+    if (visible[0] === endCard) confetti(); };
   const confetti = () => { if (reduce) return; const cv = $('.confetti', endCard), r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
     cv.width = r.width * dpr; cv.height = r.height * dpr; const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
     const cols = ['#e4ff3a', '#ffffff', '#78b8ff', '#e4ff3a'], P = Array.from({ length: 90 }, () => ({ x: r.width / 2, y: r.height * .42, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, s: 4 + Math.random() * 5, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[Math.random() * 4 | 0] }));
@@ -48,6 +49,20 @@
     layout(); void deck.offsetWidth;
     back.slice().reverse().forEach((c, k) => setTimeout(() => c.classList.remove('rise'), reduce ? 0 : 60 + k * 70)); };
   endCard.querySelector('.dc__again').addEventListener('click', restart);
+  const advance = (card, direction, trusted) => {
+    touched = true;
+    card.style.setProperty('--x', `${direction * 130}vw`);
+    card.style.setProperty('--rot', `${direction * 18}deg`);
+    card.classList.add('out');
+    layout();
+    if (trusted) document.dispatchEvent(new Event('portfolio:turn'));
+  };
+  deck.addEventListener('keydown', e => {
+    const card = live()[0];
+    if (e.target !== deck || card === endCard || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    advance(card, e.key === 'ArrowLeft' ? -1 : 1, e.isTrusted);
+  });
   cards.filter(c => c !== endCard).forEach(c => {
     let sx, sy, dx = 0, horiz = null;
     c.addEventListener('pointerdown', e => { if (!e.isPrimary || c !== live()[0]) return; touched = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null; c.setPointerCapture(e.pointerId); c.classList.add('drag'); });
@@ -55,12 +70,12 @@
       if (horiz === null && Math.abs(dx) + Math.abs(e.clientY - sy) > 6) horiz = Math.abs(dx) > Math.abs(e.clientY - sy);
       if (horiz) { c.style.setProperty('--x', dx + 'px'); c.style.setProperty('--rot', dx / 20 + 'deg'); } });
     const up = e => { if (!c.hasPointerCapture(e.pointerId)) return; c.releasePointerCapture(e.pointerId); c.classList.remove('drag');
-      if (e.type === 'pointerup' && (Math.abs(dx) > 80 || Math.abs(dx) < 5)) { const d = dx < 0 ? -1 : 1; c.style.setProperty('--x', d * 130 + 'vw'); c.style.setProperty('--rot', d * 18 + 'deg'); c.classList.add('out'); layout(); if (e.isTrusted) document.dispatchEvent(new Event('portfolio:turn')); }
+      if (e.type === 'pointerup' && (Math.abs(dx) > 80 || Math.abs(dx) < 5)) advance(c, dx < 0 ? -1 : 1, e.isTrusted);
       else { c.style.setProperty('--x', '0px'); c.style.setProperty('--rot', '0deg'); } };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   });
   layout();
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !touched && !reduce) { const top = cards[0]; setTimeout(() => { top.classList.remove('hint'); void top.offsetWidth; top.classList.add('hint'); }, 400); } }), { threshold: .6 }).observe(deck);
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !touched && !reduce) { const top = cards[0]; setTimeout(() => { if (touched) return; top.classList.remove('hint'); void top.offsetWidth; top.classList.add('hint'); }, 400); } }), { threshold: .6 }).observe(deck);
 
   // Закрытые кейсы показывают статус в общем бабле.
   $$('[data-locked]').forEach(card => card.addEventListener('click', () => {

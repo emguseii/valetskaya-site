@@ -94,10 +94,11 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
       if (e.key === ' ' && e.target.closest('button, [role="button"]')) return;
       const k = { ArrowDown: 120, PageDown: 600, ' ': 600 }[e.key]; if (k && !e.shiftKey) { e.preventDefault(); pend += k; } });
     // кадр — только пока блок виден
+    const scrollGain = compact ? 1.12 : 1;
     let drift = 0, extra = 0, last = 0, raf = 0;
     const frame = now => { const dt = Math.min(50, now - (last || now)); last = now; if (!reduce) drift += dt * .06;
       const u = pend * Math.min(1, (compact ? .032 : .012) * dt); pend -= u; extra += u * (compact ? 3.45 : 1.6);
-      const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = enter * (compact ? 1720 : 900) + drift + extra;
+      const r = cx.getBoundingClientRect(), enter = Math.max(0, Math.min(1, (innerHeight - r.top) / innerHeight)), cam = (enter * (compact ? 1720 : 900) + extra) * scrollGain + drift;
       cards.forEach(o => {
         const travel = o.z0 + cam;
         const lap = Math.floor(travel / D);

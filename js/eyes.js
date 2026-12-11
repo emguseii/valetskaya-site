@@ -3,7 +3,8 @@
    Веб — следят за курсором, мобилка — за скроллом. lookAt(el) — посмотреть на элемент, free() — отпустить,
    sleep(true/false) — закрыть/открыть (пока линии не вышли), destroy() — снять обработчики и таймеры.
    Опции: armOnHover — следить только после первого наведения; idle — мс без движения до «прямо»;
-   blinkEvery — ровный ритм моргания; center: кадр «прямо» (по умолчанию center-relaxed; ?eyes=open — старый center, ?eyes=debug — карта зон). */
+   blinkEvery — ровный ритм моргания; scrollAnchor — элемент, уход которого за верх экрана включает взгляд вниз;
+   center: кадр «прямо» (по умолчанию center-relaxed; ?eyes=open — старый center, ?eyes=debug — карта зон). */
 window.Eyes = function (img, mode, opt = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -70,8 +71,13 @@ window.Eyes = function (img, mode, opt = {}) {
     } // без точного указателя (тач) — не следим, взгляд прямо и предсказуем
   } else {
     // Мобилка: окно появляется снизу — смотрит вверх, в центре экрана — прямо, уходит наверх — смотрит вниз
-    const onScroll = () => { if (lock) return; const r = img.getBoundingClientRect(), y = (r.top + r.height / 2) / innerHeight;
-      set(y > .6 ? 'up' : y < .36 ? 'down' : CENTER); };
+    const onScroll = () => {
+      if (lock) return;
+      const r = img.getBoundingClientRect();
+      const y = (r.top + r.height / 2) / innerHeight;
+      const lookDown = opt.scrollAnchor ? opt.scrollAnchor.getBoundingClientRect().top < 0 : y < .36;
+      set(lookDown ? 'down' : y > .6 ? 'up' : CENTER);
+    };
     listen(window, 'scroll', onScroll, { passive: true }); listen(window, 'resize', onScroll); onScroll();
   }
 
