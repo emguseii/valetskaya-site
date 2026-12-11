@@ -56,7 +56,7 @@ html.case-meta-plain #modal#modal .cm__meta .chip + .chip::before { content:"·"
 </style>
 <script>/* прод = вариант №2 (её выбор 25.11); панели вариантов нет */ { const d = document.documentElement; d.dataset.style = 'old'; d.dataset.skyTop = '.28'; d.dataset.v = '2'; d.dataset.sm = 'still'; window.PROD = true; window.PROD_DEFAULTS = { cxh: 'png', rh: 'calm' }; d.classList.add('v2-boot', 'js'); const caseTransition = new URLSearchParams(location.search).get('case-transition'); if (caseTransition === 'short') d.classList.add('case-transition-preview'); else if (caseTransition !== 'folder') d.classList.add('case-folderless-preview'); /* 'js' сразу в <head>: узлы первого экрана скрыты с первого кадра (раньше мелькали до загрузки web.js) */ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; if (!location.hash) addEventListener('load', () => scrollTo(0, 0));
 window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9.2], [570, 324, -8.2], [865, 323, 13.1], [324, 313, 6.3]]; }</script>
-<link rel="stylesheet" href="css/v2.css?v=mediawall-home-ratio-dec10">
+<link rel="stylesheet" href="css/v2.css?v=notifications-cover-padding-150-dec11">
 <script>
   const heroPreview = new URLSearchParams(location.search);
   const heroVariant = heroPreview.get('hero');
