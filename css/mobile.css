@@ -189,8 +189,3 @@ ul{list-style:none}
 
 .foot__meta a,.web-contacts-preview .foot__meta a{text-decoration:none}
 .foot__meta a:is(:hover,:focus-visible){color:var(--lime)}
-
-html .cases .case.mediawall-home {
-  background: transparent;
-  box-shadow: none;
-}

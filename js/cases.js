@@ -37,8 +37,9 @@ const statPeriodComparison = `<div class="cm__compare">
 
 const caseCards = (entries, modifier = '') => `<dl class="cm__dl${modifier ? ` ${modifier}` : ''}">${entries.map(([label, text]) => `<dt>${label}</dt><dd>${text}</dd>`).join('')}</dl>`;
 function caseMediaWindow(title, content, variant, buttons = true) {
+  const chromeOnly = title ? '' : ' class="stat-window__chrome"';
   return `<figure class="stat-window stat-window--${variant}">
-    <figcaption>${buttons ? `<img src="assets/cases/statistics/figma/window-buttons.svg" alt="" width="32" height="8">` : ''}${title}</figcaption>
+    <figcaption${chromeOnly}>${buttons ? `<img src="assets/cases/statistics/figma/window-buttons.svg" alt="" width="32" height="8">` : ''}${title}</figcaption>
     <div class="stat-window__body">${content}</div>
   </figure>`;
 }
@@ -57,7 +58,10 @@ const casePeriods = Object.freeze({
 const caseYear = id => casePeriods[id].slice(-4);
 document.querySelectorAll('[data-case-period], [data-case-year]').forEach(element => {
   const { casePeriod, caseYear: yearOf } = element.dataset;
-  element.textContent = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
+  const period = yearOf ? caseYear(yearOf) : casePeriods[casePeriod];
+  element.textContent = element.matches('.mobile-page .case__meta [data-case-period]')
+    ? period.replace(/–\p{Lu}/u, match => match.toLowerCase())
+    : period;
 });
 
 const mediaWallImage = (file, alt, width, height, revision = '') =>

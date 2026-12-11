@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
-<link rel="stylesheet" href="css/mobile.css?v=mediawall-home-dec10">
+<link rel="stylesheet" href="css/mobile.css?v=mobile-home-spacing">
 <link rel="stylesheet" href="css/modal.css?v=case-copy-dec11">
 <link rel="stylesheet" href="css/statistics-case.css?v=case-copy-dec11">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
@@ -32,39 +32,36 @@
   if ((new URLSearchParams(location.search).get('contacts') ?? 'web') === 'web') {
     const styles = document.createElement('link');
     styles.rel = 'stylesheet';
-    styles.href = 'test/mobile-contacts.css?v=footer-tree-figma-dec08';
+    styles.href = 'test/mobile-contacts.css?v=mobile-home-spacing';
     document.head.append(styles);
   }
 </script>
 <link rel="stylesheet" href="assets/intro/hero.css?v=intro-type-token-dec10">
 <style>
-  .intro-figma-mobile .intro-labels {
+  .intro-portrait .intro-labels {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    opacity: .5;
+    text-shadow: none;
   }
 
   .intro-portrait {
-    min-height: clamp(540px, 81svh, 700px);
+    min-height: 0;
     justify-content: flex-start;
     padding-top: max(clamp(48px, 11svh, 92px), env(safe-area-inset-top));
-    padding-bottom: 0;
+    padding-bottom: clamp(56px, 12svh, 104px);
     gap: clamp(16px, 4vw, 22px);
   }
   .intro-portrait__photo {
     width: clamp(136px, 43vw, 190px);
     height: auto;
   }
-  .intro-portrait__thread {
-    flex: 1 0 56px;
-    width: 1px;
-    background: rgba(255,255,255,.55);
-  }
-
-  .mobile-page .dc {
-    border-radius: 0;
-  }
-  .mobile-page .case {
+  .mobile-page :is(.case, .dc) {
     border-radius: clamp(16px, 3.333vw, 48px);
     corner-shape: superellipse(4);
+  }
+  .mobile-page .dc::after {
+    corner-shape: inherit;
   }
   .cases > .case {
     width: 90%;
@@ -88,25 +85,73 @@
     object-fit: contain;
     object-position: center bottom;
   }
-  .case--short > .case__img,
-  .case[href="#case-mediawall"] > .case__img {
-    object-fit: contain;
+  .cases > .case--mediawall {
+    aspect-ratio: auto;
+    grid-template-rows: auto auto auto;
+  }
+  .case--mediawall > .case__h {
+    margin-bottom: 16px;
+  }
+  .case--mediawall > .case__img {
+    height: auto;
+  }
+  .case--path > .case__img {
+    width: 82%;
+    justify-self: center;
+  }
+  .cases > .case--stat {
+    aspect-ratio: 387 / 428;
+  }
+  .case__screens {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    align-self: end;
+    aspect-ratio: 100 / 46;
+    padding-top: 10px;
+    overflow: hidden;
+  }
+  .case__screens img {
+    display: block;
+    width: 27%;
+    height: auto;
+  }
+  .case__screens img:first-child {
+    transform: translate(8%, 8%) rotate(-9deg);
+  }
+  .case__screens img:nth-child(2) {
+    position: relative;
+    z-index: 1;
+  }
+  .case__screens img:last-child {
+    transform: translateX(-8%) rotate(9deg);
   }
   .case__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0;
+    justify-content: space-between;
+    gap: 4px 6px;
     align-content: center;
     min-height: 34px;
     padding: 6px 12px;
     border-top: 1px solid rgba(255,255,255,.25);
     color: #e4edff;
-    font: var(--type-card-meta);
-    text-transform: uppercase;
+    font: 500 13px/18px var(--text);
   }
-  .case__meta span + span::before {
+  .case__platforms {
+    white-space: nowrap;
+    color: #b7c8e8;
+    font-size: 12px;
+  }
+  .case__platforms span + span::before {
     content: '·' / '';
-    margin-inline: 8px;
+    margin-inline: 5px;
+  }
+  .mobile-page .stat-window > .stat-window__chrome {
+    display: none;
+  }
+  .mobile-page .stat-window--cover > .stat-window__body {
+    background: transparent;
   }
   .about .deck {
     margin-top: 0;
@@ -122,7 +167,6 @@
     text-transform: uppercase;
   }
   .intro-portrait .intro-home-logo { width:calc(clamp(136px, 43vw, 190px) * .915); height:auto; flex:none; position:relative; top:-20px; margin-bottom:-20px; }
-  .intro-portrait .intro-offer-detail { opacity:.5; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -145,34 +189,36 @@
   <h1 class="vh">Валентина Валецкая&nbsp;— продуктовый дизайнер</h1>
 <img class="intro-home-logo" src="assets/intro/home-logo.png" alt="" width="1968" height="477">
 <img class="intro-portrait__photo" src="assets/hero-photo.webp" alt="Валентина в очках" width="420" height="403">
+<p class="intro-offer">Разбираюсь в&nbsp;сложных<br>задачах → нахожу<br>простые&nbsp;решения</p>
 <ul class="intro-labels">
   <li>Продуктовый дизайнер</li>
   <li>2,5&nbsp;года ВКонтакте</li>
   <li>Команда опыта автора</li>
 </ul>
-<p class="intro-offer">Разбираюсь в&nbsp;сложных<br>задачах → нахожу<br>простые&nbsp;решения</p>
-<p class="intro-offer-detail">Продумываю, как реализовать решение и&nbsp;масштабировать&nbsp;его</p>
-<div class="intro-portrait__thread" aria-hidden="true"></div>
 </header>
 
 <!-- 2 · КЕЙСЫ -->
 <section class="cases" id="cases" aria-label="Кейсы" data-case-sequence>
-  <a class="case" href="#case-stat">
+  <a class="case case--stat" href="#case-stat">
     <h2 class="case__h">NEW <em>статистика ВКонтакте</em> для&nbsp;WEB и&nbsp;Mobile</h2>
-    <img class="case__img" src="assets/case1-card.webp" alt="Экраны новой статистики сообществ" loading="lazy">
-    <p class="case__meta"><span data-case-period="case-stat"></span><span>WEB</span><span>Mobile</span></p>
+    <div class="case__screens" role="img" aria-label="Экраны новой статистики сообществ">
+      <img src="assets/cases/statistics/figma/app-after-dec10.webp" alt="" width="972" height="1952" loading="lazy">
+      <img src="assets/cases/statistics/figma/screen-post-dec10.webp" alt="" width="1875" height="4060" loading="lazy">
+      <img src="assets/cases/statistics/figma/screen-content-dec10.webp" alt="" width="1875" height="4060" loading="lazy">
+    </div>
+    <p class="case__meta"><span data-case-period="case-stat"></span><span class="case__platforms"><span>WEB</span><span>Mobile</span></span></p>
   </a>
-  <a class="case case--short mediawall-home" href="#case-mediawall">
+  <a class="case case--mediawall" href="#case-mediawall">
     <h2 class="case__h"><em>Медиастена</em> в&nbsp;профиле</h2>
-    <img class="case__img" src="assets/cases/mediawall/cover-main-dec10.webp" alt="" loading="lazy">
-    <p class="case__meta"><span data-case-period="case-mediawall"></span><span>Mobile</span></p>
+    <img class="case__img" src="assets/cases/mediawall/cover-main-dec10.webp" alt="" width="1500" height="1254" loading="lazy">
+    <p class="case__meta"><span data-case-period="case-mediawall"></span><span class="case__platforms">Mobile</span></p>
   </a>
-  <a class="case" href="#case-path">
+  <a class="case case--path" href="#case-path">
     <h2 class="case__h"><em>Путь нового автора</em> от&nbsp;создания сообщества до&nbsp;первых постов</h2>
-    <img class="case__img case__img--2" src="assets/case2-card.webp" alt="Карточки онбординга нового автора" loading="lazy">
-    <p class="case__meta"><span data-case-period="case-path"></span><span>WEB</span><span>Mobile</span></p>
+    <img class="case__img" src="assets/case2-cover.webp" alt="Карточки онбординга нового автора" width="860" height="840" loading="lazy">
+    <p class="case__meta"><span data-case-period="case-path"></span><span class="case__platforms"><span>WEB</span><span>Mobile</span></span></p>
   </a>
-  <a class="case case--notifications case--short" href="#case-notifications"><h2 class="case__h">Уведомления<br>от сообщества</h2><img class="case__img" src="assets/cases/notifications/cover-home.webp" alt="Главный экран уведомлений и пример уведомления от сообщества" loading="lazy"><p class="case__meta"><span data-case-period="case-notifications"></span><span>WEB</span><span>Mobile</span></p></a>
+  <a class="case case--notifications case--short" href="#case-notifications"><h2 class="case__h">Уведомления<br>от сообщества</h2><img class="case__img" src="assets/cases/notifications/cover-home.webp" alt="Главный экран уведомлений и пример уведомления от сообщества" loading="lazy"><p class="case__meta"><span data-case-period="case-notifications"></span><span class="case__platforms"><span>WEB</span><span>Mobile</span></span></p></a>
 </section>
 
 <!-- 3 · ОБО МНЕ -->
@@ -253,7 +299,7 @@
 </script>
 
 <script src="js/sky.js?v=11230410"></script>
-<script src="js/cases.js?v=mediawall-autoplay-dec11"></script>
+<script src="js/cases.js?v=mobile-window-chrome"></script>
 <script src="js/statistics-case.js?v=cases-release-dec10"></script>
 <script src="js/contact-flight.js?v=lossless-media-dec11"></script>
 <script>

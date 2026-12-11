@@ -41,7 +41,7 @@
 
 .web-contacts-preview .foot {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 16px;
   padding: var(--s-24) var(--m-margin) calc(var(--s-20) + env(safe-area-inset-bottom));
