@@ -226,7 +226,7 @@ window.CASES = {
         ['Мой вклад', 'Я&nbsp;изучила механики смежных команд и&nbsp;спроектировала выбор формата в&nbsp;трёх точках: после подписки, лайка и&nbsp;повторного визита'],
         ['Результат', 'В&nbsp;VK Спорт я&nbsp;защитила решение и&nbsp;подготовила макеты к&nbsp;разработке. Также масштабировала решение на&nbsp;все сообщества'],
       ], 'cm__dl--pair'), { headingInContent: true }],
-      ['Варианты настройки уведомлений', `<figure class="cm__case-illustration cm__notification-image"><img src="assets/cases/notifications/notifications.png" alt="Варианты настройки уведомлений от сообщества" loading="lazy"></figure>`, { headingInContent: true }],
+      ['Варианты настройки уведомлений', `<figure class="cm__case-illustration cm__notification-image"><img src="assets/cases/notifications/notifications.webp" alt="Варианты настройки уведомлений от сообщества" loading="lazy"></figure>`, { headingInContent: true }],
       ['Под&nbsp;NDA', caseNdaPanel(), { headingInContent: true }],
     ],
   }

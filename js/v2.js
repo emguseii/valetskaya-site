@@ -137,7 +137,7 @@
 (() => { const cs = document.querySelector('.cases'); if (!cs) return;
   const mediawallPreview = true;
   const big = (cls, href, ratio, img, h, m) => `<a class="nc__big ${cls}" href="${href}"><span class="nc__cv nc__cv--${ratio}"><img src="assets/cases/${img}" alt="" loading="lazy"></span><span class="nc__d"><b class="nc__h">${h}</b><span class="nc__m">${m}</span></span></a>`;
-  const notifications = slot => big(slot, '#case-notifications', '4x3', 'notifications/cover-home.png', 'Уведомления<br><em>от сообщества</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
+  const notifications = slot => big(slot, '#case-notifications', '4x3', 'notifications/cover-home.webp', 'Уведомления<br><em>от сообщества</em>', casePeriods['case-notifications'] + ' · WEB · Mobile');
   const mediawall = slot => big(slot, '#case-mediawall', '3x2', 'mediawall/cover-main-dec10.webp', '<em>Медиастена</em><br>в&nbsp;профиле', casePeriods['case-mediawall'] + ' · Mobile');
   cs.insertAdjacentHTML('beforeend', `<div class="nc${mediawallPreview ? ' nc--mediawall' : ''}"${mediawallPreview ? ' data-case-sequence' : ''}>
     ${big('nc__big--1', '#case-stat', '1x1', 'stat.webp', 'NEW <em>статистика ВКонтакте</em><br>для WEB и Mobile', casePeriods['case-stat'] + ' · WEB · Mobile')}
@@ -164,7 +164,7 @@
   // обложка статистики (кейс стал 490) и мелкие кейсы по её новой вёрстке (Figma 230:4446, 24.11 22:37): метки слева от оси, порядок медиастена → DS → WIP
   const st = document.querySelector('.nc__big--1 img'); if (st) st.src = 'assets/cases/stat-v4.webp';
   // её новые обложки x5 (25.11), сжаты до 2x webp; фон 20 % уже внутри картинок
-  const car = document.querySelector('.nc__big[href="#case-notifications"] img'); if (car) car.src = 'assets/cases/notifications/cover-home.png';
+  const car = document.querySelector('.nc__big[href="#case-notifications"] img'); if (car) car.src = 'assets/cases/notifications/cover-home.webp';
   const nc = document.querySelector('.nc');
   if (nc?.hasAttribute('data-case-sequence')) {
     const cards = [...nc.querySelectorAll(':scope > .nc__big')];

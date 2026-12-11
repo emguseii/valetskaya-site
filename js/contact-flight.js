@@ -9,8 +9,8 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
   if (cx && cxFx && !(compact && reduce)) {
     const order = [
       'contacts-photo', 'picture-2.png', 'web-obj-camera', 'bw-light.webp',
-      'film-pigeons.webp', 'happy.png', 'in-car', 'web-obj-flower',
-      'deck-photo', 'poster-lower.jpg', 'picture-1.png', 'cup.png',
+      'film-pigeons.webp', 'happy.webp', 'in-car', 'web-obj-flower',
+      'deck-photo', 'poster-lower.jpg', 'picture-1.png', 'cup.webp',
       'film-face.webp', 'tree-0500.webp'
     ];
     const widths = { 'picture-2.png': 130, 'deck-photo': 210 };
@@ -19,10 +19,10 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
         url: name.includes('.') ? `assets/footer/${name}` : `assets/${name}.webp`,
         width: widths[name] ?? 230,
         photo: name === 'deck-photo',
-        portrait: ['contacts-photo', 'happy.png', 'deck-photo', 'film-face.webp'].includes(name)
+        portrait: ['contacts-photo', 'happy.webp', 'deck-photo', 'film-face.webp'].includes(name)
       }));
     const N = items.length, D = 2800;
-    const cutouts = new Set(['contacts-photo', 'web-obj-camera', 'in-car', 'web-obj-flower', 'cup.png']);
+    const cutouts = new Set(['contacts-photo', 'web-obj-camera', 'in-car', 'web-obj-flower', 'cup.webp']);
     const cutoutSlots = order.flatMap((name, index) => cutouts.has(name) ? [index] : []);
     const portraitSlots = order.flatMap((name, index) => items[index].portrait ? [index] : []);
     const lanes = [410, -470, 240, -340, -590, 510, -225, 350, -420];
@@ -36,7 +36,7 @@ window.ContactFlight = function (cx, cxFx, { compact = false } = {}) {
         n.setAttribute('aria-label', 'Открыть прототип будильника');
         n.tabIndex = -1;
       }
-      const im = new Image(); im.src = it.url; if (name === 'cup.png') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im);
+      const im = new Image(); im.src = it.url; if (name === 'cup.webp') im.style.transform = 'rotate(-12deg)'; im.style.transformOrigin = 'center'; im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; n.appendChild(im);
       if (isAlarmLink) {
         const play = new Image();
         play.className = 'cx__play';
