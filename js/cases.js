@@ -510,15 +510,15 @@ window.openCaseModal = function (modal, body, id) {
   const { signal } = modal.caseLayout;
   const demo = body.querySelector('.mediawall-figure--video video');
   if (demo) {
-    let autoplayAttempted = false;
+    let playOnVisibility = true;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const visibility = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || modal.hidden) {
+        if (!demo.paused && !demo.ended) playOnVisibility = true;
         demo.pause();
-      } else if (entry.intersectionRatio >= .4 && !autoplayAttempted) {
-        autoplayAttempted = true;
-        if (demo.paused && demo.currentTime === 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          demo.play().catch(() => {});
-        }
+      } else if (entry.intersectionRatio >= .4 && playOnVisibility && !demo.ended && !reducedMotion.matches) {
+        playOnVisibility = false;
+        if (demo.paused) demo.play().catch(() => {});
       }
     }, { root: scroller, threshold: [0, .4] });
     visibility.observe(demo);
