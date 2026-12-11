@@ -76,18 +76,47 @@ window.Eyes = function (img, mode, opt = {}) {
   }
 
   // 5. Моргание: closed ≈120 мс, потом — последний актуальный взгляд (он обновляется и во время моргания). 7. Без reduce-motion.
-  const blink = () => { clearTimeout(blinkT); if (reduce || document.hidden) return;
-    blinkT = setTimeout(() => { if (!asleep && !holdingCenter) { lidOn(true); holdT = setTimeout(() => { if (!asleep) lidOn(false); blink(); }, 120); } else blink(); },
-      opt.blinkEvery || 2800 + Math.random() * 3600); };
+  let blinkingPaused = false;
+  let blinkWhileCentered = false;
+  const blink = (delay = opt.blinkEvery || 2800 + Math.random() * 3600) => {
+    clearTimeout(blinkT);
+    if (blinkingPaused || reduce || document.hidden) return;
+    blinkT = setTimeout(() => {
+      if (asleep || (holdingCenter && !blinkWhileCentered)) {
+        blink();
+        return;
+      }
+      lidOn(true);
+      holdT = setTimeout(() => {
+        if (!asleep) lidOn(false);
+        blink();
+      }, 120);
+    }, delay);
+  };
   if (opt.trackMouse && ptr) queue();
   blink();
   listen(document, 'visibilitychange', () => { if (document.hidden) { clearTimeout(blinkT); clearTimeout(holdT); clearTimeout(idleT); if (!asleep) lidOn(false); } else blink(); });
 
   return {
-    holdCenter() { holdingCenter = true; lock = true; set(CENTER); },
+    pauseBlinking() {
+      blinkingPaused = true;
+      clearTimeout(blinkT);
+      clearTimeout(holdT);
+    },
+    resumeBlinking(delay) {
+      blinkingPaused = false;
+      blink(delay);
+    },
+    holdCenter({ allowBlink = false } = {}) {
+      holdingCenter = true;
+      blinkWhileCentered = allowBlink;
+      lock = true;
+      set(CENTER);
+    },
     lookAt(el) { armed = true; lock = true; const r = el.getBoundingClientRect(); set(dir(r.left + r.width / 2, r.top + r.height / 2)); idleRearm(); },
     free({ waitForMouseMove = false } = {}) {
       holdingCenter = false;
+      blinkWhileCentered = false;
       lock = false;
       if (mode === 'cursor') {
         if (waitForMouseMove) ptr = null;

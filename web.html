@@ -24,6 +24,19 @@
 <script>
   {
     document.documentElement.classList.add('web-case-toc');
+    if (new URLSearchParams(location.search).get('intro-motion') === 'storyboard') {
+      document.documentElement.classList.add('intro-motion-preview');
+      const fitIntroMotion = () => {
+        const shortViewport = innerHeight < 780;
+        const top = shortViewport ? -20 : 20;
+        const scale = Math.min(1, innerWidth / 1522, (innerHeight - top - 48) / 710);
+        const style = document.documentElement.style;
+        style.setProperty('--intro-motion-top', `${top}px`);
+        style.setProperty('--intro-motion-scale', String(scale));
+      };
+      fitIntroMotion();
+      addEventListener('resize', fitIntroMotion, { passive:true });
+    }
     if (new URLSearchParams(location.search).get('case-meta') === 'plain') {
       document.documentElement.classList.add('case-meta-plain');
     }
@@ -78,7 +91,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     document.head.append(preview);
   }
 </script>
-<link rel="stylesheet" href="assets/intro/hero.css?v=intro-type-token-dec10">
+<link rel="stylesheet" href="assets/intro/hero.css?v=intro-motion-storyboard-dec11-r64">
 </head>
 <body class="v7">
 <div class="sky" aria-hidden="true"></div>
@@ -91,6 +104,24 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     const shade = document.createElement('div');
     shade.className = 'sky__intro-shade';
     document.querySelector('.sky').append(shade);
+    if (document.documentElement.classList.contains('intro-motion-preview')) {
+      const updateCloudMask = () => {
+        const hero = document.querySelector('.intro-figma')?.getBoundingClientRect();
+        const caption = document.querySelector('.intro-motion-canvas .intro-offer-detail')?.getBoundingClientRect();
+        if (!hero || !caption) return;
+        const clearFrom = caption.top - 24;
+        const sky = shade.parentElement.style;
+        const clarity = 1 - Math.min(1, Math.max(0, -hero.top / hero.height));
+        sky.setProperty('--intro-sky-clarity', `${clarity * 80}%`);
+        sky.setProperty('--intro-cloud-fade-start', `${clearFrom - 120}px`);
+        sky.setProperty('--intro-cloud-fade-end', `${clearFrom}px`);
+        sky.setProperty('--intro-cloud-restore-start', `${hero.bottom}px`);
+        sky.setProperty('--intro-cloud-restore-end', `${hero.bottom + 140}px`);
+      };
+      addEventListener('DOMContentLoaded', updateCloudMask, { once:true });
+      addEventListener('scroll', updateCloudMask, { passive:true });
+      addEventListener('resize', updateCloudMask, { passive:true });
+    }
     const updateIntroShade = () => {
       const progress = Math.min(1, Math.max(0, scrollY / (innerHeight * 1.6)));
       const eased = progress * progress * (3 - 2 * progress);
@@ -131,17 +162,31 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
       <path data-to="t3" pathLength="1" transform="translate(770.5 454)" d="M0 0C21 47.167 70.5 132.469 163 126 322 114.881 340-94 455.5 71.5"/>
       <path data-to="f3" pathLength="1" transform="translate(796 285.6593)" d="M0 166.841C324 401.341 241.5-76.659 421.5 10.841"/>
     </svg>
-
     <img class="name" src="assets/hero-name-v7.webp" alt="Валентина Валецкая" width="1438" height="393">
     <div class="tip"><img src="assets/tooltip.webp" alt="Product Designer" width="800" height="463"></div>
 
-    <div class="win">
-      <div class="win__top"><i></i><i></i><i></i><span>Валя.app</span></div>
-      <div class="win__eyes"><img id="eyes" src="assets/eyes/closed.webp" alt="Глаза Вали следят за курсором" width="1172" height="294"><b class="cnr"></b></div>
-      <div class="win__bot"><a class="pill" href="https://t.me/emgusei" target="_blank" rel="noopener">TG ↗</a><a class="pill" href="cv.pdf" target="_blank" rel="noopener">CV ↓</a></div>
-    </div>
-
-<div class="intro-name" aria-hidden="true"><img src="assets/intro/name.svg" alt="" width="469" height="72"><img src="assets/intro/surname.svg?v=19" alt="" width="392" height="87"></div>
+<div class="intro-motion-canvas">
+  <div class="intro-motion-ropes" aria-hidden="true">
+    <svg viewBox="0 0 1085.51 472.053" preserveAspectRatio="none">
+      <defs><mask id="intro-rope-occlusion" maskUnits="userSpaceOnUse" x="-4" y="-4" width="1094" height="481"><rect x="-4" y="-4" width="1094" height="481" fill="white"/></mask></defs>
+      <g mask="url(#intro-rope-occlusion)">
+      <path d="M579.592 209.632C462.703 373.883 357.546 282.807 263.972 246.489C177.746 213.022 75.1098 316.425 0.59239 261.632"/>
+      <path d="M409.092 211.632C311.592 275.632 193.592 211.632 257.592 119.132C314.642 36.6772 236.248-35.6299 153.592 21.3629"/>
+      <path d="M678.592 212.632C730.592 277.056 906.592 307.132 913.092 191.132C917.254 116.866 780.158 63.9933 824.592 22.1324C860.209-11.4213 922.092 66.6324 950.092 27.6324"/>
+      <path d="M523.092 210.132C684.092 400.632 794.087 186.862 926.092 225.632C997.592 246.632 1031.89 297.432 1085.09 272.632"/>
+      <path d="M603.093 203.632C778.093 282.632 696.593 435.632 838.593 456.132"/>
+      <path data-reverse="true" d="M244.592 459.132C380.092 401.632 253.966 358.587 295.592 294.132C337.219 229.678 444.592 289.632 493.592 203.632"/>
+      </g>
+    </svg>
+  </div>
+  <div class="intro-name" aria-hidden="true"><img src="assets/intro/name.svg" alt="" width="469" height="72"><img src="assets/intro/surname.svg?v=19" alt="" width="392" height="87"><span class="intro-name__figma-name">Валентина</span><img class="intro-name__figma-surname" src="assets/intro/surname-storyboard.svg" alt="" width="224" height="50"></div>
+  <p class="intro-offer">Разбираюсь в&nbsp;сложных<br>задачах → нахожу<br>простые&nbsp;решения</p>
+  <p class="intro-offer-detail">Продумываю, как реализовать<br>и масштабировать решение</p>
+  <div class="win">
+    <div class="win__top"><i></i><i></i><i></i><span>Валя.app</span></div>
+    <div class="win__eyes"><img id="eyes" src="assets/eyes/closed.webp" alt="Глаза Вали следят за курсором" width="1172" height="294"><b class="cnr"></b></div>
+    <div class="win__bot"><a class="pill" href="https://t.me/emgusei" target="_blank" rel="noopener">TG ↗</a><a class="pill" href="cv.pdf" target="_blank" rel="noopener">CV ↓</a></div>
+  </div>
 <ul class="intro-labels">
   <li><a href="#case-stat">Статистика сообществ</a></li>
   <li><span>Продуктовый дизайнер</span></li>
@@ -150,8 +195,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
   <li><a href="#case-mediawall">Медиастена профиля</a></li>
   <li>Команда опыта автора</li>
 </ul>
-<p class="intro-offer">Разбираюсь в&nbsp;сложных<br>задачах → нахожу<br>простые&nbsp;решения</p>
-<p class="intro-offer-detail">Продумываю, как реализовать решение и&nbsp;масштабировать&nbsp;его</p>
+  </div>
 <a class="intro-folder" href="#cases"><img src="assets/intro/folder.svg?v=3" alt="" width="225" height="201"><span>К&nbsp;кейсам</span></a>
     <!-- Папки: стекло, внутри — кусочки кейса. При наведении папка раскрывается в большую -->
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -331,8 +375,8 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     }
   }
 </script>
-<script src="assets/intro/animation.js?v=home-offer-fit-dec10"></script>
-<script src="js/eyes.js?v=first-mousemove"></script>
+<script src="assets/intro/animation.js?v=intro-motion-storyboard-dec11-r61"></script>
+<script src="js/eyes.js?v=intro-blink-dec11-r53"></script>
 <script src="js/cases.js?v=cases-spacing-dec10"></script>
 <script src="js/statistics-case.js?v=cases-release-dec10"></script>
 <script src="js/contact-flight.js?v=footer-tree-figma-dec08"></script>
