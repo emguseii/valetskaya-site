@@ -120,7 +120,7 @@ window.playFigmaIntro = async function (hero, eyes) {
       stage.querySelectorAll('.intro-motion-ropes path').forEach(path => { path.style.strokeDasharray = 'none'; path.style.strokeDashoffset = '0'; });
       labels.forEach(label => { label.style.opacity = '1'; });
       offer.style.opacity = '1';
-      stage.querySelector('.intro-offer-detail').style.opacity = '1';
+      stage.querySelector('.intro-offer-detail').style.opacity = '.5';
     }
     eyes.sleep(false);
     return;
@@ -232,7 +232,7 @@ window.playFigmaIntro = async function (hero, eyes) {
     eyes.free({ waitForMouseMove: true });
     const detail = stage.querySelector('.intro-offer-detail');
     eyes.resumeBlinking(0);
-    await play(detail, appear, { duration: 500, easing, fill: 'both' });
+    await play(detail, [{ opacity: 0 }, { opacity: .5 }], { duration: 500, easing, fill: 'both' });
     document.dispatchEvent(new Event('portfolio:intro-line'));
     return;
   }

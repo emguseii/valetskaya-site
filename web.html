@@ -29,7 +29,7 @@
       const fitIntroMotion = () => {
         const shortViewport = innerHeight < 780;
         const top = shortViewport ? -20 : 20;
-        const scale = Math.min(1, innerWidth / 1522, (innerHeight - top - 48) / 710);
+        const scale = Math.min(1, innerWidth / 1522, (innerHeight - top - 12) / 782);
         const style = document.documentElement.style;
         style.setProperty('--intro-motion-top', `${top}px`);
         style.setProperty('--intro-motion-scale', String(scale));
@@ -91,7 +91,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     document.head.append(preview);
   }
 </script>
-<link rel="stylesheet" href="assets/intro/hero.css?v=home-release-dec11">
+<link rel="stylesheet" href="assets/intro/hero.css?v=home-layout-dec11">
 </head>
 <body class="v7">
 <div class="sky" aria-hidden="true"></div>
@@ -178,6 +178,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
       </g>
     </svg>
   </div>
+<img class="intro-home-logo" src="assets/intro/home-logo.png" alt="" width="1968" height="477">
   <p class="intro-offer">Разбираюсь в&nbsp;сложных<br>задачах → нахожу<br>простые&nbsp;решения</p>
   <p class="intro-offer-detail">Продумываю, как реализовать<br>и масштабировать решение</p>
   <div class="win">
@@ -373,7 +374,7 @@ window.PILE_LAYOUT = [[279, 135, -6], [560, 84, 4], [858, 150, 7], [953, 178, -9
     }
   }
 </script>
-<script src="assets/intro/animation.js?v=no-home-logo-dec11"></script>
+<script src="assets/intro/animation.js?v=home-layout-dec11"></script>
 <script src="js/eyes.js?v=home-release-dec11"></script>
 <script src="js/cases.js?v=mediawall-autoplay-dec11"></script>
 <script src="js/statistics-case.js?v=cases-release-dec10"></script>
