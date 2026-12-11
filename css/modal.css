@@ -2,6 +2,7 @@
    Сверху полоса прогресса чтения, справа штрихи-навигация по разделам. */
 .case-modal{
   --modal-gap:3vh;
+  --type-case-body:400 15.3px/21.6px var(--text);
   display:grid;
   place-items:center;
   padding:var(--modal-gap);
@@ -45,7 +46,7 @@
 .case-modal__x:focus:not(:focus-visible){outline:none}
 .cm__progress{position:absolute;inset:0 0 auto;height:6px;z-index:6;pointer-events:none}
 @media (max-width:700px){
-  .case-modal{--modal-gap:12px}
+  .case-modal{--modal-gap:12px;--type-case-body:400 14.4px/19.8px var(--text)}
   .case-modal__shell{border-radius:32px;--close-inset:18px;--case-control-inset:12px;--case-control-size:44px;animation:up .4s var(--ease)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -99,7 +100,7 @@
 .case-modal__body{
   width:min(760px,100%);
   margin-inline:auto;
-  --case-copy-measure:64ch;
+  --case-copy-measure:70ch;
   --cm-section-gap:var(--s-48);
   --cm-card-gap:var(--s-16);
   --cm-card-pad:var(--s-24);
@@ -110,7 +111,7 @@
 .case-modal__body .cm__h{padding:0;color:#fff}
 .case-modal__body .cm__h em,.cm--statistics .cm__h{color:#e6ff39}
 .case-modal__body .cm__meta .chip{color:#fff;background:transparent}
-.case-modal__body .cm__sec p,.case-modal__body .cm__lead,.case-modal__body .cm__ul li{max-width:var(--case-copy-measure)}
+.case-modal__body .cm__sec p,.case-modal__body .cm__lead,.case-modal__body .cm__ul li{font:var(--type-case-body);max-width:var(--case-copy-measure)}
 .case-modal__body .cm__img{
   display:block;
   width:100%;

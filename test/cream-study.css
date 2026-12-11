@@ -212,10 +212,6 @@
 #modal.case-modal--windows .cm__case-illustration figcaption { margin-top: 8px; }
 
 /* Typography shared by the default blue case windows. */
-#modal#modal.case-modal--windows :is(.cm__lead, .cm__sec p, .cm__ul li) {
-  font: 400 18px/25px var(--text);
-}
-
 #modal#modal.case-modal--windows .cm__dl dd {
   font: 400 16px/20px var(--text);
 }
@@ -234,10 +230,4 @@
   font: 400 13px/18px var(--mono);
   color: var(--white);
   letter-spacing: 0;
-}
-
-@media (max-width: 700px) {
-  #modal#modal.case-modal--windows :is(.cm__lead, .cm__sec p, .cm__ul li) {
-    font: 400 16px/20px var(--text);
-  }
 }

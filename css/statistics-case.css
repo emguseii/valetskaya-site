@@ -8,14 +8,11 @@
   --type-stat-meta: 500 calc(13px * var(--stat-type-scale))/calc(18px * var(--stat-type-scale)) var(--text);
   --type-stat-body: 400 calc(17px * var(--stat-type-scale))/calc(24px * var(--stat-type-scale)) var(--text);
   --type-stat-body-mobile: 400 calc(16px * var(--stat-type-scale))/calc(22px * var(--stat-type-scale)) var(--text);
-  --type-stat-lead: 400 calc(18px * var(--stat-type-scale))/calc(27px * var(--stat-type-scale)) var(--text);
-  --type-stat-lead-mobile: 400 calc(16px * var(--stat-type-scale))/calc(24px * var(--stat-type-scale)) var(--text);
   --type-stat-card-label: 500 calc(13px * var(--stat-type-scale))/calc(18px * var(--stat-type-scale)) var(--text);
   --type-stat-card-copy: 400 calc(16px * var(--stat-type-scale))/calc(24px * var(--stat-type-scale)) var(--text);
   --type-stat-result-label: 400 calc(14px * var(--stat-type-scale))/calc(20px * var(--stat-type-scale)) var(--text);
   --type-stat-subheading: 600 calc(17px * var(--stat-type-scale))/calc(24px * var(--stat-type-scale)) var(--text);
   --type-stat-caption: 500 calc(13px * var(--stat-type-scale))/calc(18px * var(--stat-type-scale)) var(--text);
-  --stat-copy-measure: 64ch;
   --stat-panel: rgb(255 255 255 / 10%);
   --stat-label: rgb(255 255 255 / 60%);
   --stat-radius: clamp(16px, 3.333vw, 48px);
@@ -100,10 +97,8 @@
   margin: 0 auto 0 0;
 }
 :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec p {
-  max-inline-size: var(--stat-copy-measure);
   margin-block: 0 var(--s-20);
   margin-inline: 0;
-  font: var(--type-stat-body);
   letter-spacing: normal;
   font-kerning: normal;
   text-wrap: pretty;
@@ -470,7 +465,6 @@
   #modal:is(.case-modal--figma-statistics, .case-modal--editorial) {
     --type-stat-section: 400 calc(22px * var(--stat-type-scale))/calc(28px * var(--stat-type-scale)) var(--display);
     --type-stat-body: var(--type-stat-body-mobile);
-    --type-stat-lead: var(--type-stat-lead-mobile);
     --stat-section: calc(40px * var(--stat-modal-scale));
     --stat-section-short: calc(40px * var(--stat-modal-scale));
     --stat-media: calc(30px * var(--stat-modal-scale));
@@ -481,7 +475,6 @@
     padding-top: max(calc(70px * var(--stat-modal-scale)), calc(var(--case-control-top, var(--case-control-inset)) + var(--case-control-size) + 16px));
   }
   :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__h3 { font: var(--type-stat-section); }
-  :is(.case-modal--figma-statistics, .case-modal--editorial) .cm__sec p { font: var(--type-stat-body); }
   :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__dl,
   :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__sec--results .cm__dl { grid-template-columns: 1fr; }
   :is(.case-modal--figma-statistics, .case-modal--editorial) .case-modal__body .cm__dl > div { padding: 16px; min-height: 0; }
@@ -612,7 +605,6 @@
 .stat-window--case-cover .stat-window__body,
 .stat-window--case-illustration .stat-window__body { background: var(--stat-panel); }
 .case-modal--editorial .cm__sec[data-i="0"] .cm__lead { margin-top: var(--stat-media); }
-:is(.case-modal--figma-statistics, .case-modal--editorial) .cm__lead { font: var(--type-stat-lead); }
 
 /* Annotated exports include space beside the actual phone screens. */
 .mediawall-screens {
@@ -704,7 +696,6 @@
 #modal#modal .cm__sec .mediawall-nda .mediawall-nda__prompt p {
   max-inline-size: min(100%, 62ch, 600px);
   margin: calc(var(--s-4) / 2) auto 0;
-  font: var(--type-stat-body, 400 17px/24px var(--text));
   text-wrap: pretty;
 }
 .mediawall-nda__prompt a { color: var(--lime); text-underline-offset: .2em; }

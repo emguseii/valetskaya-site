@@ -16,15 +16,15 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
 <link rel="stylesheet" href="css/mobile.css?v=mediawall-home-dec10">
-<link rel="stylesheet" href="css/modal.css?v=cases-release-dec10">
-<link rel="stylesheet" href="css/statistics-case.css?v=cases-spacing-dec10">
+<link rel="stylesheet" href="css/modal.css?v=case-copy-dec11">
+<link rel="stylesheet" href="css/statistics-case.css?v=case-copy-dec11">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
 <script>
   const caseTheme = new URLSearchParams(location.search).get('case-theme') ?? 'window';
   if (['light', 'paper', 'reader', 'sky', 'lines', 'white', 'bluewash', 'navy', 'window'].includes(caseTheme)) {
     const preview = document.createElement('link');
     preview.rel = 'stylesheet';
-    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=case-panels-media', white: 'test/cream-study.css?v=case-panels-media', bluewash: 'test/cream-study.css?v=case-panels-media', navy: 'test/cream-study.css?v=case-panels-media', window: 'test/cream-study.css?v=case-panels-media' }[caseTheme];
+    preview.href = { light: 'test/light-case.css?v=pink-progress', paper: 'test/paper-case.css?v=pink-progress', reader: 'test/reader-case.css?v=pink-progress', sky: 'test/sky-case.css', lines: 'test/cream-study.css?v=case-copy-dec11', white: 'test/cream-study.css?v=case-copy-dec11', bluewash: 'test/cream-study.css?v=case-copy-dec11', navy: 'test/cream-study.css?v=case-copy-dec11', window: 'test/cream-study.css?v=case-copy-dec11' }[caseTheme];
     document.head.append(preview);
   }
 </script>
@@ -254,7 +254,7 @@
 </script>
 
 <script src="js/sky.js?v=11230410"></script>
-<script src="js/cases.js?v=cases-spacing-dec10"></script>
+<script src="js/cases.js?v=onboarding-result-dec11-5"></script>
 <script src="js/statistics-case.js?v=cases-release-dec10"></script>
 <script src="js/contact-flight.js?v=footer-tree-figma-dec08"></script>
 <script>
