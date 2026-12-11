@@ -1,6 +1,7 @@
 window.playFigmaIntro = async function (hero, eyes) {
   const stage = hero.querySelector('.stage') ?? hero;
   const frame = stage.querySelector('.win');
+  const name = stage.querySelector('.intro-name');
   const offer = stage.querySelector('.intro-offer');
   const labels = [...stage.querySelectorAll('.intro-labels li')];
   const storyboard = document.documentElement.classList.contains('intro-motion-preview')
@@ -114,7 +115,7 @@ window.playFigmaIntro = async function (hero, eyes) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (storyboard) {
       setStoryboardCopy();
-      stage.querySelector('.intro-name').style.opacity = '1';
+      if (name) name.style.opacity = '1';
       frame.style.opacity = '1';
       stage.querySelectorAll('.intro-motion-ropes path').forEach(path => { path.style.strokeDasharray = 'none'; path.style.strokeDashoffset = '0'; });
       labels.forEach(label => { label.style.opacity = '1'; });
@@ -150,7 +151,6 @@ window.playFigmaIntro = async function (hero, eyes) {
     }, 1200);
   }
 
-  const name = stage.querySelector('.intro-name');
   if (storyboard) {
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     setStoryboardCopy();
@@ -163,8 +163,10 @@ window.playFigmaIntro = async function (hero, eyes) {
       { opacity: 1, transform: 'translateY(0)', filter: 'blur(0)' }
     ];
     const easing = 'cubic-bezier(.22,.61,.36,1)';
-    await play(name, calmRise, { duration: 320, easing, fill: 'both' });
-    await wait(125);
+    if (name) {
+      await play(name, calmRise, { duration: 320, easing, fill: 'both' });
+      await wait(125);
+    }
     await play(frame, calmRise, { duration: 340, easing, fill: 'both' });
     await wait(90);
 
@@ -234,7 +236,7 @@ window.playFigmaIntro = async function (hero, eyes) {
     document.dispatchEvent(new Event('portfolio:intro-line'));
     return;
   }
-  await Promise.all([name, frame, folder].map(element => reveal(element, 0, 300)));
+  await Promise.all([name, frame, folder].filter(Boolean).map(element => reveal(element, 0, 300)));
 
   const pop = [
     { opacity: 0, transform: 'translateY(3px) scale(.97)' },
