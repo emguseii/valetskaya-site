@@ -33,6 +33,23 @@
   // Стопка: смахни верхнюю. Подсказка — первая карточка сама слегка смахивается.
   // В конце — карточка «Это всё» с конфетти и «Смотреть сначала»: карточки аккуратно поднимаются на место по очереди, снизу.
   const deck = $('#deck'), cards = $$('.dc', deck), endCard = $('.dc--end', deck); let touched = false;
+  const lastCase = $('.cases > .case:last-child');
+  const contactsHeading = previewContacts?.querySelector('h2');
+  if (lastCase && contactsHeading) {
+    // Measure the initial stack with both of its 12 px offsets, even after swiping.
+    const stackPeek = 24;
+    let shift = 0;
+    const centerDeck = () => {
+      const bounds = deck.getBoundingClientRect();
+      const midpoint = (lastCase.getBoundingClientRect().bottom + contactsHeading.getBoundingClientRect().top) / 2;
+      const restingCenter = (bounds.top + bounds.bottom + stackPeek) / 2 - shift;
+      shift = midpoint - restingCenter;
+      deck.style.top = `${shift}px`;
+    };
+    centerDeck();
+    const layoutObserver = new ResizeObserver(centerDeck);
+    [lastCase, deck, previewContacts].forEach(element => layoutObserver.observe(element));
+  }
   const live = () => cards.filter(c => !c.classList.contains('out'));
   const layout = () => { const visible = live();
     visible.forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 2)); c.style.zIndex = 100 - i; c.classList.toggle('deep', i > 2); });
@@ -64,15 +81,44 @@
     advance(card, e.key === 'ArrowLeft' ? -1 : 1, e.isTrusted);
   });
   cards.filter(c => c !== endCard).forEach(c => {
-    let sx, sy, dx = 0, horiz = null;
-    c.addEventListener('pointerdown', e => { if (!e.isPrimary || c !== live()[0]) return; touched = true; sx = e.clientX; sy = e.clientY; dx = 0; horiz = null; c.setPointerCapture(e.pointerId); c.classList.add('drag'); });
-    c.addEventListener('pointermove', e => { if (!c.hasPointerCapture(e.pointerId)) return; dx = e.clientX - sx;
-      if (horiz === null && Math.abs(dx) + Math.abs(e.clientY - sy) > 6) horiz = Math.abs(dx) > Math.abs(e.clientY - sy);
-      if (horiz) { c.style.setProperty('--x', dx + 'px'); c.style.setProperty('--rot', dx / 20 + 'deg'); } });
-    const up = e => { if (!c.hasPointerCapture(e.pointerId)) return; c.releasePointerCapture(e.pointerId); c.classList.remove('drag');
-      if (e.type === 'pointerup' && (Math.abs(dx) > 80 || Math.abs(dx) < 5)) advance(c, dx < 0 ? -1 : 1, e.isTrusted);
-      else { c.style.setProperty('--x', '0px'); c.style.setProperty('--rot', '0deg'); } };
-    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    let gesture;
+    c.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || gesture || c !== live()[0]) return;
+      touched = true;
+      gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, horizontal: null };
+      c.setPointerCapture(e.pointerId);
+      c.classList.remove('hint');
+      c.classList.add('drag');
+    });
+    c.addEventListener('pointermove', e => {
+      if (gesture?.id !== e.pointerId) return;
+      const dx = e.clientX - gesture.x;
+      const dy = e.clientY - gesture.y;
+      if (gesture.horizontal === null && Math.hypot(dx, dy) > 6) {
+        gesture.horizontal = Math.abs(dx) >= Math.abs(dy);
+      }
+      if (gesture.horizontal) {
+        c.style.setProperty('--x', `${dx}px`);
+        c.style.setProperty('--rot', `${dx / 20}deg`);
+      }
+    });
+    const finish = e => {
+      if (gesture?.id !== e.pointerId) return;
+      const dx = e.clientX - gesture.x;
+      const dy = e.clientY - gesture.y;
+      const tap = gesture.horizontal === null && Math.hypot(dx, dy) < 5;
+      const swipe = (gesture.horizontal ?? Math.abs(dx) >= Math.abs(dy)) && Math.abs(dx) > 80;
+      gesture = undefined;
+      c.classList.remove('drag');
+      if (e.type === 'pointerup' && (tap || swipe)) advance(c, dx < 0 ? -1 : 1, e.isTrusted);
+      else {
+        c.style.setProperty('--x', '0px');
+        c.style.setProperty('--rot', '0deg');
+      }
+    };
+    c.addEventListener('pointerup', finish);
+    c.addEventListener('pointercancel', finish);
+    c.addEventListener('lostpointercapture', finish);
   });
   layout();
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !touched && !reduce) { const top = cards[0]; setTimeout(() => { if (touched) return; top.classList.remove('hint'); void top.offsetWidth; top.classList.add('hint'); }, 400); } }), { threshold: .6 }).observe(deck);

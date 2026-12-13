@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css?v=type-unified">
-<link rel="stylesheet" href="css/mobile.css?v=about-swipe-hint">
+<link rel="stylesheet" href="css/mobile.css?v=about-eyes-web-crop">
 <link rel="stylesheet" href="css/modal.css?v=case-copy-dec11">
 <link rel="stylesheet" href="css/statistics-case.css?v=case-copy-dec11">
 <link rel="stylesheet" href="css/ui-sounds.css?v=header-icon">
@@ -137,6 +137,7 @@
     display: block;
     width: 27%;
     height: auto;
+    filter: drop-shadow(0 3px 6px rgb(3 14 48 / 28%));
   }
   .case__screens img:first-child {
     transform: translate(8%, 8%) rotate(-9deg);
@@ -179,11 +180,6 @@
   .about .deck {
     margin-top: 0;
   }
-  .dc--me .dc__me h2 {
-    margin-bottom: 4px;
-    color: var(--ink);
-    font: 700 24px/28px var(--text);
-  }
   .intro-portrait .intro-home-logo {
     width: calc(clamp(136px, 43vw, 190px) * .915);
     height: auto;
@@ -191,7 +187,7 @@
     position: relative;
     top: -20px;
     margin-bottom: -20px;
-    scale: 1.25;
+    scale: 1.45;
     transform-origin: center bottom;
   }
 </style>
@@ -252,10 +248,8 @@
   <div class="deck" id="deck" role="group" tabindex="0" aria-label="Карточки обо мне" aria-keyshortcuts="ArrowLeft ArrowRight">
     <article class="dc dc--me">
       <div class="dc__eyes"><img id="about-eyes" src="assets/eyes/center-relaxed.webp" alt="Глаза Вали" width="1172" height="294" draggable="false"></div>
-      <div class="dc__me">
-        <h2 id="about-h">Обо&nbsp;мне</h2>
-        <p class="dc__hint">Листайте</p>
-      </div>
+      <h2 class="dc__h" id="about-h">Обо&nbsp;мне</h2>
+      <p>Листайте</p>
     </article>
     <article class="dc"><span class="dc__l">VK&nbsp;· май&nbsp;2024&nbsp;— окт&nbsp;2026</span><b class="dc__h">Опыт автора</b><p>Проектировала инструменты для&nbsp;авторов сообществ</p></article>
     <article class="dc dc--paper"><span class="dc__l">с&nbsp;чем работала</span><ul><li>Сценарии на&nbsp;стыке продуктов</li><li>Работа в&nbsp;рамках редизайна</li><li>Проверка решений в&nbsp;исследованиях</li><li>Защита решений перед&nbsp;стейкхолдерами</li></ul></article>
@@ -338,7 +332,7 @@
   ContactFlight(document.querySelector('.contacts-preview'), document.querySelector('.contacts-preview .cx__fx'), { compact: true });
 </script>
 <script src="js/eyes.js?v=about-card-edge"></script>
-<script src="js/mobile.js?v=about-swipe-hint"></script>
+<script src="js/mobile.js?v=about-swipe-lock"></script>
 <script src="js/ui-sounds.js?v=activation-dec06"></script>
 </body>
 </html>
