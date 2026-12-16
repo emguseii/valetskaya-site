@@ -1,5 +1,52 @@
 /* Кейсы для модалки (web и mobile). Тексты — из case-1-statistika-short и site-case-descriptions-v1.
    Модалка: полоса прогресса сверху, справа штрихи-навигация по разделам, скроллбара нет. */
+// Keep the full-size source available for dense displays and browser zoom.
+const caseImageWidths = {
+  // Responsive exports are listed from smallest to largest, followed by the original width.
+  'statistics/figma/cover-window.webp': [1200, 2400, 4500],
+  'statistics/figma/cabinets-before.webp': [540, 900, 1266],
+  'statistics/figma/cabinets-after.webp': [540, 1266],
+  'statistics/figma/audience.webp': [840, 1200, 2743],
+  'statistics/figma/sources.webp': [840, 1200, 3150],
+  'statistics/figma/content.webp': [720, 1200, 2988],
+  'statistics/figma/details.webp': [720, 1200, 2988],
+  'statistics/figma/screen-content-dec10.webp': [360, 540, 900, 1875],
+  'statistics/figma/screen-post-dec10.webp': [360, 540, 900, 1875],
+  'statistics/figma/screen-donations-dec10.webp': [360, 540, 900, 1875],
+  'statistics/figma/components-dec10.webp': [1200, 4767],
+  'statistics/figma/first-click-full-tab.webp': [420, 660, 1062],
+  'statistics/figma/first-click-new-users.webp': [420, 660, 1062],
+  'statistics/figma/first-click-old-tab.webp': [420, 660, 1062],
+  'statistics/figma/calendar-before.webp': [540, 1260],
+  'statistics/figma/calendar-after.webp': [540, 1260],
+  'mediawall/cover-case-dec10.webp': [1120, 1642],
+  'mediawall/figma-before-dec10.webp': [540, 960, 1266],
+  'mediawall/figma-after-dec10.webp': [540, 960, 1266],
+  'mediawall/figma-card-types-formats-dec10.webp': [1000, 1950],
+  'mediawall/figma-actions-final.webp': [840, 1120, 1600, 2400],
+  'onboarding/entry-test.webp': [600, 1497],
+  'onboarding/initial.webp': [1080, 2400],
+  'onboarding/context.webp': [720, 1240, 2400],
+  'onboarding/no-cover.webp': [800, 2400],
+  'onboarding/with-cover.webp': [840, 2400],
+  'onboarding/steps.webp': [1120, 2400],
+  'onboarding/complete.webp': [720, 2400],
+  'notifications/notifications.webp': [1200, 2048, 4539],
+};
+
+function caseImageSource(src, eager = false) {
+  const [path] = src.split('?');
+  const widths = caseImageWidths[path.replace(/^assets\/cases\//, '')];
+  const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  if (!widths) return `src="${src}" ${loading}`;
+  const candidates = widths.slice(0, -1).map(width => `${path.replace(/\.webp$/, `-${width}w.webp`)} ${width}w`);
+  candidates.push(`${src} ${widths.at(-1)}w`);
+  const sizes = eager
+    ? '(max-width: 700px) calc(100vw - 44px), min(80vw, 1100px)'
+    : 'auto, (max-width: 700px) 100vw, min(80vw, 1100px)';
+  return `src="${src}" srcset="${candidates.join(', ')}" sizes="${sizes}" ${loading}`;
+}
+
 const statFigure = (file, alt, caption) => `<figure class="cm__figure"><img src="assets/cases/statistics/${file}.webp" loading="lazy" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
 
 const statGallery = (label, slides) => `<div class="cm__gallery" aria-label="${label}">
@@ -65,7 +112,7 @@ document.querySelectorAll('[data-case-period], [data-case-year]').forEach(elemen
 });
 
 const mediaWallImage = (file, alt, width, height, revision = '') =>
-  `<img src="assets/cases/mediawall/figma-${file}.webp${revision ? `?v=${revision}` : ''}" width="${width}" height="${height}" alt="${alt}" loading="lazy">`;
+  `<img ${caseImageSource(`assets/cases/mediawall/figma-${file}.webp${revision ? `?v=${revision}` : ''}`)} width="${width}" height="${height}" alt="${alt}">`;
 
 const mediaWallFigure = (caption, content, variant) => `<figure class="mediawall-figure mediawall-figure--${variant}">
   ${content}
@@ -74,7 +121,7 @@ const mediaWallFigure = (caption, content, variant) => `<figure class="mediawall
 
 function onboardingScreen(file, title, width, height, imageWidth, windowWidth, inset, variant = 'onboarding-illustration') {
   return caseMediaWindow(title,
-    `<img src="assets/cases/onboarding/${file}.webp" width="${width}" height="${height}" alt="${title}" loading="lazy"
+    `<img ${caseImageSource(`assets/cases/onboarding/${file}.webp`)} width="${width}" height="${height}" alt="${title}"
       class="onboarding-image" style="--onboarding-image-width:calc(100% * ${imageWidth} / ${windowWidth});--onboarding-inset:calc(100% * ${inset} / ${windowWidth})">`,
     variant);
 }
@@ -230,7 +277,7 @@ window.CASES = {
         ['Мой вклад', 'Я&nbsp;изучила механики смежных команд и&nbsp;спроектировала выбор формата в&nbsp;трёх точках: после подписки, лайка и&nbsp;повторного визита'],
         ['Результат', 'В&nbsp;VK Спорт я&nbsp;защитила решение и&nbsp;подготовила макеты к&nbsp;разработке. Также масштабировала решение на&nbsp;все сообщества'],
       ], 'cm__dl--pair'), { headingInContent: true }],
-      ['Варианты настройки уведомлений', `<figure class="cm__case-illustration cm__notification-image"><img src="assets/cases/notifications/notifications.webp" alt="Варианты настройки уведомлений от сообщества" loading="lazy"></figure>`, { headingInContent: true }],
+      ['Варианты настройки уведомлений', `<figure class="cm__case-illustration cm__notification-image"><img ${caseImageSource('assets/cases/notifications/notifications.webp')} width="4539" height="2400" alt="Варианты настройки уведомлений от сообщества"></figure>`, { headingInContent: true }],
       ['Под&nbsp;NDA', caseNdaPanel(), { headingInContent: true }],
     ],
   }
@@ -329,10 +376,10 @@ window.openCaseModal = function (modal, body, id) {
   const placeholder = (windows || onboardingLayout) && !['case-stat', 'case-notifications'].includes(id);
   const coverSource = placeholder ? c.img || 'assets/case-placeholder.svg' : sky ? 'test/sky-case/imgImage.png' : c.img;
   const mediawallCoverSize = id === 'case-mediawall' && coverSource === c.img ? ' width="1642" height="986"' : '';
-  const coverImage = coverSource ? `<img src="${coverSource}"${id === 'case-path' ? ' width="1440" height="840"' : mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Сетка профиля ВКонтакте и примеры карточек публикаций' : ''}">` : '';
+  const coverImage = coverSource ? `<img ${caseImageSource(coverSource, true)}${id === 'case-path' ? ' width="1440" height="840"' : mediawallCoverSize} alt="${id === 'case-mediawall' ? 'Сетка профиля ВКонтакте и примеры карточек публикаций' : ''}">` : '';
   const cover = figmaStatistics ? c.cover : featureLayout ? caseMediaWindow('', coverImage, 'mediawall-cover') :
     windows && coverImage ? caseMediaWindow('', coverImage, 'case-cover') :
-    coverSource ? `<img class="cm__img" src="${coverSource}" alt="">` : '';
+    coverSource ? `<img class="cm__img" ${caseImageSource(coverSource, true)} alt="">` : '';
   const caseCover = id === 'case-path' ? '' : cover;
   const illustrationTitles = {
     'case-car': { 'Что проверяли': 'Варианты карусели' },

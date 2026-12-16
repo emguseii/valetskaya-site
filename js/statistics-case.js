@@ -92,11 +92,11 @@ const statisticsImageSizes = {
   'card-types-formats.webp': [3792, 3972],
 };
 
-function statisticsImage(file, alt = '') {
+function statisticsImage(file, alt = '', eager = false) {
   const optimizedFile = file.replace(/\.png$/i, '.webp');
   const size = statisticsImageSizes[optimizedFile];
   const dimensions = size ? ` width="${size[0]}" height="${size[1]}"` : '';
-  return `<img src="${statisticsAsset}${optimizedFile}" alt="${alt}"${dimensions} loading="lazy">`;
+  return `<img ${caseImageSource(`${statisticsAsset}${optimizedFile}`, eager)} alt="${alt}"${dimensions}>`;
 }
 
 function statisticsScreen(title, file, variant) {
@@ -130,7 +130,7 @@ const statisticsFirstClick = `<div class="stat-row stat-row--first-click" role="
 const statisticsCase = {
   h: 'Статистика ВКонтакте',
   meta: ['WEB', 'Mobile'],
-  cover: caseMediaWindow('', statisticsImage('cover-window.png', 'Коллаж статистики сообществ ВКонтакте на&nbsp;WEB и&nbsp;в&nbsp;приложении'), 'cover'),
+  cover: caseMediaWindow('', statisticsImage('cover-window.png', 'Коллаж статистики сообществ ВКонтакте на&nbsp;WEB и&nbsp;в&nbsp;приложении', true), 'cover'),
   sections: [
     ['Коротко', caseCards([
       ['Проблема', 'Авторам приходилось переключаться между восемью кабинетами, чтобы оценить результаты сообщества'],
